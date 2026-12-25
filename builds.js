@@ -78,7 +78,7 @@ globalThis.BUILDS=[
  ['Stützen setzen','Je ein Dreieckskissen an die kurzen Seiten der Basis stellen.',[['W',65.5,14,0],['W',-65.5,14,0]]],
  ['Auflage einhängen','Die dünne Matratze mit dem Knick nach unten in die Mitte legen. Die Enden liegen auf den Spitzen der Kissen.',[['D',40.36,33.8,0,0,0,28.07],['D',-40.36,33.8,0,0,0,-28.07]]]]},
 // ---- Nur mit dem Spielsofa ----
-{id:'sofa',load:[0,12],n:'Klassisches Sofa',off:1,c:'Ausruhen',yaw:-25,need:{sofa:1},tip:'So lässt es sich zum Schluss auch am schnellsten aufräumen.',safe:'Die Kissen liegen lose auf. Mit dem Rücken an die Wand stellen, dann rutscht nichts.',s:[
+{id:'klassik',load:[0,12],n:'Klassisches Sofa',off:1,c:'Ausruhen',yaw:-25,need:{sofa:1},tip:'So lässt es sich zum Schluss auch am schnellsten aufräumen.',safe:'Die Kissen liegen lose auf. Mit dem Rücken an die Wand stellen, dann rutscht nichts.',s:[
  ['Sitzfläche auslegen','Beide Matratzen ausgeklappt übereinanderlegen, die feste unten. Die Sitzhöhe ist 21 cm.',[...G,...D]],
  ['Rückenlehne setzen','Beide Dreieckskissen nebeneinander an die hintere lange Kante.',[['W',27,21,-23.5,0,H],['W',-27,21,-23.5,0,H]]]]},
 {id:'sessel',load:[14,0],dir:0,n:'Sessel mit Tischchen',off:1,c:'Ausruhen',yaw:42,need:{sofa:1},safe:'Die Sitzfläche ist 42 cm hoch. Kleine Kinder brauchen beim Hinsetzen Hilfe.',s:[
