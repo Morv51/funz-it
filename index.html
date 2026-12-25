@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d212c);--ink:light-dark(#12303e,#f2ede3);--mute:light-dark(#54707b,#a3b8c2);--soft:light-dark(#edf3f5,#1a3744);--sea:light-dark(#22698a,#8cc6e0);--hot:#f0793a;--hotink:#2a1003}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}html{-webkit-text-size-adjust:100%}button,.part{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,button,summary{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0}
 h1{font-size:36px;letter-spacing:-.01em}h2{font-size:23px}p{margin:0}small,.m{font-size:15px;color:var(--mute);line-height:1.4}
@@ -27,11 +27,16 @@ img[src="data:,"]{opacity:0}</style></head><body>
 
 <div id="app">
 <style>
-#app{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
-#tabs{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;border-radius:26px;background:light-dark(#12303e,#28505f);box-shadow:0 8px 28px #0b1f2a59}
-#tabs button{color:#c4d8e0;border-radius:20px;min-height:54px;width:96px;font-size:14px;display:grid;justify-items:center;align-content:center;gap:4px}#tabs [aria-current=page]{background:#2b7596;color:#fff}
+#app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}#app.pick{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+#dock{position:fixed;z-index:5;inset:auto 0 0;background:light-dark(#12303e,#0a1a23);padding:0 12px env(safe-area-inset-bottom,0px);box-shadow:0 -6px 24px #0b1f2a40}
+#dock>*{max-width:560px;margin-inline:auto}#show{display:block;width:100%;margin-top:12px}
+#tabs{display:flex}#tabs button{position:relative;flex:1;color:#bcd1da;min-height:66px;font-size:15px;display:grid;justify-items:center;align-content:center;gap:5px}#tabs [aria-current=page]{color:#fff}#tabs [aria-current=page]::before{content:"";position:absolute;top:0;width:56px;height:4px;border-radius:0 0 4px 4px;background:var(--hot)}
+#app.pick #tabs [aria-current=page]::before{display:none}#tabs i{position:absolute;top:7px;left:calc(50% + 9px);min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--hot);color:var(--hotink);font:600 14px/21px Fredoka,system-ui,sans-serif;text-align:center}
+#mine{max-width:1120px;margin:auto;padding:18px 20px 0}#mine>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px;border-radius:22px;background:var(--soft)}#mine h2{font-size:21px;flex:1 1 200px}#mine p{flex:1 1 100%;margin-top:-6px;font-size:16px}
+#have{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 240px}#have span{display:flex;align-items:center;gap:7px;padding:4px 12px 4px 5px;border-radius:14px;background:var(--bg);font-weight:700;font-size:16px}#have img{width:44px;height:36px;object-fit:contain}
+#mine button{flex:1 1 200px;min-height:54px;border-radius:17px;background:var(--ink);color:var(--bg);font-size:18px;padding-inline:20px}
 .top{background:#2b7596;color:#fff}.top>div{max-width:1120px;margin:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px}.top p{margin-top:4px}
-#hero{position:relative;height:min(64vh,560px);min-height:400px;background:#2b7596;overflow:hidden;color:#fff}#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#hero{position:relative;height:min(50vh,520px);min-height:330px;background:#2b7596;overflow:hidden;color:#fff}#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 #hero #brand{position:absolute;z-index:1;top:calc(14px + env(safe-area-inset-top,0px));left:14px;padding:8px 16px;border-radius:20px;background:#12303ed9;font:600 21px/1.15 Fredoka,system-ui,sans-serif}#brand small{display:block;color:#d5e4ea;font:400 14px/1.2 Nunito,system-ui,sans-serif}
 #hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f344700 34%,#0f3447a6 58%,#0f3447ee 84%)}
 #hero>div{position:absolute;z-index:1;inset:auto 0 0;max-width:1120px;margin:auto;padding:0 20px 22px}#hero h1{font-size:44px;line-height:1}#hero p{margin-top:6px}#hero .do{display:flex;gap:10px;margin-top:16px}#hero .main{flex:1;max-width:300px}#dice{width:56px;min-height:56px;background:#ffffff2b;color:#fff;border-radius:18px}
@@ -43,11 +48,12 @@ img[src="data:,"]{opacity:0}</style></head><body>
 .card{display:block;width:100%;text-align:left}.card b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:18px;margin-top:9px}.card b svg{width:17px;height:17px;flex:none;stroke-width:3.4;color:light-dark(#2f8a54,#62c48a)}
 .card small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:400}.adr{position:absolute;top:10px;left:10px;padding:4px 11px;border-radius:13px;background:var(--hot);color:var(--hotink);font:600 14px/1.3 Fredoka,system-ui,sans-serif}.cell>.ic{position:absolute;top:6px;right:6px;color:#fff;background:#12303e8c}.on svg{fill:var(--hot);stroke:var(--hot)}
 #more{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;margin-top:28px;font-size:20px;text-align:left;background:var(--soft);border-radius:18px;padding-inline:18px}#more svg{rotate:90deg}#more[aria-expanded=true] svg{rotate:-90deg}#no{margin-top:18px}
-#none{padding-block:24px}.eltern{padding:12px 16px;border-radius:16px;background:light-dark(#ffe3d3,#4a2414);color:light-dark(#4a1d06,#ffe3d3)}.eltern b{font:600 18px/1.3 Fredoka,system-ui,sans-serif}#adrt{margin-bottom:18px}#now .eltern{margin-bottom:12px}#own{margin-top:28px}#own a{color:inherit;display:inline-block;padding:10px 16px 10px 0}
+#none{padding-block:24px}.eltern{padding:12px 16px;border-radius:16px;background:light-dark(#ffe3d3,#4a2414);color:light-dark(#4a1d06,#ffe3d3)}.eltern b{font:600 18px/1.3 Fredoka,system-ui,sans-serif}#adrt{margin-bottom:18px}#got{margin-top:10px;width:100%;min-height:50px;border-radius:15px;background:light-dark(#4a1d06,#ffe3d3);color:light-dark(#fff,#4a1d06)}#now .eltern{margin-bottom:12px}#own{margin-top:28px}#own a{color:inherit;display:inline-block;padding:10px 16px 10px 0}
 @media(min-width:760px){#hero h1{font-size:64px}.grid{grid-template-columns:repeat(4,1fr);gap:32px 20px}#hero>div{padding-bottom:34px}}
 </style>
 <main id="v-ideen">
 <section id="hero"><img alt="" id="heroimg" hidden><b id="brand">funz-it<small>Bauideen fürs Spielsofa</small></b><div><span id="herok">Heute bauen wir</span><h1 id="heron"></h1><p id="herop"></p><div class="do"><button class="main" id="herogo"></button><button class="ic" id="dice" aria-label="Andere Idee vorschlagen"><svg viewBox="0 0 24 24"><use href="#i-mix"/></svg></button></div></div></section>
+<section id="mine" aria-label="Eure Teile"><div><h2 id="mineh"></h2><p id="minep"></p><div id="have"></div><button data-go="teile" id="mineb"></button></div></section>
 <section id="ideas"><h2 id="found" aria-live="polite"></h2><nav id="cats" aria-label="Ideen filtern"></nav>
 <div class="eltern" id="adrt" hidden><b>Adrenalin-Bauten</b><p>Hoch, wackelig oder steil. Eltern bauen mit und bleiben die ganze Zeit in Reichweite.</p></div><p id="none" class="m"></p><div class="grid" id="yes"></div>
 <button id="more" aria-controls="no"><span></span><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button><div class="grid" id="no"></div>
@@ -57,9 +63,9 @@ img[src="data:,"]{opacity:0}</style></head><body>
 <main id="v-teile" hidden>
 <style>
 .top>.nar,.nar{max-width:660px;margin:auto}.nar{padding:14px 20px}.top>.nar{padding-block:calc(24px + env(safe-area-inset-top,0px)) 24px}
-.part{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;min-height:84px}.part img{display:block;width:72px;height:66px;padding:4px;object-fit:contain;background:#2b7596;border-radius:16px}.part b{display:block;font:600 18px/1.2 Fredoka,system-ui,sans-serif}.part small{display:block;font-size:14px}.part i{font-style:normal;color:light-dark(#a4400c,#ffae82)}
-.zero img{background:var(--soft)}.step{display:flex;align-items:center}.step button{width:44px;font-size:26px;font-weight:500;border-radius:50%;background:var(--soft)}.step output{width:36px;text-align:center;font:600 20px Fredoka,system-ui,sans-serif}.zero .step :is(output,[data-d="-1"]){display:none}
-#prev3{display:block;width:min(100%,400px);margin:-6px auto -14px;aspect-ratio:4/3;object-fit:contain}.sec{margin-top:26px}#cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;margin-top:12px;align-items:start}
+.part{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;min-height:92px;padding:10px 10px 10px 12px;margin-bottom:10px;border-radius:22px;background:var(--soft);border:2px solid #2b7596}.part img{display:block;width:58px;height:60px;padding:2px;object-fit:contain;background:#2b7596;border-radius:15px}.part b{display:block;font:600 19px/1.2 Fredoka,system-ui,sans-serif}.part small{display:block;font-size:14px}.part i{display:block;white-space:normal;line-height:1.25;font-style:normal;font-weight:700;color:light-dark(#a4400c,#ffae82)}
+.zero{border-color:transparent;cursor:pointer}.zero img{background:var(--bg)}.step{display:flex;align-items:center}.step button{width:54px;min-height:58px;font-size:30px;font-weight:500;border-radius:17px;background:var(--bg)}.step [data-d="1"]{background:var(--ink);color:var(--bg)}.step output{width:36px;text-align:center;font:600 23px Fredoka,system-ui,sans-serif}.zero .step :is(output,[data-d="-1"]){display:none}.bump{animation:bump .3s}@keyframes bump{40%{scale:1.45}}
+#v-teile h1{font-size:29px}#v-teile .top>.nar{padding-block:calc(18px + env(safe-area-inset-top,0px)) 16px}.part small{white-space:nowrap;font-size:13.5px;letter-spacing:-.01em}@media(max-width:380px){#v-teile h1{font-size:26px}.part small{white-space:normal}.step button{width:48px}.step output{width:32px}}#prev3{display:block;width:min(100%,400px);margin:12px auto 0;aspect-ratio:3/2;object-fit:cover;border-radius:20px}.sec{margin-top:26px}#cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;margin-top:12px;align-items:start}
 #cols button{font:400 14px/1.2 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}#cols i{display:block;width:100%;aspect-ratio:1;max-width:76px;margin:0 auto 8px;border-radius:20px;border:3px solid var(--bg);outline:3px solid transparent;background:repeating-linear-gradient(90deg,var(--g) 0 1px,var(--r) 2px 8px,var(--g) 9px)}#cols [aria-pressed=true]{font-weight:700}#cols [aria-pressed=true] i{outline-color:var(--hot)}
 details>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none;font-size:18px}summary::-webkit-details-marker{display:none}summary>svg{flex:none;rotate:90deg;color:var(--mute);width:18px}[open]>summary>svg{rotate:-90deg}details p{margin-bottom:12px}
 input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;--v:40%}
@@ -68,17 +74,17 @@ input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:line
 input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:7px solid var(--hot);box-shadow:0 2px 8px #0004}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--hot)}
 </style>
-<header class="top"><div class="nar"><h1>Eure Teile</h1><p id="tsum" aria-live="polite"></p></div></header>
+<header class="top"><div class="nar"><h1>Was habt ihr zu Hause?</h1><p>Tippt alles an, was ihr besitzt. Dann zeigen wir, was ihr damit bauen könnt.</p></div></header>
 <div class="nar" id="inv"></div></main>
 <main id="v-stoff" hidden>
-<header class="top"><div class="nar"><h1>Euer Stoff</h1><img id="prev3" alt="Spielsofa in der gewählten Farbe" data-i="sofa" src="data:,"></div></header>
+<header class="top"><div class="nar"><h1>Eure Farbe</h1><img id="prev3" alt="Spielsofa in der gewählten Farbe" data-i="sofa" src="data:,"></div></header>
 <div class="nar"><div id="cols"></div>
 <section class="sec">
 <details><summary>Biegung einmessen<svg viewBox="0 0 24 24"><use href="#i-next"/></svg></summary><p>Dünne Matratze gefaltet über eine 60 cm breite Lücke legen und 5 Liter Milch in die Mitte stellen. Wie weit hängt sie durch? Danach rechnet die App mit euren echten Matratzen.</p><label for="cal"><b id="calv"></b></label><input type="range" id="cal" min="0.5" max="8" step="0.25"></details>
 <details><summary>Woher die Daten stammen<svg viewBox="0 0 24 24"><use href="#i-next"/></svg></summary><div id="proof"></div><p class="m">Hersteller: Funzy, Stand Dezember 2026. Enthalten sind alle Polsterteile zum Bauen. Nicht enthalten: Family Sofa, Sitzsäcke, Bodenbett, Tisch und Holzteile wie der Kletterbogen. Stofffarben und Rippen sind an Mustern des Herstellers gemessen und nachgebildet.</p></details>
 <details><summary>Keine Verbindung zu Funzy<svg viewBox="0 0 24 24"><use href="#i-next"/></svg></summary><p>funz-it ist ein unabhängiges, nicht kommerzielles Privatprojekt. Es gehört nicht zu Funzy, steht in keiner Verbindung zu Funzy und wurde von Funzy weder beauftragt noch geprüft. Der Name Funzy gehört seinem Inhaber und steht hier nur, damit klar ist, zu welchen Teilen die Maße passen.</p></details>
 </section></div></main>
-<nav id="tabs" aria-label="Bereiche"><button data-go=""><svg viewBox="0 0 24 24"><use href="#i-idea"/></svg>Ideen</button><button data-go="teile"><svg viewBox="0 0 24 24"><use href="#i-parts"/></svg>Teile</button><button data-go="stoff"><svg viewBox="0 0 24 24"><use href="#i-cloth"/></svg>Stoff</button></nav>
+<div id="dock"><button class="main" id="show" hidden aria-live="polite"></button><nav id="tabs" aria-label="Bereiche"><button data-go=""><svg viewBox="0 0 24 24"><use href="#i-idea"/></svg>Ideen</button><button data-go="teile"><svg viewBox="0 0 24 24"><use href="#i-parts"/></svg>Eure Teile<i id="cnt" aria-hidden="true"></i></button><button data-go="stoff"><svg viewBox="0 0 24 24"><use href="#i-cloth"/></svg>Farbe</button></nav></div>
 </div>
 
 <div id="detail" hidden>
@@ -93,7 +99,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 #body{overflow-y:auto;overscroll-behavior:contain;margin-inline:-20px;padding-inline:20px}
 #line{display:flex;align-items:center;gap:8px;margin-right:-10px}#steps{flex:1;display:flex;gap:5px}#steps button{flex:1}#steps button::before{content:"";display:block;height:6px;border-radius:3px;background:var(--soft);transition:background .3s}#steps .past::before{background:var(--hot)}#play{color:var(--mute)}#play.go{color:var(--hot)}
 #now{min-height:128px;padding-bottom:12px}#now h2{font-size:26px;margin-bottom:6px}#now .m{margin-top:8px}#now .n{margin:0 0 2px}.need{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.need span{display:flex;align-items:center;gap:8px;font-weight:700}.need img{width:46px;height:36px;object-fit:contain}#now .safe{margin-top:10px;font-weight:700}
-#bar{display:flex;gap:10px;padding-top:6px}#bar .main{flex:1}#prev{min-height:56px;border-radius:18px;background:var(--soft);width:56px}
+#bar{display:flex;gap:10px;padding-top:6px}#bar .main{flex:1}#prev{min-height:56px;border-radius:18px;background:var(--soft);padding-inline:20px;font-size:18px}
 #m-info .bar{display:flex;align-items:center;justify-content:space-between;margin:0 -10px 0 0}#kgl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}#kgv{font:600 24px Fredoka,system-ui,sans-serif}
 #phys{margin:4px 0 14px}#phys summary{min-height:48px;font:400 17px/1.3 Nunito,system-ui,sans-serif}#phys summary span{flex:1}#phys summary b{white-space:nowrap}#phys p{padding-left:22px}
 .st{flex:none;width:11px;height:11px;border-radius:50%;background:light-dark(#2f8a54,#62c48a)}.warn{background:#f0a92e;border-radius:2px}.bad{background:light-dark(#cf3e2b,#ff7a66);border-radius:0;rotate:45deg}
@@ -104,7 +110,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media(min-width:900px){#detail{flex-direction:row}#stage{margin:0}#sheet{width:420px;max-height:none;border-radius:0;padding:28px}#body{flex:1}#hint{bottom:30px}#stage #info{bottom:20px}}
 @media(max-height:480px) and (orientation:landscape){#detail{flex-direction:row}#stage{margin:0}#sheet{width:50%;max-height:none;border-radius:0}#body{flex:1}#now{min-height:0}}
 </style>
-<div id="stage" role="group" aria-label="3D-Modell des Bauschritts"><button id="back" aria-label="Zurück zur Übersicht"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg><span id="name"></span></button><button class="ic" id="fav" aria-label="Idee merken"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button><button id="info"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg>Hält das?</button><p id="hint" class="off">Wischen zum Drehen</p></div>
+<div id="stage" role="group" aria-label="3D-Modell des Bauschritts"><button id="back" aria-label="Zurück zu allen Ideen"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg>Alle Ideen</button><button class="ic" id="fav" aria-label="Idee merken"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button><button id="info"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg>Hält das?</button><p id="hint" class="off">Wischen zum Drehen</p></div>
 <main id="sheet"><div id="body">
 <section id="m-bau"><div id="line"><div id="steps"></div><button class="ic" id="play" hidden aria-label="Aufbau abspielen"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button></div><div id="now" aria-live="polite"></div></section>
 <section id="m-info" hidden><div class="bar"><h2 style="font-size:26px;margin:0">Hält das?</h2><button class="ic" id="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
@@ -112,7 +118,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 <h2>Sicher bauen</h2><p id="safe"></p><p class="m" style="margin-top:8px">Ab 12 Monaten und nur unter Aufsicht. Rutschfester Untergrund, 2 m Abstand zu harten Gegenständen, nicht am Fenster aufbauen. Kinder sollten höchstens auf 60 cm hohen Flächen stehen, Adrenalin-Bauten gehen teils darüber hinaus. Spielsofa laut Hersteller bis 120 kg belastbar.</p>
 <h2>Platz und Teile</h2><div id="facts"></div><div class="need" id="need"></div><p class="m" id="est"></p><p class="m" id="src"></p></section>
 <section id="done" hidden></section></div>
-<div id="bar"><button class="ic" id="prev" aria-label="Schritt zurück"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg></button><button class="main" id="next"></button></div></main></div>
+<div id="bar"><button id="prev">Zurück</button><button class="main" id="next"></button></div></main></div>
 <script src="assets/three.min.js"></script>
 <script src="builds.js?v=713e9571"></script>
 <script>
@@ -120,7 +126,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 const $=i=>document.getElementById(i),rad=Math.PI/180,de=n=>String(n).replace('.',','),ico=(n,c='')=>`<svg viewBox="0 0 24 24" class="${c}"><use href="#i-${n}"/></svg>`;
 // Stofffarben an den Mustern des Herstellers gemessen: Name, Rippe, Rille
 const COL=[['Creme Beige','#d6c9bd','#b7a899'],['Koala Grau','#c1b6b5','#908583'],['Salbei Grün','#a9aca6','#7b7e78'],['Kirschblüte Rosa','#c2aca4','#997d77'],['Lagune Blau','#7496a0','#3d626c'],['Karamell Beige','#c2a795','#8e715f'],['Rost Orange','#974621','#601f0e'],['Senf Gelb','#c18c46','#855218']];
-let st={inv:{sofa:1,rocker:0,button:0,arches:0,slide:0,roll:0,cube:0,pouf:0,donut:0,huepf:0,lkissen:0,lounger:0,mini:0,miniarches:0},col:0,cal:2.5,kg:15,fav:[],done:[],hint:0},cat='Alle',b=null,s=0,s0=0,mode='bau',yaw=0,view='',star=null,keep=0,more=false;
+let st={inv:{sofa:1,rocker:0,button:0,arches:0,slide:0,roll:0,cube:0,pouf:0,donut:0,huepf:0,lkissen:0,lounger:0,mini:0,miniarches:0},col:0,cal:2.5,kg:15,fav:[],done:[],hint:0,set:0},cat='Alle',b=null,s=0,s0=0,mode='bau',yaw=0,view='',star=null,keep=0,toList=0,more=false;
 try{let o=JSON.parse(localStorage.getItem('polsterbau2')||'null');if(!o){o=JSON.parse(localStorage.getItem('polsterbau')||'null');if(o)delete o.cal}if(o)st={...st,...o,inv:{...st.inv,...o.inv}}}catch{}
 const save=()=>{try{localStorage.setItem('polsterbau2',JSON.stringify(st))}catch{}};
 const PN=Object.fromEntries(PARTS.map(p=>[p.id,p]));
@@ -139,8 +145,13 @@ function hero(){
  $('herogo').textContent=star?'Jetzt bauen':'Teile angeben';$('dice').hidden=L.length<2;const e=$('heroimg');e.hidden=!star;
  if(star){const u=img['hero-'+star.id]||img[star.id];if(u)e.src=u;else e.hidden=true;R3&&R3.hero(star)}
 }
+function mine(){
+ const L=PARTS.filter(p=>st.inv[p.id]);$('cnt').textContent=L.reduce((a,p)=>a+st.inv[p.id],0)||'';
+ $('mineh').textContent=st.set?'Eure Teile':L.length==1&&st.inv.sofa==1?'Habt ihr mehr als das Spielsofa?':'Eure Teile';$('minep').hidden=!!st.set;$('minep').textContent='Wählt aus, was ihr zu Hause habt. Dann seht ihr nur, was damit geht.';
+ $('have').innerHTML=L.map(p=>`<span>${pic(p.id)}${label(p.id,st.inv[p.id])}</span>`).join('');$('mineb').textContent=st.set?'Teile ändern':'Teile auswählen';
+}
 function ideas(){
- hero();
+ hero();mine();
  const L=BUILDS.filter(q=>cat=='Alle'||(cat=='Gemerkt'?st.fav.includes(q.id):cat=='Adrenalin'?q.adr:q.c==cat)),sum=q=>miss(q).reduce((a,m)=>a+m[1],0),yes=L.filter(q=>!sum(q)),no=L.filter(sum).sort((x,y)=>sum(x)-sum(y)),n=can().length;
  $('found').textContent=n?`${n} ${n==1?'Idee':'Ideen'} für eure Teile`:'Alle Ideen';
  $('adrt').hidden=cat!='Adrenalin';$('none').hidden=!!yes.length;$('none').textContent=cat=='Gemerkt'&&!no.length?'Noch nichts gemerkt. Tippt bei einer Idee auf das Herz.':'Dafür fehlen euch noch Teile.';
@@ -150,10 +161,10 @@ function ideas(){
 }
 function parts(){
  const base=can().length;
- for(const p of PARTS){const e=$('p-'+p.id),n=st.inv[p.id];e.classList.toggle('zero',!n);e.querySelector('output').textContent=n;e.querySelector('[data-d="1"]').style.visibility=n>=p.max?'hidden':'';
-  let t='';for(const k of[1,2]){const v={...st.inv,[p.id]:n+k},g=BUILDS.filter(q=>miss(q).length&&!miss(q,v).length).length;if(g&&n+k<=p.max){t=`${k==1?(n?'Eines mehr bringt':'Bringt'):(n?'Zwei mehr bringen':'Zwei bringen')} ${g} ${g==1?'Idee':'Ideen'}`;break}}
-  e.querySelector('small').innerHTML=p.m+(t?`<br><i>${t}</i>`:'')}
- $('tsum').textContent=base==BUILDS.length?`Damit geht alles: ${base} Ideen`:`Damit gehen ${base} von ${BUILDS.length} Ideen`;
+ for(const p of PARTS){const e=$('p-'+p.id),n=st.inv[p.id];e.classList.toggle('zero',!n);{const o=e.querySelector('output');if(o.textContent!=n){o.textContent=n;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}}e.querySelector('[data-d="1"]').style.visibility=n>=p.max?'hidden':'';
+  let t='';for(const k of[1,2]){const v={...st.inv,[p.id]:n+k},g=BUILDS.filter(q=>miss(q).length&&!miss(q,v).length).length;if(g&&n+k<=p.max){t=`${n?(k==1?'Noch eins':'Noch zwei'):(k==1?'Eins':'Zwei')}: +${g} ${g==1?'Idee':'Ideen'}`;break}}
+  e.querySelector('small').innerHTML=p.m+(t?`<i>${t}</i>`:'')}
+ mine();$('show').textContent=base?`${base} ${base==1?'Idee':'Ideen'} ansehen`:'Alle Ideen ansehen';
  }
 function cloth(){
  $('cal').value=st.cal;fill($('cal'));$('calv').textContent=de(+(+st.cal).toFixed(2))+' cm'+(st.cal==2.5?' (Annahme)':'');
@@ -162,11 +173,11 @@ function cloth(){
 function detail(){
  const x=b.s[s],last=s==b.s.length-1,bau=mode=='bau';
  $('m-bau').hidden=!bau;$('m-info').hidden=mode!='info';$('done').hidden=mode!='fertig';$('bar').hidden=mode=='info';
- $('name').textContent=b.n;favs();$('prev').hidden=!bau||!s;$('info').hidden=!bau;$('next').textContent=!bau?'Alle Ideen':last?'Fertig':'Weiter';
+ document.title=b.n+' | funz-it';favs();$('prev').hidden=!bau||!s;$('info').hidden=!bau;$('next').textContent=!bau?'Alle Ideen':last?'Fertig':'Weiter';
  $('steps').innerHTML=b.s.map((y,i)=>`<button class="${i<=s?'past':''}" data-i="${i}" aria-label="Schritt ${i+1} von ${b.s.length}: ${y[0]}" ${i==s?'aria-current="step"':''}></button>`).join('');
  const c={};x[2].forEach(q=>c[q[0]]=(c[q[0]]||0)+('GDg'.includes(q[0])?.5:1));
  const K={R:'rocker',B:'button',S:'slide',L:'roll',Q:'cube',P:'pouf',A:'arches',C:'arches',G:'sofa',D:'sofa',W:'sofa',O:'donut',K:'donut',U:'donut',H:'huepf',N:'lkissen',g:'mini',w:'mini',a:'miniarches',c:'miniarches'};if(b.need.lounger)K.G=K.N='lounger';
- $('now').innerHTML=`${b.adr&&(!s||last)?`<div class="eltern"><b>Adrenalin-Bau: Eltern müssen aufpassen</b><p>${last?'Bleibt in Reichweite, solange der Bau steht. ':'Baut zusammen und lasst Kinder hier nie allein. '}${b.safe}</p></div>`:''}<p class="m n">Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${pic(K[k])}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+(b.adr?'':`<p class="safe">${b.safe}</p>`):''}`;
+ const mi=miss(b);$('now').innerHTML=`${mi.length&&!s?`<div class="eltern"><b>Euch fehlt noch: ${list(mi.map(x=>label(...x)))}</b><p>Ihr könnt die Anleitung trotzdem ansehen.</p><button id="got">Das haben wir</button></div>`:''}${b.adr&&(!s||last)?`<div class="eltern"><b>Adrenalin-Bau: Eltern müssen aufpassen</b><p>${last?'Bleibt in Reichweite, solange der Bau steht. ':'Baut zusammen und lasst Kinder hier nie allein. '}${b.safe}</p></div>`:''}<p class="m n"><b>${b.n}</b>, Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${pic(K[k])}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+(b.adr?'':`<p class="safe">${b.safe}</p>`):''}`;
  $('need').innerHTML=Object.entries(b.need).map(x=>`<span>${pic(x[0])}${label(...x)}</span>`).join('');
  $('src').textContent=b.off?'Aufbau nach Bildern des Herstellers.':'Eigene Bauidee, am Modell geprüft, noch nicht real gebaut.';$('safe').textContent=(b.adr?'Adrenalin-Bau: Eltern müssen die ganze Zeit aufpassen. ':'')+b.safe;facts();
 }
@@ -174,7 +185,7 @@ const favs=()=>{const f=st.fav.includes(b.id);$('fav').classList.toggle('on',f);
 function facts(){
  $('kg').value=st.kg;fill($('kg'));$('kgv').textContent=st.kg?st.kg+' kg':'leer';const op=[...document.querySelectorAll('#phys details')].map(e=>e.open);
  $('phys').innerHTML=physics(b,st.kg,kk()).rows.map((r,i)=>`<details ${op[i]?'open':''}><summary><i class="st ${r[0]}"></i><span>${r[1]}</span><b>${r[2]}</b>${ico('next')}</summary><p class="m">${r[3]}</p></details>`).join('')||'<p class="m">Hier liegt alles flach auf dem Boden.</p>';
- $('est').textContent=st.cal==2.5?'Modellrechnung. Genauer wird es, wenn ihr unter „Stoff“ die Biegung einmesst.':`Modellrechnung mit ${de(st.cal)} cm gemessenem Durchhang.`;
+ $('est').textContent=st.cal==2.5?'Modellrechnung. Genauer wird es, wenn ihr unter „Farbe“ die Biegung einmesst.':`Modellrechnung mit ${de(st.cal)} cm gemessenem Durchhang.`;
 }
 const go=(n,drop=true)=>{s=n;detail();$('body').scrollTop=0;R3&&R3.show(drop)};
 const info=on=>{if(on){s0=s;mode='info';go(b.s.length-1,false)}else{mode='bau';go(s0,s0==b.s.length-1)}};
@@ -186,24 +197,25 @@ function finish(){
 }
 function route(){
  const h=location.hash.slice(1),q=BUILDS.find(x=>x.id==h);
- $('app').hidden=!!q;$('detail').hidden=!q;
+ $('app').hidden=!!q;$('app').classList.toggle('pick',h=='teile');$('show').hidden=h!='teile';$('detail').hidden=!q;
  if(q){if(b!=q){b=q;s=0;mode='bau';yaw=q.yaw*rad;detail();if(!st.hint){st.hint=1;save();$('hint').classList.remove('off');setTimeout(()=>$('hint').classList.add('off'),4000)}R3&&R3.show(true)}return}
- b=null;view=['teile','stoff'].includes(h)?h:'';for(const[i,v]of[['v-ideen',''],['v-teile','teile'],['v-stoff','stoff']])$(i).hidden=v!=view;
+ b=null;document.title='funz-it';view=['teile','stoff'].includes(h)?h:'';for(const[i,v]of[['v-ideen',''],['v-teile','teile'],['v-stoff','stoff']])$(i).hidden=v!=view;
  document.querySelectorAll('#tabs button').forEach(e=>e.dataset.go==view?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
- view=='teile'?parts():view?cloth():ideas();scrollTo(0,view?0:keep);
+ if(view=='teile'&&!st.set){st.set=1;save()}view=='teile'?parts():view?(cloth(),mine()):ideas();if(!view&&toList){toList=0;keep=$('ideas').offsetTop}scrollTo(0,view?0:keep);
 }
 const open=id=>{if(!b&&!view)keep=scrollY;location.hash=id};
 $('proof').innerHTML=PROOF.map(p=>`<p><b>${p[0]}</b><br>${p[1]} <span class="m">Offen: ${p[2]}.</span></p>`).join('');
 $('inv').innerHTML=PARTS.map(p=>`<div class="part" id="p-${p.id}">${pic(p.id)}<div><b>${p.n}</b><small></small></div><div class="step"><button data-d="-1" aria-label="${p.n} weniger">&minus;</button><output></output><button data-d="1" aria-label="${p.n} mehr">+</button></div></div>`).join('');
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t){const z=e.target.closest('.part.zero');if(!z)return;t=z.querySelector('[data-d="1"]')}const d=t.dataset;
  if('go'in d){if(!view)keep=scrollY;location.hash=d.go}else if(d.b)open(d.b);else if(d.f){toggle('fav',d.f);const x=$('cats').scrollLeft;ideas();$('cats').scrollLeft=x}
  else if(d.d){const k=t.closest('.part').id.slice(2);st.inv[k]=Math.max(0,Math.min(PN[k].max,st.inv[k]+ +d.d));save();parts()}});
 $('cats').onclick=e=>{const t=e.target.closest('button');if(t){const x=$('cats').scrollLeft,y=$('ideas').offsetTop;cat=t.textContent;ideas();$('cats').scrollLeft=x;if(scrollY>y)scrollTo(0,y+56)}};
 $('herogo').onclick=()=>star?open(star.id):location.hash='teile';$('dice').onclick=()=>{const L=can().filter(q=>q!=star),N=L.filter(q=>!st.done.includes(q.id)),M=N.length?N:L;star=M[Math.floor(Math.random()*M.length)];hero()};
-$('more').onclick=()=>{more=!more;ideas()};
+$('show').onclick=()=>{cat='Alle';toList=1;location.hash=''};$('more').onclick=()=>{more=!more;ideas()};
 $('cols').onclick=e=>{const t=e.target.closest('button');if(t){st.col=+t.dataset.i;for(const k in img)if(k.startsWith('hero-'))delete img[k];save();cloth();R3&&R3.thumbs()}};
 $('cal').oninput=e=>{st.cal=+e.target.value;save();cloth()};$('kg').oninput=e=>{st.kg=+e.target.value;save();facts();R3&&R3.show(false)};
 $('fav').onclick=()=>{toggle('fav',b.id);favs()};$('back').onclick=()=>{location.hash=''};$('info').onclick=()=>info(true);$('close').onclick=()=>info(false);
+$('now').onclick=e=>{if(e.target.closest('#got')){for(const[k,n]of miss(b))st.inv[k]=Math.min(PN[k].max,(st.inv[k]||0)+n);st.set=1;save();detail()}};
 $('steps').onclick=e=>{const t=e.target.closest('button');if(t)go(+t.dataset.i)};
 $('prev').onclick=()=>go(s-1);$('next').onclick=()=>{if(mode=='fertig')return location.hash='';s<b.s.length-1?go(s+1):finish()};
 addEventListener('hashchange',route);
