@@ -175,6 +175,51 @@ globalThis.BUILDS=[
  ['Körper aufstellen','Die feste Matratze zusammenklappen und hochkant hinstellen.',[['G',0,42,0,H],['G',0,42,-14,H]]],
  ['Schultern auflegen','Die dünne Matratze falten und mittig obendrauf legen.',[['D',0,84,0],['D',0,91,0]]],
  ['Hals und Kopf','Ein Dreieckskissen hochkant daraufstellen, das zweite quer als Kopf obendrauf legen.',[['W',0,125,16.5,-H],['W',0,152,4]]]]},
+{id:'dino',load:[30,0],n:'Dino',c:'Fahren',yaw:30,need:{sofa:1,rocker:2,button:4},tip:'Zacken aus Papier an den Rückenkamm stecken. Gebrüllt wird beim Reiten.',safe:'Der Rückenkamm steht nur auf. Festhalten ist erlaubt, daran hochziehen nicht.',s:[
+ ['Körper auslegen','Beide Matratzen ausgeklappt übereinanderlegen, die feste unten.',[...G,...D]],
+ ['Kamm und Schwanz','Einen Rocker mit der flachen Seite nach unten auf den Rücken stellen, den anderen flach hinten anlegen.',[['R',-30,21,0],['R',-84,10.5,0,-H,H]]],
+ ['Kopf aufsetzen','Beide Dreieckskissen nach vorn: eines auf die Matratze als Hals, eines auf den Boden als Schnauze.',[['W',65.5,21,0],['W',102.5,0,0]]],
+ ['Beine anlehnen','Vier Buttons hochkant an die Seiten stellen.',[wheel(-58,1,42),wheel(58,1,42),wheel(-58,-1,42),wheel(58,-1,42)]]]},
+{id:'rennstrecke',load:[-14,0],dir:0,n:'Rennstrecke',c:'Fahren',yaw:32,need:{sofa:1,button:6},tip:'Zwei Autos gleichzeitig loslassen. Wer trifft das Ziel in der Mitte?',safe:'Die Rampe ist nur für Spielautos. Ohne Stützen sinkt sie unter einem Kind bis zum Boden durch.',s:[basis,
+ ['Startrampe auflegen','Die dünne Matratze ausgeklappt auflegen, eine Hälfte bündig auf dem Podest.',rampe('D',42,28)],
+ ['Leitplanken legen','Je drei Buttons links und rechts der Strecke auslegen.',[145,185,225].flatMap(x=>[['B',x,0,30],['B',x,0,-30]])],
+ ['Ziel aufstellen','Beide Dreieckskissen nebeneinander quer ans Ende stellen.',[['W',264,0,27],['W',264,0,-27]]]]},
+{id:'kegelbahn',load:[-64,0],dir:0,n:'Kegelbahn',c:'Bewegen',yaw:-32,need:{sofa:1,button:6},tip:'Statt der Buttons gehen auch leere Flaschen als Kegel.',safe:'Nur mit weichen Bällen spielen. Die Rückwand hält nur über die Ecke.',s:[
+ ['Bahn auslegen','Die dünne Matratze ganz ausklappen.',[['D',-42,0,0],['D',42,0,0]]],
+ ['Ballfang aufstellen','Die feste Matratze hochkant im rechten Winkel ans Ende stellen.',[['G',150,42,0,H,H],['G',108,42,42,H,0]]],
+ ['Kegel stapeln','Drei Türme aus je zwei Buttons im Dreieck aufstellen.',[[102,0],[130,19],[130,-19]].flatMap(([x,z])=>[['B',x,0,z],['B',x,7,z]])],
+ ['Banden legen','Die Dreieckskissen links und rechts neben die Bahn legen.',[['W',20,0,60.5,0,H],['W',20,0,-60.5,0,H]]]]},
+{id:'kueche',load:[0,66],n:'Spielküche',c:'Verstecken',yaw:24,need:{sofa:1,button:4},tip:'Vier Buttons sind die Herdplatten. Töpfe und Kochlöffel aus der echten Küche dazu.',safe:'Nichts Heißes darauf abstellen, auch nicht zum Spielen.',s:[
+ ...podest,['Herdplatten auflegen','Vier Buttons im Quadrat auf die Arbeitsfläche legen.',[[-18,-18],[18,-18],[-18,18],[18,18]].map(([x,z])=>['B',x,42,z])],
+ ['Ablage aufstellen','Beide Dreieckskissen hochkant dahinterstellen. Darauf ist Platz für Gewürze.',[['W',20,27,-42,-H],['W',-20,27,-42,-H]]]]},
+{id:'superparcours',aus:1,load:[0,-62],n:'Superparcours',c:'Bewegen',yaw:22,need:{sofa:1,rocker:1,button:6},tip:'Die Dreieckskissen bleiben frei und markieren Start und Ziel.',safe:'Braucht rund 3,6 x 2,1 m. Alle laufen in dieselbe Richtung.',s:[
+ ['Lange Gerade auslegen','Die feste Matratze ganz ausklappen.',[['G',-42,0,-62],['G',42,0,-62]]],
+ ['Kurve bauen','Die dünne Matratze falten und an das linke Ende legen.',[['D',-140,0,0],['D',-140,7,0]]],
+ ['Hügel aufstellen','Den Rocker mit der flachen Seite nach unten an das rechte Ende stellen.',[['R',140,0,0,0,H]]],
+ ['Trittsteine legen','Sechs Buttons in einer Reihe mit etwa 12 cm Abstand legen.',[-110,-66,-22,22,66,110].map(x=>['B',x,0,62])]]},
+{id:'wackelturm',adr:1,load:[56,62],n:'Wackelturm',c:'Verstecken',yaw:24,need:{sofa:1,rocker:2,button:6},tip:'Als Spiel: abwechselnd ein Teil auflegen. Bei wem fällt der Turm?',safe:'Der Turm ist 1,38 m hoch und soll am Ende umfallen. Nicht darunter sitzen und nicht hochklettern.',s:[
+ ...podest,['Scheibe auflegen','Beide Rocker flach zu einer runden Scheibe zusammenlegen.',scheibe(0,42,0)],
+ ['Buttons stapeln','Alle sechs Buttons in der Mitte übereinanderstapeln.',[0,1,2,3,4,5].map(i=>['B',0,63+7*i,0])],
+ ['Spitze aufsetzen','Ein Dreieckskissen ganz oben auflegen, das andere als Tritt davorstellen.',[['W',0,105,0],['W',0,0,61,0,H]]]]},
+{id:'theater',load:[0,0],n:'Theaterbühne',c:'Bewegen',yaw:-24,need:{sofa:1,arches:1},tip:'Lampe an, Musik an, Eintrittskarten verteilen.',safe:'Nicht an den 84 cm hohen Bögen hochklettern. Die Kante der Bühne ist 14 cm hoch.',s:[
+ ['Bühne auslegen','Die feste Matratze ganz ausklappen.',G],
+ ['Bühnenbild aufstellen','Die Arches mit eingesetzten Bögen verbunden lassen und im rechten Winkel hinter die Bühne stellen.',[['A',42,0,-49],['A',91,0,-14,0,H],['C',42,0,-49],['C',91,0,-14,0,H]]],
+ ['Vorbühne anlegen','Die dünne Matratze ausgeklappt davorlegen.',[['D',-42,0,84],['D',42,0,84]]],
+ ['Ehrenplätze stellen','Beide Dreieckskissen als Lehnen für das Publikum davorstellen.',[['W',-34,0,176,0,H],['W',34,0,176,0,H]]]]},
+{id:'fensterbett',load:[-10,0],dir:0,n:'Bett mit Fenstern',c:'Ausruhen',yaw:24,need:{sofa:1,arches:1},tip:'Ein Tuch über die Bögen hängen, dann wird es ein Himmelbett.',safe:'Die Bögen stehen frei im Winkel. An eine Wand schieben, wenn ein Kind darin schläft.',s:[
+ ['Bett auslegen','Beide Matratzen ausgeklappt übereinanderlegen. Die Liegefläche misst 168 x 84 cm.',[...G,...D]],
+ ['Fenster aufstellen','Die Arches verbunden lassen und im rechten Winkel um das Kopfende stellen.',[['A',-42,0,-49],['A',-91,0,-14,0,-H]]],
+ ['Kopfteil und Vorleger','Ein Dreieckskissen als Kopfteil auflegen, das andere ans Fußende. Die Bogen-Einsätze liegen als Teppich davor.',[['W',-65.5,21,0],['W',65.5,21,0],['C',-26,7,98,-H],['C',22,7,98,-H]]]]},
+{id:'vulkan',load:[0,0],n:'Vulkan',c:'Verstecken',yaw:30,need:{sofa:1,donut:1},tip:'Rote und gelbe Tücher aus dem Krater werfen. Rundherum ist alles Lava.',safe:'Der Kraterrand liegt 56 cm hoch. Den Ring beim Einsteigen festhalten, er liegt nur auf.',s:[
+ basis,['Krater aufsetzen','Den Donut-Ring auf das Podest legen und ein Innenkissen hineindrücken.',[['O',0,28,0],['K',0,28,0]]],
+ ['Aufstieg bauen','Ein Dreieckskissen aufstellen und das zweite umgedreht dazwischenklemmen.',stufe(-1)],
+ ['Lava auslegen','Die dünne Matratze ausgeklappt davorlegen, Deckel und zweites Innenkissen als rettende Steine daneben.',[['D',0,0,84],['D',0,0,168],['U',90,0,8],['K',84,0,92]]]]},
+{id:'autokino',load:[25,0],n:'Autokino',c:'Fahren',yaw:-28,need:{sofa:1,button:5},tip:'Tablet vor die Leinwand stellen, Popcorn dazu, Licht aus.',safe:'Die Leinwand steht nur, solange sie geknickt ist. Kein schweres Tablet daran lehnen, sondern davorstellen.',s:[
+ ['Auto auslegen','Die feste Matratze ganz ausklappen.',G],
+ ['Sitzreihen setzen','Ein Dreieckskissen ganz nach hinten, das zweite in die Mitte.',[['W',-65.5,14,0],['W',-3.5,14,0]]],
+ ['Leinwand aufstellen','Die dünne Matratze hochkant davorstellen und in der Mitte leicht knicken.',[['D',167.25,42,38.06,H,65],['D',167.25,42,-38.06,H,115]]],
+ ['Räder anlehnen','Vier Buttons hochkant an die Seiten stellen.',[wheel(-52,1,42),wheel(52,1,42),wheel(-52,-1,42),wheel(52,-1,42)]],
+ ['Lenkrad übergeben','Den fünften Button hält das Kind in den Händen.',[steer(46)]]]},
 {id:'podest',load:[0,0],n:'Kletterpodest',c:'Bewegen',yaw:30,need:{sofa:1},safe:'Runterspringen nur auf weichen, freien Boden. Immer nur ein Kind oben.',s:[
  ...podest,['Stufe bauen','Ein Dreieckskissen aufstellen, das zweite umgedreht zwischen Podest und erstes Kissen klemmen. So entsteht eine 33 cm hohe Stufe ohne Spalt.',stufe(1)]]},
 {id:'runde',load:[0,0],n:'Abenteuerrunde',c:'Bewegen',yaw:25,need:{sofa:1,rocker:2,button:6},safe:'Alle laufen in dieselbe Richtung. Auf dem Podest immer nur ein Kind.',s:[
@@ -356,6 +401,44 @@ globalThis.BUILDS=[
  ['Zwischenboden auflegen','Die dünne Matratze falten und mittig auflegen.',[['D',0,56,0],['D',0,63,0]]],
  ['Kapsel aufstellen','Die feste Matratze mit dem Knick nach oben steil daraufstellen.',spitz('G',70,70)],
  ['Spitze und Rampe','Ein Dreieckskissen auf den First legen, das andere als Einstieg davorstellen.',[['W',0,70+spitzTop('G',70),0],['W',0,0,61,0,H]]]]},
+{id:'pizza',load:[42,48],n:'Riesenpizza',c:'Ausruhen',yaw:22,need:{donut:1,button:4},tip:'Vier Buttons sind die Salami. Bestellung aufnehmen, belegen, servieren.',safe:'Der Tisch ist weich. Nichts Heißes darauf abstellen.',s:[
+ ['Tisch schließen','Beide Innenkissen in den Donut-Ring legen.',[['O',0,0,0],['K',0,0,0],['K',0,14,0]]],
+ ['Teig auflegen','Den Deckel bündig darauflegen.',[['U',0,28,0]]],
+ ['Pizza belegen','Vier Buttons im Kreis auflegen.',[[26,0],[-26,0],[0,26],[0,-26]].map(([x,z])=>['B',x,35,z])]]},
+{id:'schildkroete',load:[-4,0],dir:0,n:'Schildkröte',c:'Fahren',yaw:30,need:{donut:1,button:6},safe:'Der Panzer ist 35 cm hoch. Kleine Kinder beim Auf- und Absteigen halten.',tip:'Langsam reiten. Schildkröten haben es nie eilig.',s:[
+ ['Panzer füllen','Beide Innenkissen in den Donut-Ring legen.',[['O',0,0,0],['K',0,0,0],['K',0,14,0]]],
+ ['Panzer schließen','Den Deckel bündig darauflegen.',[['U',0,28,0]]],
+ ['Füße und Kopf','Vier Buttons als Füße anlegen, zwei übereinander als Kopf nach vorn.',[...[45,135,225,315].map(a=>['B',58.5*Math.cos(a*Math.PI/180),0,58.5*Math.sin(a*Math.PI/180)]),['B',58.5,0,0],['B',58.5,7,0]]]]},
+{id:'krake',load:[0,0],n:'Krake',c:'Fahren',yaw:26,need:{donut:1,roll:4},tip:'Auf den Armen kann man balancieren.',safe:'Die Rolls rollen weg, wenn man darauftritt. Barfuß und mit Hand balancieren.',s:[
+ ['Kopf füllen','Beide Innenkissen in den Donut-Ring legen.',[['O',0,0,0],['K',0,0,0],['K',0,14,0]]],
+ ['Kopf schließen','Den Deckel bündig darauflegen.',[['U',0,28,0]]],
+ ['Arme anlegen','Vier Rolls sternförmig an den Kopf schieben.',[45,135,225,315].map(a=>['L',75*Math.sin(a*Math.PI/180),0,75*Math.cos(a*Math.PI/180),0,a])]]},
+{id:'manege',load:[0,0],n:'Zirkusmanege',c:'Bewegen',yaw:26,need:{donut:1,button:6},tip:'In der Mitte steht der Star, außen laufen die Pferde im Kreis.',safe:'Die Mitte ist 35 cm hoch. Zwischen den Buttons sind gut 40 cm frei, für Kleine enger legen.',s:[
+ ['Podium füllen','Beide Innenkissen in den Donut-Ring legen.',[['O',0,0,0],['K',0,0,0],['K',0,14,0]]],
+ ['Podium schließen','Den Deckel bündig darauflegen.',[['U',0,28,0]]],
+ ['Manege auslegen','Sechs Buttons im gleichen Abstand rundherum legen.',[0,60,120,180,240,300].map(a=>['B',74*Math.cos(a*Math.PI/180),0,74*Math.sin(a*Math.PI/180)])]]},
+{id:'schlagzeug',load:[0,0],n:'Schlagzeug',c:'Ausruhen',yaw:14,need:{pouf:2,button:6},tip:'Mit Kochlöffeln trommeln. Jede Trommel klingt anders dumpf.',safe:'Hier kann wenig passieren. Nur die Ohren der Eltern leiden.',s:[
+ ['Hocker stapeln','Zwei Buttons übereinanderlegen.',[['B',0,0,0],['B',0,7,0]]],
+ ['Große Trommeln stellen','Je einen Pouf schräg links und rechts davorstellen.',[['P',-38,0,30],['P',38,0,30]]],
+ ['Kleine Trommeln stapeln','Je zwei Buttons an beiden Seiten stapeln.',[-56,56].flatMap(x=>[['B',x,0,-6],['B',x,7,-6]])]]},
+{id:'siegerpodest',load:[0,0],n:'Siegertreppchen',c:'Ausruhen',yaw:12,need:{cube:3,button:2},tip:'Medaillen aus Pappe basteln und zur Siegerehrung Musik anmachen.',safe:'Der erste Platz ist 50 cm hoch und nur 25 cm breit. Sitzen statt stehen und festhalten.',s:[
+ ['Platz zwei stellen','Einen Cube hinstellen, 25 cm hoch.',[['Q',-25.2,0,0]]],
+ ['Platz eins stapeln','Zwei Cubes danebenstapeln, 50 cm hoch.',[['Q',0,0,0],['Q',0,25,0]]],
+ ['Platz drei stapeln','Zwei Buttons auf der anderen Seite stapeln, 14 cm hoch.',[['B',29,0,0],['B',29,7,0]]]]},
+{id:'huepfbahn',load:[-58,0],n:'Hüpfbahn',c:'Bewegen',yaw:22,need:{huepf:2,button:3},safe:'Laut Hersteller bis 40 kg je Polster. Immer nur ein Kind auf der Bahn.',s:[
+ ['Hüpfpolster hinlegen','Beide Polster mit 32 cm Abstand hintereinanderlegen.',[['H',-58,0,0],['H',58,0,0]]],
+ ['Buttons legen','Einen Button genau in die Lücke, je einen an Start und Ziel.',[['B',0,0,0],['B',-122,0,0],['B',122,0,0]]]]},
+{id:'breithuegel',load:[0,21],n:'Breiter Rutschhügel',c:'Rutschen',yaw:26,need:{slide:4},tip:'Breit genug, um zu zweit um die Wette zu rutschen.',safe:'Alle klettern auf derselben Seite hoch. Oben ist nur eine Kante, also gleich hinsetzen.',s:[
+ ['Rutschseite aufstellen','Zwei Slides nebeneinanderstellen, die hohen Seiten nach hinten.',[['S',0,0,21],['S',0,0,-21]]],
+ ['Kletterseite ansetzen','Die anderen beiden Rücken an Rücken dagegenschieben.',[['S',0,0,21,0,180],['S',0,0,-21,0,180]]]]},
+{id:'minisessel',load:[8,0],dir:0,n:'Mini-Sessel',c:'Ausruhen',yaw:42,need:{mini:1},safe:'Die Sitzfläche ist 42 cm hoch und schmal. Kleine Kinder beim Hinsetzen halten.',s:[
+ ['Erste Matratze falten','Eine Mini-Matratze zusammenklappen und hinlegen.',[['g',0,0,0],['g',0,10.5,0]]],
+ ['Zweite Matratze falten','Die andere genauso falten und bündig darauflegen.',[['g',0,21,0],['g',0,31.5,0]]],
+ ['Lehne und Tischchen','Ein Dreieckskissen hinten auflegen, das andere hochkant danebenstellen.',[['w',-18.5,42,0],['w',10,27,-36,-H]]]]},
+{id:'loungerburg',load:[-6,4],ymax:60,n:'Lounger-Burg',c:'Verstecken',yaw:14,need:{lounger:1},safe:'Dach und rechte Wand halten nur über den Knick und sind schwerer als beim Spielsofa. Zwei Erwachsene bauen auf, niemand klettert darauf.',s:[
+ ['Zwei Wände aufstellen','Eine Matratze hochkant im rechten Winkel aufstellen, als linke Wand und Rückwand.',[['G',-42,42,0,H,-H],['G',0,42,-42,H,180]]],
+ ['Dach und dritte Wand','Die zweite Matratze im rechten Winkel knicken: eine Hälfte steht rechts, die andere liegt auf der linken Wand auf.',[['G',34,42,0,H,H],['G',-8,84,0]]],
+ ['Brüstung und Vorhof','Ein L-Kissen auf das Dach legen, das andere vor den Eingang.',[['N',-8,98,0],['N',0,0,100]]]]},
 {id:'huepfen',load:[0,0],n:'Hüpfstation',c:'Bewegen',yaw:28,need:{huepf:1,button:2},safe:'Laut Hersteller bis 40 kg. Immer nur ein Kind, rundherum frei halten.',s:[
  ['Hüpfpolster hinlegen','Das Polster auf rutschfesten Boden legen. Innen sitzt ein Taschenfederkern.',[['H',0,0,0]]],
  ['Auf- und Abstieg legen','Je einen Button vor die kurzen Seiten.',[['B',66,0,0],['B',-66,0,0]]]]},
@@ -697,6 +780,14 @@ globalThis.physics=(b,kg,k=1)=>{
  if(b.id=='schnecke')out.rows.push(['warn','Schneckenhaus','2 Keile nötig','Der Ring steht nur auf einer Linie. Seitlich ist er 28 cm breit und 84 cm hoch.']);
  if(b.id=='traktor')out.rows.push(['warn','Räder','lehnen nur an','Ein Stoß von innen drückt sie weg.']);
  if(b.id=='burgbrunnen')out.rows.push(['ok','Bögen im Winkel','stützen sich','Der Ring im Hof hält sie zusätzlich an ihrem Platz.']);
+ if(b.id=='rennstrecke')out.rows.push(['bad','Auf der Rampe rutschen','nicht möglich','Die dünne Matratze überbrückt 84 cm ohne Stütze und sinkt unter einem Kind bis zum Boden. Für Autos reicht sie.']);
+ if(b.id=='wackelturm')tall(138,'Bis 63 cm steht der Turm breit. Der Stapel aus Buttons ist nur 32 cm breit.');
+ if(b.id=='kegelbahn')out.rows.push(['warn','Ballfang','durch die Ecke','Die Matratze steht nur, weil sie im rechten Winkel geknickt ist.']);
+ if(b.id=='theater'||b.id=='fensterbett')out.rows.push(['ok','Bögen im Winkel','stützen sich','Gerade ausgeklappt kippen sie leicht um.']);
+ if(b.id=='vulkan')out.rows.push(['warn','Kraterring','liegt nur auf','Er wiegt laut Maßen gut 4 kg und verrutscht, wenn sich ein Kind am Rand hochzieht.']);
+ if(b.id=='dino')out.rows.push(['warn','Rückenkamm','steht nur auf','Der Rocker ist 21 cm breit und kippt zur Seite, wenn man daran zieht.']);
+ if(b.id=='siegerpodest')out.rows.push(['warn','Platz eins','25 cm breit','Zwei lose Cubes übereinander. Seitlich kippen sie leicht.']);
+ if(b.id=='loungerburg'){out.rows.push(['warn','Rechte Seite','hält über den Knick','Das Dach liegt nur links richtig auf und wiegt rund 4 kg.']);no()}
  if(b.id=='segelflieger'){const d=100*RHO*.07*g*.42**4/(8*E.D*.07**3/12);out.rows.push(['ok','Flügel hängen',f(d)+' cm','Ohne Last ragt jede Seite 42 cm frei heraus.'],['bad','Auf die Flügel setzen','nicht möglich','Die dünne Matratze klappt am Rand nach unten.'])}
  if(b.id=='hausboot'){out.rows.push(['ok','Halt der Kajüte','Reibwert 0,22','Das Dach steht steil, Cord auf Cord rutscht laut Hersteller kaum.']);no()}
  if(b.id=='waschstrasse')out.rows.push(['ok','Dach über der Durchfahrt','20 cm frei','Zwei Lagen dünne Matratze hängen auf dieser Strecke praktisch nicht durch.'],['bad','Auf das Dach klettern','verboten','Fläche in 82 cm Höhe.']);
