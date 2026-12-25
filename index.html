@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>funz-it</title>
 <meta name="description" content="Bauideen für Spielsofas: Teile eingeben, passende Ideen sehen und Schritt für Schritt in 3D nachbauen. Unabhängiges Projekt, keine Verbindung zu Funzy.">
-<meta name="theme-color" content="#2b7596"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="funz-it"><meta property="og:title" content="funz-it"><meta property="og:description" content="108 Bauideen fürs Spielsofa, Schritt für Schritt in 3D."><meta property="og:image" content="assets/vorschau.jpg">
+<meta name="theme-color" content="#2b7596"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="funz-it"><meta property="og:title" content="funz-it"><meta property="og:description" content="117 Bauideen fürs Spielsofa, Schritt für Schritt in 3D."><meta property="og:image" content="assets/vorschau.jpg">
 <style>@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(assets/fredoka-500.woff2) format('woff2')}@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(assets/fredoka-600.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(assets/nunito-400.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(assets/nunito-700.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d212c);--ink:light-dark(#12303e,#f2ede3);--mute:light-dark(#54707b,#a3b8c2);--soft:light-dark(#edf3f5,#1a3744);--sea:light-dark(#22698a,#8cc6e0);--hot:#f0793a;--hotink:#2a1003}
@@ -41,15 +41,15 @@ button:active{transform:scale(.96)}:focus-visible{outline:3px solid var(--hot);o
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px}.cell{position:relative}
 .pic{display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#437f99}.pic img{display:block;width:100%;height:100%;object-fit:cover}
 .card{display:block;width:100%;text-align:left}.card b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:18px;margin-top:9px}.card b svg{width:17px;height:17px;flex:none;stroke-width:3.4;color:light-dark(#2f8a54,#62c48a)}
-.card small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:400}.cell>.ic{position:absolute;top:6px;right:6px;color:#fff;background:#12303e8c}.on svg{fill:var(--hot);stroke:var(--hot)}
+.card small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:400}.adr{position:absolute;top:10px;left:10px;padding:4px 11px;border-radius:13px;background:var(--hot);color:var(--hotink);font:600 14px/1.3 Fredoka,system-ui,sans-serif}.cell>.ic{position:absolute;top:6px;right:6px;color:#fff;background:#12303e8c}.on svg{fill:var(--hot);stroke:var(--hot)}
 #more{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;margin-top:28px;font-size:20px;text-align:left;background:var(--soft);border-radius:18px;padding-inline:18px}#more svg{rotate:90deg}#more[aria-expanded=true] svg{rotate:-90deg}#no{margin-top:18px}
-#none{padding-block:24px}#own{margin-top:28px}#own a{color:inherit;display:inline-block;padding:10px 16px 10px 0}
+#none{padding-block:24px}.eltern{padding:12px 16px;border-radius:16px;background:light-dark(#ffe3d3,#4a2414);color:light-dark(#4a1d06,#ffe3d3)}.eltern b{font:600 18px/1.3 Fredoka,system-ui,sans-serif}#adrt{margin-bottom:18px}#now .eltern{margin-bottom:12px}#own{margin-top:28px}#own a{color:inherit;display:inline-block;padding:10px 16px 10px 0}
 @media(min-width:760px){#hero h1{font-size:64px}.grid{grid-template-columns:repeat(4,1fr);gap:32px 20px}#hero>div{padding-bottom:34px}}
 </style>
 <main id="v-ideen">
 <section id="hero"><img alt="" id="heroimg" hidden><b id="brand">funz-it<small>Bauideen fürs Spielsofa</small></b><div><span id="herok">Heute bauen wir</span><h1 id="heron"></h1><p id="herop"></p><div class="do"><button class="main" id="herogo"></button><button class="ic" id="dice" aria-label="Andere Idee vorschlagen"><svg viewBox="0 0 24 24"><use href="#i-mix"/></svg></button></div></div></section>
 <section id="ideas"><h2 id="found" aria-live="polite"></h2><nav id="cats" aria-label="Ideen filtern"></nav>
-<p id="none" class="m"></p><div class="grid" id="yes"></div>
+<div class="eltern" id="adrt" hidden><b>Adrenalin-Bauten</b><p>Hoch, wackelig oder steil. Eltern bauen mit und bleiben die ganze Zeit in Reichweite.</p></div><p id="none" class="m"></p><div class="grid" id="yes"></div>
 <button id="more" aria-controls="no"><span></span><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button><div class="grid" id="no"></div>
 <p class="m" id="own">Unabhängiges Privatprojekt, keine Verbindung zu Funzy.<br><a href="impressum.html">Über das Projekt</a> <a href="datenschutz.html">Datenschutz</a></p></section>
 </main>
@@ -109,12 +109,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 <section id="m-bau"><div id="line"><div id="steps"></div><button class="ic" id="play" hidden aria-label="Aufbau abspielen"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button></div><div id="now" aria-live="polite"></div></section>
 <section id="m-info" hidden><div class="bar"><h2 style="font-size:26px;margin:0">Hält das?</h2><button class="ic" id="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
 <div id="kgl"><label for="kg">Gewicht des Kindes</label><span id="kgv"></span></div><input type="range" id="kg" min="0" max="40" step="1"><div id="phys"></div>
-<h2>Sicher bauen</h2><p id="safe"></p><p class="m" style="margin-top:8px">Ab 12 Monaten und nur unter Aufsicht. Rutschfester Untergrund, 2 m Abstand zu harten Gegenständen, nicht am Fenster aufbauen. Standflächen höchstens 60 cm hoch, Spielsofa laut Hersteller bis 120 kg belastbar.</p>
+<h2>Sicher bauen</h2><p id="safe"></p><p class="m" style="margin-top:8px">Ab 12 Monaten und nur unter Aufsicht. Rutschfester Untergrund, 2 m Abstand zu harten Gegenständen, nicht am Fenster aufbauen. Kinder sollten höchstens auf 60 cm hohen Flächen stehen, Adrenalin-Bauten gehen teils darüber hinaus. Spielsofa laut Hersteller bis 120 kg belastbar.</p>
 <h2>Platz und Teile</h2><div id="facts"></div><div class="need" id="need"></div><p class="m" id="est"></p><p class="m" id="src"></p></section>
 <section id="done" hidden></section></div>
 <div id="bar"><button class="ic" id="prev" aria-label="Schritt zurück"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg></button><button class="main" id="next"></button></div></main></div>
 <script src="assets/three.min.js"></script>
-<script src="builds.js?v=853bca7d"></script>
+<script src="builds.js?v=782da106"></script>
 <script>
 {
 const $=i=>document.getElementById(i),rad=Math.PI/180,de=n=>String(n).replace('.',','),ico=(n,c='')=>`<svg viewBox="0 0 24 24" class="${c}"><use href="#i-${n}"/></svg>`;
@@ -132,21 +132,21 @@ const setPic=(id,u)=>{img[id]=u;document.querySelectorAll(`[data-i="${id}"]`).fo
 const list=(a)=>a.length>1?a.slice(0,-1).join(', ')+' und '+a.at(-1):a[0]||'';
 const toggle=(l,id)=>{const i=st[l].indexOf(id);i<0?st[l].push(id):st[l].splice(i,1);save()};
 
-const card=q=>{const m=miss(q),f=st.fav.includes(q.id);return`<div class="cell"><button class="card" data-b="${q.id}"><span class="pic">${pic(q.id)}</span><b>${q.n}${st.done.includes(q.id)?ico('check')+'<span style="position:absolute;clip-path:inset(50%)">gebaut</span>':''}</b><small>${m.length?`Es fehlt: ${list(m.map(x=>label(...x)))}`:q.s.length+' Schritte'}</small></button><button class="ic ${f?'on':''}" data-f="${q.id}" aria-pressed="${f}" aria-label="${q.n} merken">${ico('heart')}</button></div>`};
+const card=q=>{const m=miss(q),f=st.fav.includes(q.id);return`<div class="cell"><button class="card" data-b="${q.id}"><span class="pic">${pic(q.id)}</span>${q.adr?'<span class="adr">Adrenalin</span>':''}<b>${q.n}${st.done.includes(q.id)?ico('check')+'<span style="position:absolute;clip-path:inset(50%)">gebaut</span>':''}</b><small>${m.length?`Es fehlt: ${list(m.map(x=>label(...x)))}`:q.s.length+' Schritte'}</small></button><button class="ic ${f?'on':''}" data-f="${q.id}" aria-pressed="${f}" aria-label="${q.n} merken">${ico('heart')}</button></div>`};
 function hero(){
  const L=can();if(!star||miss(star).length)star=L.find(q=>!st.done.includes(q.id)&&q.id=='haengematte')||L.find(q=>!st.done.includes(q.id))||L[0]||null;
- $('herok').hidden=!star;$('heron').textContent=star?star.n:'Was habt ihr?';$('herop').textContent=star?`${star.s.length} Schritte mit ${list(Object.entries(star.need).map(x=>label(...x)))}`:'Gebt eure Teile an, dann seht ihr, was ihr bauen könnt.';
+ $('herok').hidden=!star;$('herok').textContent=star&&star.adr?'Adrenalin-Bau, nur mit Eltern':'Heute bauen wir';$('heron').textContent=star?star.n:'Was habt ihr?';$('herop').textContent=star?`${star.s.length} Schritte mit ${list(Object.entries(star.need).map(x=>label(...x)))}`:'Gebt eure Teile an, dann seht ihr, was ihr bauen könnt.';
  $('herogo').textContent=star?'Jetzt bauen':'Teile angeben';$('dice').hidden=L.length<2;const e=$('heroimg');e.hidden=!star;
  if(star){const u=img['hero-'+star.id]||img[star.id];if(u)e.src=u;else e.hidden=true;R3&&R3.hero(star)}
 }
 function ideas(){
  hero();
- const L=BUILDS.filter(q=>cat=='Alle'||(cat=='Gemerkt'?st.fav.includes(q.id):q.c==cat)),sum=q=>miss(q).reduce((a,m)=>a+m[1],0),yes=L.filter(q=>!sum(q)),no=L.filter(sum).sort((x,y)=>sum(x)-sum(y)),n=can().length;
+ const L=BUILDS.filter(q=>cat=='Alle'||(cat=='Gemerkt'?st.fav.includes(q.id):cat=='Adrenalin'?q.adr:q.c==cat)),sum=q=>miss(q).reduce((a,m)=>a+m[1],0),yes=L.filter(q=>!sum(q)),no=L.filter(sum).sort((x,y)=>sum(x)-sum(y)),n=can().length;
  $('found').textContent=n?`${n} ${n==1?'Idee':'Ideen'} für eure Teile`:'Alle Ideen';
- $('none').hidden=!!yes.length;$('none').textContent=cat=='Gemerkt'&&!no.length?'Noch nichts gemerkt. Tippt bei einer Idee auf das Herz.':'Dafür fehlen euch noch Teile.';
+ $('adrt').hidden=cat!='Adrenalin';$('none').hidden=!!yes.length;$('none').textContent=cat=='Gemerkt'&&!no.length?'Noch nichts gemerkt. Tippt bei einer Idee auf das Herz.':'Dafür fehlen euch noch Teile.';
  $('yes').innerHTML=yes.map(q=>card(q)).join('');$('no').innerHTML=no.map(q=>card(q)).join('');
  const op=more||!yes.length;$('more').hidden=!no.length||!yes.length;$('more').firstChild.textContent=`${no.length} weitere mit mehr Teilen`;$('more').setAttribute('aria-expanded',op);$('no').hidden=!op||!no.length;
- $('cats').innerHTML=['Alle',...new Set(BUILDS.map(q=>q.c)),'Gemerkt'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
+ $('cats').innerHTML=['Alle','Adrenalin',...new Set(BUILDS.map(q=>q.c)),'Gemerkt'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
 }
 function parts(){
  const base=can().length;
@@ -166,9 +166,9 @@ function detail(){
  $('steps').innerHTML=b.s.map((y,i)=>`<button class="${i<=s?'past':''}" data-i="${i}" aria-label="Schritt ${i+1} von ${b.s.length}: ${y[0]}" ${i==s?'aria-current="step"':''}></button>`).join('');
  const c={};x[2].forEach(q=>c[q[0]]=(c[q[0]]||0)+('GDg'.includes(q[0])?.5:1));
  const K={R:'rocker',B:'button',S:'slide',L:'roll',Q:'cube',P:'pouf',A:'arches',C:'arches',G:'sofa',D:'sofa',W:'sofa',O:'donut',K:'donut',U:'donut',H:'huepf',N:'lkissen',g:'mini',w:'mini',a:'miniarches',c:'miniarches'};if(b.need.lounger)K.G=K.N='lounger';
- $('now').innerHTML=`<p class="m n">Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${pic(K[k])}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+`<p class="safe">${b.safe}</p>`:''}`;
+ $('now').innerHTML=`${b.adr&&(!s||last)?`<div class="eltern"><b>Adrenalin-Bau: Eltern müssen aufpassen</b><p>${last?'Bleibt in Reichweite, solange der Bau steht. ':'Baut zusammen und lasst Kinder hier nie allein. '}${b.safe}</p></div>`:''}<p class="m n">Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${pic(K[k])}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+(b.adr?'':`<p class="safe">${b.safe}</p>`):''}`;
  $('need').innerHTML=Object.entries(b.need).map(x=>`<span>${pic(x[0])}${label(...x)}</span>`).join('');
- $('src').textContent=b.off?'Aufbau nach Bildern des Herstellers.':'Eigene Bauidee, am Modell geprüft, noch nicht real gebaut.';$('safe').textContent=b.safe;facts();
+ $('src').textContent=b.off?'Aufbau nach Bildern des Herstellers.':'Eigene Bauidee, am Modell geprüft, noch nicht real gebaut.';$('safe').textContent=(b.adr?'Adrenalin-Bau: Eltern müssen die ganze Zeit aufpassen. ':'')+b.safe;facts();
 }
 const favs=()=>{const f=st.fav.includes(b.id);$('fav').classList.toggle('on',f);$('fav').setAttribute('aria-pressed',f)};
 function facts(){
@@ -343,8 +343,8 @@ try{
    if(A&&sn<-.1){N=n.clone().negate();sn=-sn}if(!A&&(sn<-.1||n2.dot(u.clone().multiplyScalar(sn).addScaledVector(n,-cs))<.9))continue;
    const f=Math.atan2(Math.max(0,sn),cs),yw=(b&&b.yaw||30)*rad,sc=f>3?N.y:f<.1?-(u.x*Math.sin(yw)+u.z*Math.cos(yw))-(mid?((mid.x-a[1])*u.x+(mid.z-a[3])*u.z)/(b&&b.aus?-12:40):0):0;
    if(!best||sc>best.sc)best={sc,p,x,u,u2,n:N,f,w:'ag'.includes(a[0])?32.5:42,A}}
-  if(!best)return null;const l=best,low=l.p.y<TH[a[0]]+1;l.ax=l.u.clone().cross(l.n).normalize();l.two=!A&&Math.abs(l.u.y)>.1&&Math.abs(l.u2.y)>.1&&Math.abs(l.x.y)<.1;
-  l.from=(l.f>3?0:l.f<.1?low?180:105:A||Math.abs(l.x.y)>.9?150:l.n.y>0?50:l.f>1.8?180:b&&b.weit?165:8)*rad;l.c=[corners(a),corners(c)];l.min=Math.min(...l.c.flat().map(v=>v.y));return l};
+  if(!best)return null;const l=best,low=l.p.y<TH[a[0]]+1;l.ax=l.u.clone().cross(l.n).normalize();l.two=!A&&!(b&&b.starr)&&Math.abs(l.u.y)>.1&&Math.abs(l.u2.y)>.1&&Math.abs(l.x.y)<.1;
+  l.from=(l.f>3?0:l.f<.1?low?180:105:A||Math.abs(l.x.y)>.9?150:l.n.y>0?b&&b.starr?20:50:l.f>1.8?180:b&&b.weit?165:8)*rad;l.c=[corners(a),corners(c)];l.min=Math.min(...l.c.flat().map(v=>v.y));return l};
  const links=(L,b,mid)=>{const o=[];for(let i=0;i<L.length-1;i++)if(!o[i]){const l=link(L[i],L[i+1],b,mid);if(l){o[i]={l,k:0};o[i+1]={l,k:1}}}return o};
  // Stoffbahn in der Knickkante, verbindet beide Hälften
  const spine=(q,l)=>{const g=new T.CylinderGeometry(1.900,1.900,l.w*2-7,14,24),d=l.u.clone().add(l.u2).addScaledVector(l.n,-1).normalize(),m=new T.Matrix4().compose(l.p.clone().addScaledVector(d,1.250),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),l.x),new T.Vector3(1,1,1));
@@ -424,6 +424,7 @@ try{
   donutrunde:[[-111.6,25,-23.5],[-84.9,14,-76.2],[-35.5,7,-108.4],[9.3,25,-113.7],[52.5,7,-101.3],[88,28,-81],[136,28,-36],[111.6,7,23.5],[92.7,25,66.6],[47,14,104],[-9.3,25,113.7],[-52.5,7,101.3],[-103.1,7,48.8]],
   poufkreis:[[-11.8,25,66.8],[33.9,7,58.8],[63.8,7,23.2],[63.8,25,-23.2],[33.9,7,-58.8],[-11.8,7,-66.8],[-52,25,-43.6],[-67.9,7,0],[-52,7,43.6]],baumstamm:[[28.3,7,57.3],[59.6,7,23.2],[35.5,7,-53.2],[-9.7,7,-63.2],[-63.8,7,-4.1],[-49.8,7,40]],
   zweiberge:[[-57,28,0],[-26,28,0],[32,14,0],[76,14,0],[126,0,24],[84,0,74],[0,0,78],[-90,0,78],[-164,0,34],[-118.8,33,0]],treppenberg:[[42,28,0],[-18,14,0],[-62,14,0],[-112,0,20],[-70,0,74],[20,0,78],[108,0,72],[156,0,26],[103.8,33,0]],rutschberg:[[-12,53.5,0],[124,7,0,'s'],[104,7,54],[62,0,88],[4,0,84],[-60,0,78],[-112,0,30],[-54,27.3,0]],
+  riesenrutsche:[[10,68,0],[-98,14,0,'s'],[-60,30.4,0],[-22,56,0]],doppelrampe:[[78,82,0],[186,14,0,'s'],[206,0,76],[140,0,80],[-110,0,80],[-120,14,0],[-64,35.3,0],[-26,55.9,0],[30,82,0]],kletterland:[[42,42,0],[-28,36.6,0],[-66,48.2,0],[-124,0,20],[-84,0,76],[-12,0,72],[-12,31.7,0]],
   mattenrutsche:[[0,35,0],[38,35,0],[142,0,0,'s'],[122,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]],steilrutsche:[[0,56,0],[39,56,0],[134,0,0,'s'],[118,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]],
   breitrutsche:[[0,49,0],[41,49,0],[142,0,0,'s'],[122,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]],rutschburg:[[0,35,0],[38,35,0],[142,0,0,'s'],[122,0,78],[36,0,78],[-50,0,72],[-69,33,0]],
   krabbelberg:[[-12,37,0],[106,0,0,'s'],[80,0,80],[-10,0,80],[-106,0,34],[-54,22,0]],zweiseiten:[[0,42,0],[37,42,0],[134,0,0,'s'],[106,0,66],[56,0,106],[0,33,69],[0,42,0],[-37,42,0],[-134,0,0,'s'],[-106,0,66],[-56,0,106],[0,33,69]],
@@ -431,7 +432,7 @@ try{
   huepfrutsche:[[0,42,0],[37,42,21],[134,0,21,'s'],[104,0,78],[56,0,106],[0,33,69],[0,42,0],[-74.8,21,0],[-76,0,72],[-56,0,106],[0,33,69]],loungerrutsche:[[0,42,0],[41,42,0],[142,0,0,'s'],[122,0,-78],[36,0,-78],[-30,0,-78],[-84,0,-40],[-53,20,-8]],
   minirutsche:[[0,31.5,0],[30,31.5,0],[116,0,0,'s'],[96,0,62],[30,0,62],[-40,0,62],[-96,0,20],[-55,25,0]],
   rutsche:[[0,42,0],[37,42,21],[126,0,21,'s'],[118,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]]};
- const SL={mattenrutsche:[.354,81],rutschburg:[.354,81],steilrutsche:[.718,72],breitrutsche:[.458,82],krabbelberg:[.328,88],rutschberg:[.625,80],loungerrutsche:[.354,84],minirutsche:[.341,65],minirutschrunde:[.341,65],rutschrunde:[.354,81],rutschschloss:[.458,82],rutschrundegross:[.458,82]},LIE=['haengematte','rakete','gaestebett','liegewiese','raute','schlafwiese'],REST=.3;for(const w of Object.values(WAY)){for(let i=0;i<w.length;i++){const p=w[i],n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[2]-p[2]),k=Math.ceil(d/62);if(!p[1]&&!n[1]&&k>1){w.splice(i+1,0,...Array.from({length:k-1},(_,j)=>[p[0]+(n[0]-p[0])*(j+1)/k,0,p[2]+(n[2]-p[2])*(j+1)/k]));i+=k-1}}let t=0;w.forEach((p,i)=>{const n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[1]-p[1],n[2]-p[2]);p.r=n[3]=='s'?.8:p[3]=='s'?1.3:i?REST:.7;p.m=n[3]=='s'?1.15:.4+d/230;p.dir=Math.atan2(-(n[2]-p[2]),n[0]-p[0]);p.t=t;t+=p.r+p.m});w.T=t}
+ const SL={mattenrutsche:[.354,81],rutschburg:[.354,81],steilrutsche:[.718,72],breitrutsche:[.458,82],krabbelberg:[.328,88],rutschberg:[.625,80],riesenrutsche:[.675,74],doppelrampe:[.84,71],loungerrutsche:[.354,84],minirutsche:[.341,65],minirutschrunde:[.341,65],rutschrunde:[.354,81],rutschschloss:[.458,82],rutschrundegross:[.458,82]},LIE=['haengematte','rakete','gaestebett','liegewiese','raute','schlafwiese'],REST=.3;for(const w of Object.values(WAY)){for(let i=0;i<w.length;i++){const p=w[i],n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[2]-p[2]),k=Math.ceil(d/62);if(!p[1]&&!n[1]&&k>1){w.splice(i+1,0,...Array.from({length:k-1},(_,j)=>[p[0]+(n[0]-p[0])*(j+1)/k,0,p[2]+(n[2]-p[2])*(j+1)/k]));i+=k-1}}let t=0;w.forEach((p,i)=>{const n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[1]-p[1],n[2]-p[2]);p.r=n[3]=='s'?.8:p[3]=='s'?1.3:i?REST:.7;p.m=n[3]=='s'?1.15:.4+d/230;p.dir=Math.atan2(-(n[2]-p[2]),n[0]-p[0]);p.t=t;t+=p.r+p.m});w.T=t}
  const turn=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
  let face0=0,kidS=1,roam=null;
   // Oberfläche unter einem Punkt, eingesunken und durchgebogen: Füße und Hände liegen darauf statt darin
