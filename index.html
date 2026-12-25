@@ -494,7 +494,7 @@ try{
   if(vFrom&&!calm){const k=io(Math.min(1,(now-vT)/750));C.lerpVectors(vFrom.C,C,k);u=vFrom.u+(u-vFrom.u)*k}
   vNow={C:C.clone(),u};cam.position.copy(C).add(B);cam.left=-w*u/2;cam.right=w*u/2;cam.top=h*u/2;cam.bottom=-h*u/2;cam.updateMatrixWorld();cam.updateProjectionMatrix()};
  addEventListener('scroll',()=>{if(b&&kid.parent&&!raf)ask()},{passive:true});document.addEventListener('visibilitychange',()=>b&&ask());
- const show=drop=>{studio();r.setClearColor(0,0);clearTimeout(wait);wait=0;clearTimeout(idle);clear();paint();const last=s==b.s.length-1,ph=physics(b,st.kg,kk()),sit=last&&st.kg>0;if(shown!=b){shown=b;intro=performance.now();vel=0;vNow=null}vFrom=vNow;vT=performance.now();
+ const show=drop=>{studio();r.setClearColor(0,0);clearTimeout(wait);wait=0;clearTimeout(idle);clear();paint();const last=s==b.s.length-1,ph=physics(b,st.kg,kk()),sit=last&&st.kg>0;if(shown!=b){[...Object.keys(b.need),...new Set(b.s.flatMap(x=>x[2].map(e=>'k-'+e[0])))].forEach(k=>{if(!img[k]&&(PN[k]||KP[k[2]]))teilBild(k)});studio();r.setClearColor(0,0);clear();paint();shown=b;intro=performance.now();vel=0;vNow=null}vFrom=vNow;vT=performance.now();
   const all=b.s.flatMap(x=>x[2]).map(q=>bake(q,null,b));const full=frame(all),bz=new T.Box3();all.forEach(e=>{const p=e.attributes.position;for(let i=0;i<p.count-8;i++)bz.expandByPoint(V.fromBufferAttribute(p,i))});const z=bz.getSize(new T.Vector3());{let n=0;pts=[];b.s.forEach((x,i)=>x[2].forEach(()=>{const k=all[n++].boundingBox;if(i<=s)for(let j=0;j<8;j++)pts.push(new T.Vector3(j&1?k.max.x:k.min.x,j&2?k.max.y:k.min.y,j&4?k.max.z:k.min.z))}))}all.forEach(e=>e.dispose());
   $('facts').innerHTML=`<span><b>${Math.round(z.x)} x ${Math.round(z.z)} cm</b> Stellfläche</span><span><b>${Math.round(z.y)} cm</b> höchster Punkt</span>`;
   let at=.05,end=0;const KK=b.s.map(x=>links(x[2],b,cen));KK[s].forEach(k=>{if(drop&&k&&k.k&&k.l.f<.1&&k.l.from>3){const W=k.l.w*2;for(const v of k.l.c[0])pts.push(v.clone().addScaledVector(k.l.u,-W))}});b.s.forEach((x,i)=>{if(i>s)return;const K=KK[i];x[2].forEach((q,n)=>{const lk=K[n],o=mesh(q,ph,b,sit,lk);o.userData.sid=i==s?1+(lk?n-lk.k:n):0;const sid=()=>{fabric.stencilRef=o.userData.sid};o.onBeforeRender=sid;o.children.forEach(c=>c.onBeforeRender=sid);o.userData.hand=q[7]=='hand';o.userData.rock=b.id.startsWith('wippe')&&'RU'.includes(q[0]);grp.add(o);
@@ -510,6 +510,8 @@ try{
  const shot=(list,q,yw,w,h,pad)=>{U.uInf.value=0;clear();paint();const ph=q?physics(q,0,kk()):null,LK=q?q.s.flatMap(x=>links(x[2],q)):links(list,null),ms=list.map((x,i)=>mesh(x,ph,q||{},false,LK[i]));ms.forEach(o=>grp.add(o));frame(ms.map(o=>o.geometry));
   {const c=studio();r.setClearColor(c,q?1:0)}r.setPixelRatio(1);r.setSize(w,h,false);look(yw*rad,w,h,pad);r.render(sc,cam);return r.domElement.toDataURL(q?'image/jpeg':'image/png',.86)};
  const bshot=(q,w,h,pad)=>shot(q.s.flatMap(x=>x[2]),q,q.yaw,w,h,pad);
+ const KP={G:[['G',-42,0,0],['G',42,0,0]],D:[['D',-42,0,0],['D',42,0,0]],W:[['W',0,0,0]],A:[['A',0,0,0]],C:[['C',0,7,27,-90]],O:[['O',0,0,0]],K:[['K',0,0,0]],U:[['U',0,0,0]],N:[['N',0,0,0]],g:[['g',-32.5,0,0],['g',32.5,0,0]],w:[['w',0,0,0]],a:[['a',0,0,0]],c:[['c',0,7,21,-90]]};
+ const teilBild=id=>{if(id.startsWith('k-'))return setPic(id,shot(KP[id[2]],null,30,240,180,12));const p=PN[id],g=id=='sofa';setPic(id,shot(p.p,null,({sofa:25,arches:-35,miniarches:-35,lounger:-22,lkissen:-22,mini:-22})[id]??30,g?720:360,g?540:270,g?30:18))};
  let busy=false;const queue=[];
  const pump=()=>{if(busy)return;busy=true;const nx=()=>{if(b)return setTimeout(nx,400);if(want){const q=want;want=null;const H=$('shotb'),W=H.clientWidth||350,Y=H.clientHeight||262,k=Math.min(2,1500/W),u=bshot(q,Math.round(W*k),Math.round(Y*k),[W*k*.07,Y*k*.08,Y*k*.1]);img['hero-'+q.id]=u;if(star==q){$('heroimg').src=u;$('heroimg').hidden=false}return setTimeout(nx)}
    let t=queue.shift();if(!t){busy=false;return}
@@ -517,9 +519,8 @@ try{
    if(typeof t=='string'){const Y=innerHeight*1.3,e=[...document.querySelectorAll('.card img')].find(e=>{if(!queue.includes(e.dataset.i))return false;const r=e.getBoundingClientRect();return r.width&&r.bottom>-80&&r.top<Y&&r.left<innerWidth*1.4&&r.right>0});
     if(e&&e.dataset.i!=t){const i=queue.indexOf(e.dataset.i);queue[i]=t;t=e.dataset.i}const Q=BUILDS.find(x=>x.id==t);setPic(t,bshot(Q,420,420,30))}else t();setTimeout(nx)};nx()};
  const heroShot=q=>{if(!img['hero-'+q.id]){want=q;pump()}};
- const thumbs=()=>{queue.length=0;const P1=PARTS.map(p=>()=>setPic(p.id,shot(p.p,null,({sofa:25,arches:-35,miniarches:-35,lounger:-22,lkissen:-22,mini:-22})[p.id]??30,p.id=='sofa'?720:360,p.id=='sofa'?540:270,p.id=='sofa'?30:18)));
-  const KP={G:[['G',-42,0,0],['G',42,0,0]],D:[['D',-42,0,0],['D',42,0,0]],W:[['W',0,0,0]],A:[['A',0,0,0]],C:[['C',0,7,27,-90]],O:[['O',0,0,0]],K:[['K',0,0,0]],U:[['U',0,0,0]],N:[['N',0,0,0]],g:[['g',-32.5,0,0],['g',32.5,0,0]],w:[['w',0,0,0]],a:[['a',0,0,0]],c:[['c',0,7,21,-90]]};
-  const P2=Object.entries(KP).map(([k,l])=>()=>setPic('k-'+k,shot(l,null,30,240,180,12)));
+ const thumbs=()=>{queue.length=0;const P1=PARTS.map(p=>()=>teilBild(p.id));
+  const P2=Object.keys(KP).map(k=>()=>teilBild('k-'+k));
   const L=[...BUILDS].sort((x,y)=>!!miss(x).length-!!miss(y).length);queue.push(...P1,...P2,...L.map(q=>q.id));if(star)want=star;pump()};
  box.onpointerdown=e=>{if(e.target.closest('button'))return;$('hint').classList.add('off');px=e.clientX;vel=0;try{box.setPointerCapture(e.pointerId)}catch{}};
  box.onpointermove=e=>{if(px!==null){vel=-(e.clientX-px)*.01;yaw+=vel;px=e.clientX;ask()}};box.onpointerup=box.onpointercancel=()=>{px=null;ask()};
