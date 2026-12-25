@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>funz-it</title>
 <meta name="description" content="Bauideen für Spielsofas: Teile eingeben, passende Ideen sehen und Schritt für Schritt in 3D nachbauen. Unabhängiges Projekt, keine Verbindung zu Funzy.">
-<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/icon-180.png?v=2"><meta name="apple-mobile-web-app-title" content="funz-it"><meta property="og:type" content="website"><meta property="og:url" content="https://morv51.github.io/funz-it/"><meta property="og:site_name" content="funz-it"><meta property="og:title" content="funz-it: Was bauen wir heute?"><meta property="og:description" content="Teile antippen, Idee aussuchen und Schritt für Schritt in 3D nachbauen."><meta property="og:image" content="https://morv51.github.io/funz-it/assets/vorschau-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Schnecke, Ritterburg und Rakete aus Spielsofa-Teilen"><meta name="twitter:card" content="summary_large_image"><style>
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/icon-180.png?v=2"><meta name="apple-mobile-web-app-title" content="funz-it"><meta property="og:type" content="website"><meta property="og:url" content="https://morv51.github.io/funz-it/"><meta property="og:site_name" content="funz-it"><meta property="og:title" content="funz-it: Was könnt ihr mit euren Teilen bauen?"><meta property="og:description" content="Wählt eure Spielsofa-Teile aus und seht sofort alle passenden Bauideen, Schritt für Schritt in 3D."><meta property="og:image" content="https://morv51.github.io/funz-it/assets/vorschau-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Schnecke, Ritterburg und Rakete aus Spielsofa-Teilen"><meta name="twitter:card" content="summary_large_image"><style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--mist:light-dark(#f5f5f7,#1c1c1e);--studio:light-dark(#ececef,#2c2c2f);--fill:light-dark(#e8e8ed,#3a3a3d);--line:light-dark(#d9d9de,#38383b);--blue:#0071e3;--link:light-dark(#0066cc,#4aa3ff);--glass:light-dark(#fffffff0,#1c1c1ef0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}html{-webkit-text-size-adjust:100%}button,.part{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -15,16 +15,18 @@ button:active{transform:scale(.97);opacity:.75}:focus-visible{outline:3px solid 
 .main{background:var(--blue);color:#fff;border-radius:99px;min-height:50px;font-weight:600;padding-inline:26px}
 .link{color:var(--link);padding-inline:4px}
 /* Start */
-#app{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}#app.pick{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+#app{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}#app.pick{padding-bottom:calc(206px + env(safe-area-inset-bottom,0px))}
 #v-ideen{display:flex;flex-direction:column}#v-ideen>*{width:100%;max-width:1160px;margin-inline:auto;padding-inline:20px}
 #brand{order:-3;padding-top:calc(16px + env(safe-area-inset-top,0px));font-size:19px;font-weight:700;letter-spacing:-.03em}
-#hero{padding-top:18px}#hero h1{font-size:clamp(34px,9.6vw,60px);letter-spacing:-.035em;max-width:11em}
+#hero{padding-top:30px}#hero h1{font-size:clamp(34px,9.6vw,60px);letter-spacing:-.035em;max-width:11em}
 .feat{margin-top:18px;background:var(--studio);border-radius:30px;overflow:hidden;display:grid}#shotb{display:block;width:100%;aspect-ratio:4/3;background:var(--studio);overflow:hidden;border-radius:0}#shotb img{display:block;width:100%;height:100%;object-fit:cover}
 #feat{padding:8px 22px 24px}#feat h2{font-size:28px}#feat p{color:var(--mute);margin-top:4px}#feat .do{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:16px}#adrh{color:var(--ink)!important;font-weight:600}
-#mine{padding-top:34px}.new #mine{order:-2;padding-top:22px}.new #hero{padding-top:34px}
-.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}#minep{color:var(--mute);margin-top:6px;max-width:34em}
-#have{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:12px -20px 0;padding-inline:20px}#have button{flex:none;width:104px;text-align:left;font-size:14px;line-height:1.25}#have span{display:grid;place-items:center;height:84px;margin-bottom:7px;border-radius:20px;background:var(--mist)}#have img{width:82px;height:66px;object-fit:contain}
-#mineb.main{margin-top:16px}
+
+#mine{padding-top:14px}#mine>div{background:var(--mist);border-radius:28px;padding:18px 0 16px}#mine .hd{align-items:center;padding:0 18px 0 20px}#mine h2{font-size:22px}#mines{font-size:15px;color:var(--mute);margin-top:2px}#minel{flex:none;border-radius:99px;padding-inline:18px;font-weight:600;font-size:16px;background:var(--blue);color:#fff}
+#have{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding-inline:20px}#have button{flex:none;width:84px;text-align:center;font-size:13px;line-height:1.25}#have span{display:grid;place-items:center;height:70px;margin-bottom:6px;border-radius:18px;background:light-dark(#fff,#2c2c2f)}#have img{width:70px;height:56px;object-fit:contain}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+
+
 #ideas{padding-top:38px;padding-bottom:10px}#ideas>h2{font-size:28px}
 #cats{position:sticky;top:0;z-index:2;background:light-dark(#fffffff0,#000000eb);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px -20px 12px;padding:8px 20px}
 #cats button{flex:none;font-size:15px;font-weight:500;padding-inline:17px;border-radius:99px;background:var(--mist)}#cats [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -44,6 +46,8 @@ h3{margin:0;font-size:21px;font-weight:700;letter-spacing:-.022em;line-height:1.
 #tabs i{position:absolute;top:5px;left:calc(50% + 9px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--bg);font:600 11.5px/18px -apple-system,Inter,system-ui,sans-serif;text-align:center}
 /* Teile und Farbe */
 .nar{max-width:640px;margin:auto;padding:8px 20px}.top .nar{padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:10px}.top p{color:var(--mute);margin-top:8px}
+#hallo,.start #tabs{display:none}.start #hallo{display:block;font-size:19px;font-weight:700;letter-spacing:-.03em;margin:-8px 0 22px}.start .top h1{font-size:clamp(34px,9.6vw,48px);letter-spacing:-.035em}#app.start{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}.start #show{margin-block:12px}#neu{display:flex;align-items:center;gap:12px;padding-top:10px}#neup{display:flex;flex:none}#neup span{width:54px;height:54px;margin-right:-8px;border-radius:16px;overflow:hidden;background:var(--studio);border:2px solid var(--bg)}#neup img{display:block;width:100%;height:100%;object-fit:cover}#neut{font-size:14px;line-height:1.25;padding-left:10px;font-weight:500}
+#show:disabled{background:var(--fill);color:var(--mute)}
 .part{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;min-height:92px;padding:10px 0;border-bottom:1px solid var(--line)}.part img{display:block;width:72px;height:68px;padding:5px;object-fit:contain;background:var(--mist);border-radius:18px}.part b{display:block;font-weight:600;line-height:1.25}.part small{display:block;font-size:13.5px;line-height:1.35}.part i{display:block;font-style:normal;color:var(--link)}
 .zero{cursor:pointer}.step{display:flex;align-items:center;border-radius:99px;background:var(--fill)}.step button{width:50px;min-height:50px;font-size:25px;font-weight:400;line-height:1}.step output{min-width:22px;text-align:center;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}.zero .step :is(output,[data-d="-1"]){display:none}.zero .step{color:var(--link)}.bump{animation:bump .3s}@keyframes bump{40%{scale:1.35}}
 #prev3{display:block;width:100%;margin-top:16px;aspect-ratio:3/2;object-fit:contain;padding:10px;background:var(--studio);border-radius:30px}.sec{margin-top:30px}#cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin-top:10px;align-items:start}
@@ -79,7 +83,7 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 #done button{display:flex;width:100%;gap:14px;align-items:center;text-align:left;margin-top:20px;padding:10px 14px 10px 10px;border-radius:24px;background:var(--mist)}#done img{width:72px;height:72px;border-radius:16px;object-fit:cover}#done b{display:block;font-weight:600}#done button span{flex:1}
 .cf{position:fixed;z-index:9;top:-20px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cf 2.4s linear forwards}@keyframes cf{to{translate:var(--x) 110vh;rotate:900deg}}
 @media(max-width:380px){.part{grid-template-columns:60px 1fr auto;gap:11px}.part img{width:60px;height:60px}.step button{width:46px}}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:36px 20px}#v-ideen>*{padding-inline:32px}.strip{margin-inline:-32px;padding-inline:32px;scroll-padding-left:32px;gap:20px}.feat{grid-template-columns:1.5fr 1fr;align-items:center}#shotb{aspect-ratio:16/10;-webkit-mask:linear-gradient(90deg,#000 82%,#0000);mask:linear-gradient(90deg,#000 82%,#0000)}#feat{padding:32px 40px}#feat h2{font-size:42px}#have,#cats{margin-inline:-32px;padding-inline:32px}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:36px 20px}#v-ideen>*{padding-inline:32px}.strip{margin-inline:-32px;padding-inline:32px;scroll-padding-left:32px;gap:20px}.feat{grid-template-columns:1.5fr 1fr;align-items:center}#shotb{aspect-ratio:16/10;-webkit-mask:linear-gradient(90deg,#000 82%,#0000);mask:linear-gradient(90deg,#000 82%,#0000)}#feat{padding:32px 40px}#feat h2{font-size:42px}#cats{margin-inline:-32px;padding-inline:32px}}
 @media(min-width:900px){#detail{flex-direction:row}#stage{margin:0}#sheet{width:430px;max-height:none;border-radius:0;padding:30px}#body{flex:1}#hint{bottom:30px}#stage #info{bottom:20px}}
 @media(max-height:480px) and (orientation:landscape){#detail{flex-direction:row}#stage{margin:0}#sheet{width:50%;max-height:none;border-radius:0}#body{flex:1}#now{min-height:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -93,8 +97,8 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 <div id="app">
 <main id="v-ideen">
 <b id="brand">funz-it</b>
+<section id="mine"><div><div class="hd"><div><h2>Eure Teile</h2><p id="mines"></p></div><button data-go="teile" id="minel">Teile ändern</button></div><div id="have"></div></div></section>
 <section id="hero"><h1>Was bauen wir heute?</h1><div class="feat"><button id="shotb" aria-hidden="true" tabindex="-1"><img alt="" id="heroimg" hidden></button><div id="feat"><p id="adrh" hidden>Adrenalin-Bau, nur mit Eltern</p><h2 id="heron"></h2><p id="herop"></p><div class="do"><button class="main" id="herogo"></button><button class="link" id="dice">Andere Idee</button></div></div></div></section>
-<section id="mine"><div class="hd"><h2 id="mineh"></h2><button class="link" data-go="teile" id="minel">Ändern</button></div><p id="minep"></p><div id="have"></div><button class="main" data-go="teile" id="mineb">Teile auswählen</button></section>
 <section id="ideas"><h2 id="found" aria-live="polite"></h2><nav id="cats" aria-label="Ideen filtern"></nav>
 <div class="eltern" id="adrt" hidden><b>Adrenalin-Bauten</b><p>Hoch, wackelig oder steil. Eltern bauen mit und bleiben die ganze Zeit in Reichweite.</p></div><p id="none" class="m"></p><div class="grid" id="yes"></div>
 <button id="more" aria-controls="no"><span></span><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button><div class="grid" id="no"></div>
@@ -102,7 +106,7 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 </main>
 
 <main id="v-teile" hidden>
-<header class="top"><div class="nar"><h1>Was habt ihr zu Hause?</h1><p>Tippt alles an, was ihr besitzt. Dann zeigen wir, was ihr damit bauen könnt.</p></div></header>
+<header class="top"><div class="nar"><b id="hallo">funz-it</b><h1>Was habt ihr zu Hause?</h1><p id="hallop"></p></div></header>
 <div class="nar" id="inv"></div></main>
 <main id="v-stoff" hidden>
 <header class="top"><div class="nar"><h1>Eure Farbe</h1><img id="prev3" alt="Spielsofa in der gewählten Farbe" data-i="sofa" src="data:,"></div></header>
@@ -112,7 +116,7 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 <details><summary>Woher die Daten stammen<svg viewBox="0 0 24 24"><use href="#i-next"/></svg></summary><div id="proof"></div><p class="m">Hersteller: Funzy, Stand Dezember 2026. Enthalten sind alle Polsterteile zum Bauen. Nicht enthalten: Family Sofa, Sitzsäcke, Bodenbett, Tisch und Holzteile wie der Kletterbogen. Stofffarben und Rippen sind an Mustern des Herstellers gemessen und nachgebildet.</p></details>
 <details><summary>Keine Verbindung zu Funzy<svg viewBox="0 0 24 24"><use href="#i-next"/></svg></summary><p>funz-it ist ein unabhängiges, nicht kommerzielles Privatprojekt. Es gehört nicht zu Funzy, steht in keiner Verbindung zu Funzy und wurde von Funzy weder beauftragt noch geprüft. Der Name Funzy gehört seinem Inhaber und steht hier nur, damit klar ist, zu welchen Teilen die Maße passen.</p></details>
 </section></div></main>
-<div id="dock"><button class="main" id="show" hidden aria-live="polite"></button><nav id="tabs" aria-label="Bereiche"><button data-go=""><svg viewBox="0 0 24 24"><use href="#i-idea"/></svg>Ideen</button><button data-go="teile"><svg viewBox="0 0 24 24"><use href="#i-parts"/></svg>Eure Teile<i id="cnt" aria-hidden="true"></i></button><button data-go="stoff"><svg viewBox="0 0 24 24"><use href="#i-cloth"/></svg>Farbe</button></nav></div>
+<div id="dock"><div id="neu" hidden aria-live="polite"><div id="neup"></div><p id="neut"></p></div><button class="main" id="show" hidden aria-live="polite"></button><nav id="tabs" aria-label="Bereiche"><button data-go=""><svg viewBox="0 0 24 24"><use href="#i-idea"/></svg>Ideen</button><button data-go="teile"><svg viewBox="0 0 24 24"><use href="#i-parts"/></svg>Eure Teile<i id="cnt" aria-hidden="true"></i></button><button data-go="stoff"><svg viewBox="0 0 24 24"><use href="#i-cloth"/></svg>Farbe</button></nav></div>
 </div>
 
 <div id="detail" hidden>
@@ -133,7 +137,7 @@ const $=i=>document.getElementById(i),rad=Math.PI/180,de=n=>String(n).replace('.
 // Stofffarben an den Mustern des Herstellers gemessen: Name, Rippe, Rille
 const COL=[['Creme Beige','#d6c9bd','#b7a899'],['Koala Grau','#c1b6b5','#908583'],['Salbei Grün','#a9aca6','#7b7e78'],['Kirschblüte Rosa','#c2aca4','#997d77'],['Lagune Blau','#7496a0','#3d626c'],['Karamell Beige','#c2a795','#8e715f'],['Rost Orange','#974621','#601f0e'],['Senf Gelb','#c18c46','#855218']];
 let st={inv:{sofa:1,rocker:0,button:0,arches:0,slide:0,roll:0,cube:0,pouf:0,donut:0,huepf:0,lkissen:0,lounger:0,mini:0,miniarches:0},col:0,cal:2.5,kg:15,fav:[],done:[],hint:0,set:0},cat='Entdecken',b=null,s=0,s0=0,mode='bau',yaw=0,view='',star=null,keep=0,toList=0,more=false;
-try{let o=JSON.parse(localStorage.getItem('polsterbau2')||'null');if(!o){o=JSON.parse(localStorage.getItem('polsterbau')||'null');if(o)delete o.cal}if(o)st={...st,...o,inv:{...st.inv,...o.inv}}}catch{}
+try{let o=JSON.parse(localStorage.getItem('polsterbau2')||'null');if(!o){o=JSON.parse(localStorage.getItem('polsterbau')||'null');if(o)delete o.cal}if(o){st={...st,...o,inv:{...st.inv,...o.inv}};if(Object.entries(st.inv).some(([k,n])=>n!=(k=='sofa'?1:0)))st.set=1}}catch{}
 const save=()=>{try{localStorage.setItem('polsterbau2',JSON.stringify(st))}catch{}};
 const PN=Object.fromEntries(PARTS.map(p=>[p.id,p]));
 const label=(id,n)=>n+' '+({sofa:n>1?'Spielsofas':'Spielsofa',rocker:'Rocker',button:n>1?'Buttons':'Button',arches:n>1?'Arches-Sets':'Arches-Set',slide:n>1?'Slides':'Slide',roll:n>1?'Rolls':'Roll',cube:n>1?'Cubes':'Cube',pouf:n>1?'Poufs':'Pouf',donut:n>1?'Donuts':'Donut',huepf:'Hüpfpolster',lkissen:'L-Kissen',lounger:'Lounger',mini:n>1?'Mini Spielsofas':'Mini Spielsofa',miniarches:n>1?'Mini Arches-Sets':'Mini Arches-Set'})[id];
@@ -156,7 +160,7 @@ const teile=q=>q.s.reduce((a,x)=>a+x[2].length,0),REIHEN=[['Eure Favoriten','Gem
 const pos={};document.addEventListener('scroll',e=>{const r=e.target.dataset&&e.target.dataset.r;if(r&&e.target.offsetParent)pos[r]=e.target.scrollLeft},true);
 function mine(){
  const L=PARTS.filter(p=>st.inv[p.id]);$('cnt').textContent=L.reduce((a,p)=>a+st.inv[p.id],0)||'';
- const neu=!st.set;$('v-ideen').classList.toggle('new',neu);$('mineh').textContent=neu?'Welche Teile habt ihr?':'Eure Teile';$('minep').hidden=$('mineb').hidden=!neu;$('minel').hidden=neu;$('minep').textContent='Das Spielsofa ist schon ausgewählt. Ergänzt, was ihr sonst noch habt, dann seht ihr alle passenden Ideen.';
+ const n=can().length;$('mines').textContent=L.length?`${n} ${n==1?'Idee passt':'Ideen passen'} dazu`:'Noch nichts ausgewählt';
  $('have').innerHTML=L.map(p=>`<button data-go="teile"><span>${pic(p.id)}</span>${label(p.id,st.inv[p.id])}</button>`).join('');
 }
 function ideas(){
@@ -168,12 +172,16 @@ function ideas(){
  const op=more||!yes.length;$('more').hidden=!no.length||!yes.length;$('more').firstChild.textContent=`${no.length} weitere mit mehr Teilen`;$('more').setAttribute('aria-expanded',op);$('no').hidden=!op||!no.length;
  $('cats').innerHTML=['Entdecken','Alle','Adrenalin',...new Set(BUILDS.map(q=>q.c)),'Gemerkt'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
 }
+let vorher=null;
 function parts(){
  const base=can().length;
  for(const p of PARTS){const e=$('p-'+p.id),n=st.inv[p.id];e.classList.toggle('zero',!n);{const o=e.querySelector('output');if(o.textContent!=n){o.textContent=n;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}}e.querySelector('[data-d="1"]').style.visibility=n>=p.max?'hidden':'';
   let t='';for(const k of[1,2]){const v={...st.inv,[p.id]:n+k},g=BUILDS.filter(q=>miss(q).length&&!miss(q,v).length).length;if(g&&n+k<=p.max){t=`${n?(k==1?'Noch eins':'Noch zwei'):(k==1?'Eins':'Zwei')}: +${g} ${g==1?'Idee':'Ideen'}`;break}}
   e.querySelector('small').innerHTML=p.m+(t?`<i>${t}</i>`:'')}
- mine();$('show').textContent=base?`${base} ${base==1?'Idee':'Ideen'} ansehen`:'Alle Ideen ansehen';
+ mine();
+ // Was gerade dazugekommen ist, steht vorn
+ {const C=can(),alt=vorher,N=alt?C.filter(q=>!alt.has(q.id)):[];if(!alt||C.length!=alt.size||N.length){vorher=new Set(C.map(q=>q.id));const z=[...N].sort((x,y)=>!!x.adr-!!y.adr||teile(y)-teile(x)),L=[...z,...C.filter(q=>!N.includes(q)&&!q.adr)].slice(0,4);$('neup').innerHTML=L.map(q=>`<span>${pic(q.id)}</span>`).join('');$('neut').textContent=!C.length?'':N.length?`Neu: ${z[0].n}${N.length>1?` und ${N.length-1} ${N.length==2?'weitere Idee':'weitere Ideen'}`:''}`:'Zum Beispiel diese Bauten';$('neu').hidden=!C.length;if(N.length&&!calm0)[...$('neup').children].slice(0,N.length).forEach((e,i)=>e.animate([{transform:'translateY(14px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:380,delay:i*50,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}))}else $('neu').hidden=!C.length}
+ const erst=!st.set,leer=!Object.values(st.inv).some(Boolean);$('show').disabled=erst&&leer;$('hallop').textContent=erst?'Wählt eure Teile aus. Ihr seht dann nur Ideen, die ihr damit wirklich bauen könnt.':'Tippt alles an, was ihr besitzt. Dann zeigen wir, was ihr damit bauen könnt.';$('show').textContent=erst?leer?'Wählt mindestens ein Teil':`Fertig, ${base} ${base==1?'Idee':'Ideen'} ansehen`:base?`${base} ${base==1?'Idee':'Ideen'} ansehen`:'Alle Ideen ansehen';
  }
 function cloth(){
  $('cal').value=st.cal;fill($('cal'));$('calv').textContent=de(+(+st.cal).toFixed(2))+' cm'+(st.cal==2.5?' (Annahme)':'');
@@ -211,11 +219,11 @@ function finish(){
 let cur=null;
 function route(){
  cur=location.hash;const h=location.hash.slice(1),q=BUILDS.find(x=>x.id==h);
- $('app').hidden=!!q;$('app').classList.toggle('pick',h=='teile');$('show').hidden=h!='teile';$('detail').hidden=!q;
+ $('app').hidden=!!q;const start=!q&&!st.set,wahlS=start||h=='teile';$('app').classList.toggle('start',start);$('app').classList.toggle('pick',wahlS);$('show').hidden=!wahlS;if(!wahlS){$('neu').hidden=true;vorher=null}$('detail').hidden=!q;
  if(q){if(b!=q){b=q;s=q.s.length-1;mode='vor';yaw=q.yaw*rad;detail();$('body').scrollTop=0;if(!st.hint){st.hint=1;save();$('hint').classList.remove('off');setTimeout(()=>$('hint').classList.add('off'),4000)}R3&&R3.show(false)}return}
- b=null;document.title='funz-it';view=['teile','stoff'].includes(h)?h:'';for(const[i,v]of[['v-ideen',''],['v-teile','teile'],['v-stoff','stoff']])$(i).hidden=v!=view;
+ b=null;document.title='funz-it';view=start?'teile':['teile','stoff'].includes(h)?h:'';for(const[i,v]of[['v-ideen',''],['v-teile','teile'],['v-stoff','stoff']])$(i).hidden=v!=view;
  document.querySelectorAll('#tabs button').forEach(e=>e.dataset.go==view?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
- if(view=='teile'&&!st.set){st.set=1;save()}view=='teile'?parts():view?(cloth(),mine()):ideas();if(!view&&toList){toList=0;keep=$('ideas').offsetTop}scrollTo(0,view?0:keep);
+ view=='teile'?parts():view?(cloth(),mine()):ideas();if(!view&&toList){toList=0;keep=$('ideas').offsetTop}scrollTo(0,view?0:keep);
 }
 const seen=e=>{if(!e||!e.offsetParent)return false;const r=e.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-80&&r.right>0&&r.left<innerWidth};
 // Das Bild der Karte wächst in die Bauansicht hinein und beim Schließen wieder zurück
@@ -233,11 +241,11 @@ const wahl=c=>{const y=$('ideas').offsetTop;cat=c;ideas();$('cats').querySelecto
 $('yes').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t)wahl(t.dataset.cat)});
 $('cats').onclick=e=>{const t=e.target.closest('button');if(t){const x=$('cats').scrollLeft,y=$('ideas').offsetTop;cat=t.textContent;ideas();$('cats').scrollLeft=x;if(scrollY>y)scrollTo(0,y+56)}};
 $('shotb').onclick=$('herogo').onclick=()=>star?open(star.id):location.hash='teile';$('dice').onclick=()=>{const L=can().filter(q=>q!=star),N=L.filter(q=>!st.done.includes(q.id)),M=N.length?N:L;star=M[Math.floor(Math.random()*M.length)];hero()};
-$('show').onclick=()=>{cat='Entdecken';toList=1;location.hash=''};$('more').onclick=()=>{more=!more;ideas()};
+$('show').onclick=()=>{const erst=!st.set;st.set=1;save();cat='Entdecken';toList=!erst;if(erst)keep=0;location.hash='';route()};$('more').onclick=()=>{more=!more;ideas()};
 $('cols').onclick=e=>{const t=e.target.closest('button');if(t){st.col=+t.dataset.i;for(const k in img)if(k.startsWith('hero-'))delete img[k];save();cloth();R3&&R3.thumbs()}};
 $('cal').oninput=e=>{st.cal=+e.target.value;save();cloth()};$('kg').oninput=e=>{st.kg=+e.target.value;save();facts();R3&&R3.show(false)};
 $('fav').onclick=()=>{toggle('fav',b.id);favs()};$('back').onclick=close;$('info').onclick=()=>info(true);$('close').onclick=()=>info(false);
-$('m-vor').onclick=e=>{if(e.target.closest('#got')){for(const[k,n]of miss(b))st.inv[k]=Math.min(PN[k].max,(st.inv[k]||0)+n);st.set=1;save();detail()}};
+$('m-vor').onclick=e=>{if(e.target.closest('#got')){for(const[k,n]of miss(b))st.inv[k]=Math.min(PN[k].max,(st.inv[k]||0)+n);save();detail()}};
 $('steps').onclick=e=>{const t=e.target.closest('button');if(t)go(+t.dataset.i)};
 $('prev').onclick=()=>{if(s){go(s-1);gleit(-1,$('now'))}else{mode='vor';go(b.s.length-1,false);gleit(-1,$('m-vor'))}};$('next').onclick=()=>{if(mode=='vor'){mode='bau';go(0);return gleit(1,$('m-bau'))}if(mode=='fertig')return close();if(s<b.s.length-1){go(s+1);gleit(1,$('now'))}else finish()};
 // Karte unten: nach links weiter, nach rechts zurück
@@ -540,7 +548,7 @@ try{
  const pump=()=>{if(busy)return;busy=true;const nx=()=>{if(b)return setTimeout(nx,400);if(want){const q=want;want=null;const H=$('shotb'),W=H.clientWidth||350,Y=H.clientHeight||262,k=Math.min(2,1500/W),u=bshot(q,Math.round(W*k),Math.round(Y*k),[W*k*.07,Y*k*.08,Y*k*.1]);img['hero-'+q.id]=u;if(star==q){$('heroimg').src=u;$('heroimg').hidden=false}return setTimeout(nx)}
    let t=queue.shift();if(!t){busy=false;return}
    // Ideenbilder: zuerst, was gerade zu sehen ist
-   if(typeof t=='string'){const Y=innerHeight*1.3,e=[...document.querySelectorAll('.card img')].find(e=>{if(!queue.includes(e.dataset.i))return false;const r=e.getBoundingClientRect();return r.width&&r.bottom>-80&&r.top<Y&&r.left<innerWidth*1.4&&r.right>0});
+   if(typeof t=='string'){const Y=innerHeight*1.3,e=[...document.querySelectorAll('#neup img,.card img')].find(e=>{if(!queue.includes(e.dataset.i))return false;const r=e.getBoundingClientRect();return r.width&&r.bottom>-80&&r.top<Y&&r.left<innerWidth*1.4&&r.right>0});
     if(e&&e.dataset.i!=t){const i=queue.indexOf(e.dataset.i);queue[i]=t;t=e.dataset.i}const Q=BUILDS.find(x=>x.id==t);setPic(t,bshot(Q,420,420,30))}else t();setTimeout(nx)};nx()};
  const heroShot=q=>{if(!img['hero-'+q.id]){want=q;pump()}};
  const thumbs=()=>{queue.length=0;const P1=PARTS.map(p=>()=>teilBild(p.id));
