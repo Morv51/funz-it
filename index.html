@@ -50,8 +50,13 @@ h3{margin:0;font-size:21px;font-weight:700;letter-spacing:-.022em;line-height:1.
 #show:disabled{background:var(--fill);color:var(--mute)}
 .part{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;min-height:92px;padding:10px 0;border-bottom:1px solid var(--line)}.part img{display:block;width:72px;height:68px;padding:5px;object-fit:contain;background:var(--mist);border-radius:18px}.part b{display:block;font-weight:600;line-height:1.25}.part small{display:block;font-size:13.5px;line-height:1.35}.part i{display:block;font-style:normal;color:var(--link)}
 .zero{cursor:pointer}.step{display:flex;align-items:center;border-radius:99px;background:var(--fill)}.step button{width:50px;min-height:50px;font-size:25px;font-weight:400;line-height:1}.step output{min-width:22px;text-align:center;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}.zero .step :is(output,[data-d="-1"]){display:none}.zero .step{color:var(--link)}.bump{animation:bump .3s}@keyframes bump{40%{scale:1.35}}
-#prev3{display:block;width:100%;margin-top:16px;aspect-ratio:3/2;object-fit:contain;padding:10px;background:var(--studio);border-radius:30px}.sec{margin-top:30px}#cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin-top:10px;align-items:start}
-#cols button{font-size:13px;line-height:1.25;display:flex;flex-direction:column;align-items:center}#cols i{display:block;width:58px;aspect-ratio:1;margin:4px auto 9px;border-radius:50%;border:3px solid var(--bg);outline:2px solid transparent;background:repeating-linear-gradient(90deg,var(--g) 0 1px,var(--r) 2px 8px,var(--g) 9px)}#cols [aria-pressed=true]{font-weight:600}#cols [aria-pressed=true] i{outline-color:var(--blue)}
+#prev3{display:block;width:100%;margin-top:16px;aspect-ratio:3/2;object-fit:cover;background:var(--studio);border-radius:30px}.sec{margin-top:30px}#cols{margin-top:6px}.fz{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;text-align:left;border-bottom:1px solid var(--line)}.fz img,.stapel{flex:none;width:60px;height:52px;object-fit:contain}.fz>span:not(.stapel){flex:1}.fz b{display:block;font-weight:600;line-height:1.25}.fz small{font-size:14px}.fz>svg{width:16px;color:var(--mute)}.stapel{display:flex;align-items:center;justify-content:center}.stapel .tu{width:26px}.stapel .tu+.tu{margin-left:-11px}
+.tu,#farbw i{display:block;flex:none;width:30px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2.5px var(--bg),0 0 0 3.5px var(--line);background:repeating-linear-gradient(90deg,var(--g) 0 1px,var(--r) 1.5px 5px,var(--g) 5.5px)}
+.fb{position:relative;display:block}.fb .tu{position:absolute;right:-3px;bottom:-3px;width:24px}.zero .tu{display:none}
+#farb{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:none;background:var(--bg);color:inherit;border-radius:30px 30px 0 0;overscroll-behavior:contain}#farb>div{padding:22px 20px calc(16px + env(safe-area-inset-bottom,0px))}#farb::backdrop{background:#0006}#farb[open]{animation:rauf .38s cubic-bezier(.25,.9,.25,1)}
+#farbbild{display:flex;justify-content:center;gap:6px;height:112px;margin:12px 0 16px;border-radius:24px;background:var(--mist)}#farbbild img{max-width:150px;height:100%;object-fit:contain;padding:8px 0;flex:0 1 auto}
+#farbw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px}#farbw button{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:92px;padding-top:6px;font-size:13px;line-height:1.2}#farbw i{width:50px;box-shadow:none;outline:2.5px solid transparent;outline-offset:3px}#farbw [aria-pressed=true]{font-weight:600}#farbw [aria-pressed=true] i{outline-color:var(--blue)}#farbx{width:100%;margin-top:14px}
+@media(min-width:760px){#farb{margin:auto;border-radius:30px}}
 details{border-bottom:1px solid var(--line)}details>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary>svg{flex:none;rotate:90deg;color:var(--mute);width:16px}[open]>summary>svg{rotate:-90deg}details p{margin-bottom:14px}
 input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;--v:40%}
 input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--blue) var(--v),var(--fill) var(--v))}
@@ -106,10 +111,10 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 </main>
 
 <main id="v-teile" hidden>
-<header class="top"><div class="nar"><b id="hallo">funz-it</b><h1>Was habt ihr zu Hause?</h1><p id="hallop"></p></div></header>
+<header class="top"><div class="nar"><b id="hallo">funz-it</b><h1 id="teileh"></h1><p id="hallop"></p></div></header>
 <div class="nar" id="inv"></div></main>
 <main id="v-stoff" hidden>
-<header class="top"><div class="nar"><h1>Eure Farbe</h1><img id="prev3" alt="Spielsofa in der gewählten Farbe" data-i="sofa" src="data:,"></div></header>
+<header class="top"><div class="nar"><h1>Eure Farben</h1><p>Stellt jedes Teil so ein, wie es bei euch aussieht.</p><img id="prev3" alt="Bau mit euren Teilen in euren Farben" data-i="farbbau" src="data:,"></div></header>
 <div class="nar"><div id="cols"></div>
 <section class="sec">
 <details><summary>Biegung einmessen<svg viewBox="0 0 24 24"><use href="#i-next"/></svg></summary><p>Dünne Matratze gefaltet über eine 60 cm breite Lücke legen und 5 Liter Milch in die Mitte stellen. Wie weit hängt sie durch? Danach rechnet die App mit euren echten Matratzen.</p><label for="cal"><b id="calv"></b></label><input type="range" id="cal" min="0.5" max="8" step="0.25"></details>
@@ -119,6 +124,7 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 <div id="dock"><div id="neu" hidden aria-live="polite"><div id="neup"></div><p id="neut"></p></div><button class="main" id="show" hidden aria-live="polite"></button><nav id="tabs" aria-label="Bereiche"><button data-go=""><svg viewBox="0 0 24 24"><use href="#i-idea"/></svg>Ideen</button><button data-go="teile"><svg viewBox="0 0 24 24"><use href="#i-parts"/></svg>Eure Teile<i id="cnt" aria-hidden="true"></i></button><button data-go="stoff"><svg viewBox="0 0 24 24"><use href="#i-cloth"/></svg>Farbe</button></nav></div>
 </div>
 
+<dialog id="farb" aria-labelledby="farbt"><div><div class="hd"><h2 id="farbt"></h2><button class="link" id="farba">Für alle</button></div><div id="farbbild"></div><div id="farbw"></div><button class="main" id="farbx">Fertig</button></div></dialog>
 <div id="detail" hidden>
 <div id="stage" role="group" aria-label="3D-Modell des Bauschritts"><button id="back" aria-label="Zurück zu allen Ideen"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg>Alle Ideen</button><button class="ic" id="fav" aria-label="Idee merken"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button><button id="info">Hält das?</button><p id="hint" class="off">Wischen zum Drehen</p></div>
 <main id="sheet"><div id="body">
@@ -136,11 +142,13 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 const $=i=>document.getElementById(i),rad=Math.PI/180,de=n=>String(n).replace('.',','),ico=(n,c='')=>`<svg viewBox="0 0 24 24" class="${c}"><use href="#i-${n}"/></svg>`;
 // Stofffarben an den Mustern des Herstellers gemessen: Name, Rippe, Rille
 const COL=[['Creme Beige','#d6c9bd','#b7a899'],['Koala Grau','#c1b6b5','#908583'],['Salbei Grün','#a9aca6','#7b7e78'],['Kirschblüte Rosa','#c2aca4','#997d77'],['Lagune Blau','#7496a0','#3d626c'],['Karamell Beige','#c2a795','#8e715f'],['Rost Orange','#974621','#601f0e'],['Senf Gelb','#c18c46','#855218']];
-let st={inv:{sofa:1,rocker:0,button:0,arches:0,slide:0,roll:0,cube:0,pouf:0,donut:0,huepf:0,lkissen:0,lounger:0,mini:0,miniarches:0},col:0,cal:2.5,kg:15,fav:[],done:[],hint:0,set:0},cat='Entdecken',b=null,s=0,s0=0,mode='bau',yaw=0,view='',star=null,keep=0,toList=0,more=false;
+let st={inv:{sofa:1,rocker:0,button:0,arches:0,slide:0,roll:0,cube:0,pouf:0,donut:0,huepf:0,lkissen:0,lounger:0,mini:0,miniarches:0},col:0,cols:{},cal:2.5,kg:15,fav:[],done:[],hint:0,set:0},cat='Entdecken',b=null,s=0,s0=0,mode='bau',yaw=0,view='',star=null,keep=0,toList=0,more=false;
 try{let o=JSON.parse(localStorage.getItem('polsterbau2')||'null');if(!o){o=JSON.parse(localStorage.getItem('polsterbau')||'null');if(o)delete o.cal}if(o){st={...st,...o,inv:{...st.inv,...o.inv}};if(Object.entries(st.inv).some(([k,n])=>n!=(k=='sofa'?1:0)))st.set=1}}catch{}
 const save=()=>{try{localStorage.setItem('polsterbau2',JSON.stringify(st))}catch{}};
 const PN=Object.fromEntries(PARTS.map(p=>[p.id,p]));
 const label=(id,n)=>n+' '+({sofa:n>1?'Spielsofas':'Spielsofa',rocker:'Rocker',button:n>1?'Buttons':'Button',arches:n>1?'Arches-Sets':'Arches-Set',slide:n>1?'Slides':'Slide',roll:n>1?'Rolls':'Roll',cube:n>1?'Cubes':'Cube',pouf:n>1?'Poufs':'Pouf',donut:n>1?'Donuts':'Donut',huepf:'Hüpfpolster',lkissen:'L-Kissen',lounger:'Lounger',mini:n>1?'Mini Spielsofas':'Mini Spielsofa',miniarches:n>1?'Mini Arches-Sets':'Mini Arches-Set'})[id];
+const TEIL={R:'rocker',B:'button',S:'slide',L:'roll',Q:'cube',P:'pouf',A:'arches',C:'arches',G:'sofa',D:'sofa',W:'sofa',O:'donut',K:'donut',U:'donut',H:'huepf',N:'lkissen',g:'mini',w:'mini',a:'miniarches',c:'miniarches'};
+const teilVon=(k,q)=>q&&q.need&&q.need.lounger&&'GN'.includes(k)?'lounger':TEIL[k],farbe=id=>st.cols[id]??st.col,tupfer=i=>`style="--r:${COL[i][1]};--g:${COL[i][2]}"`;
 const miss=(q,inv=st.inv)=>Object.entries(q.need).map(([k,n])=>[k,n-(inv[k]||0)]).filter(x=>x[1]>0),can=()=>BUILDS.filter(q=>!miss(q).length);
 const kk=()=>CAL0/st.cal,fill=(e)=>e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%'),calm0=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const img={};let R3=null;const pic=(id,k=id)=>`<img alt="" data-i="${k}" src="${img[k]||img[id]||'data:,'}">`;
@@ -175,17 +183,18 @@ function ideas(){
 let vorher=null;
 function parts(){
  const base=can().length;
- for(const p of PARTS){const e=$('p-'+p.id),n=st.inv[p.id];e.classList.toggle('zero',!n);{const o=e.querySelector('output');if(o.textContent!=n){o.textContent=n;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}}e.querySelector('[data-d="1"]').style.visibility=n>=p.max?'hidden':'';
+ for(const p of PARTS){const e=$('p-'+p.id),n=st.inv[p.id];e.classList.toggle('zero',!n);e.querySelector('.tu').style.cssText=`--r:${COL[farbe(p.id)][1]};--g:${COL[farbe(p.id)][2]}`;{const o=e.querySelector('output');if(o.textContent!=n){o.textContent=n;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}}e.querySelector('[data-d="1"]').style.visibility=n>=p.max?'hidden':'';
   let t='';for(const k of[1,2]){const v={...st.inv,[p.id]:n+k},g=BUILDS.filter(q=>miss(q).length&&!miss(q,v).length).length;if(g&&n+k<=p.max){t=`${n?(k==1?'Noch eins':'Noch zwei'):(k==1?'Eins':'Zwei')}: +${g} ${g==1?'Idee':'Ideen'}`;break}}
   e.querySelector('small').innerHTML=p.m+(t?`<i>${t}</i>`:'')}
  mine();
  // Was gerade dazugekommen ist, steht vorn
  {const C=can(),alt=vorher,N=alt?C.filter(q=>!alt.has(q.id)):[];if(!alt||C.length!=alt.size||N.length){vorher=new Set(C.map(q=>q.id));const z=[...N].sort((x,y)=>!!x.adr-!!y.adr||teile(y)-teile(x)),L=[...z,...C.filter(q=>!N.includes(q)&&!q.adr)].slice(0,4);$('neup').innerHTML=L.map(q=>`<span>${pic(q.id)}</span>`).join('');$('neut').textContent=!C.length?'':N.length?`Neu: ${z[0].n}${N.length>1?` und ${N.length-1} ${N.length==2?'weitere Idee':'weitere Ideen'}`:''}`:'Zum Beispiel diese Bauten';$('neu').hidden=!C.length;if(N.length&&!calm0)[...$('neup').children].slice(0,N.length).forEach((e,i)=>e.animate([{transform:'translateY(14px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:380,delay:i*50,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}))}else $('neu').hidden=!C.length}
- const erst=!st.set,leer=!Object.values(st.inv).some(Boolean);$('show').disabled=erst&&leer;$('hallop').textContent=erst?'Wählt eure Teile aus. Ihr seht dann nur Ideen, die ihr damit wirklich bauen könnt.':'Tippt alles an, was ihr besitzt. Dann zeigen wir, was ihr damit bauen könnt.';$('show').textContent=erst?leer?'Wählt mindestens ein Teil':`Fertig, ${base} ${base==1?'Idee':'Ideen'} ansehen`:base?`${base} ${base==1?'Idee':'Ideen'} ansehen`:'Alle Ideen ansehen';
+ const erst=!st.set,leer=!Object.values(st.inv).some(Boolean);$('show').disabled=erst&&leer;$('teileh').textContent=erst?'Was habt ihr zu Hause?':'Eure Teile';$('hallop').textContent=erst?'Wählt eure Teile aus. Ihr seht dann nur Ideen, die ihr damit wirklich bauen könnt.':'Tippt auf ein Bild, um die Farbe zu ändern.';$('show').textContent=erst?leer?'Wählt mindestens ein Teil':`Fertig, ${base} ${base==1?'Idee':'Ideen'} ansehen`:base?`${base} ${base==1?'Idee':'Ideen'} ansehen`:'Alle Ideen ansehen';
  }
 function cloth(){
  $('cal').value=st.cal;fill($('cal'));$('calv').textContent=de(+(+st.cal).toFixed(2))+' cm'+(st.cal==2.5?' (Annahme)':'');
- $('cols').innerHTML=COL.map((c,i)=>`<button data-i="${i}" aria-pressed="${i==st.col}"><i style="--r:${c[1]};--g:${c[2]}"></i>${c[0]}</button>`).join('');
+ const L=PARTS.filter(p=>st.inv[p.id]),alle=L.every(p=>farbe(p.id)==farbe(L[0].id)),zeile=(id,n,i)=>`<button class="fz" data-farbe="${id}">${id=='alle'?'<span class="stapel">'+L.slice(0,3).map(p=>`<i class="tu" ${tupfer(farbe(p.id))}></i>`).join('')+'</span>':pic(id)}<span><b>${n}</b><small>${i===null?'Verschieden':COL[i][0]}</small></span>${id=='alle'?'':`<i class="tu" ${tupfer(i)}></i>`}${ico('next')}</button>`;
+ $('cols').innerHTML=(L.length>1?zeile('alle','Alle Teile',alle?farbe(L[0].id):null):'')+L.map(p=>zeile(p.id,p.n,farbe(p.id))).join('');R3&&R3.farbbau();
 }
 function detail(){
  const x=b.s[s],last=s==b.s.length-1,bau=mode=='bau';
@@ -193,11 +202,10 @@ function detail(){
  document.title=b.n+' | funz-it';favs();$('prev').hidden=!bau;$('info').hidden=!bau&&mode!='vor';$('next').textContent=mode=='vor'?'Los geht’s':!bau?'Alle Ideen':last?'Fertig':'Weiter';
  $('steps').innerHTML=b.s.map((y,i)=>`<button class="${i<=s?'past':''}" data-i="${i}" aria-label="Schritt ${i+1} von ${b.s.length}: ${y[0]}" ${i==s?'aria-current="step"':''}></button>`).join('');
  const c={};x[2].forEach(q=>c[q[0]]=(c[q[0]]||0)+('GDg'.includes(q[0])?.5:1));
- const K={R:'rocker',B:'button',S:'slide',L:'roll',Q:'cube',P:'pouf',A:'arches',C:'arches',G:'sofa',D:'sofa',W:'sofa',O:'donut',K:'donut',U:'donut',H:'huepf',N:'lkissen',g:'mini',w:'mini',a:'miniarches',c:'miniarches'};if(b.need.lounger)K.G=K.N='lounger';
  const mi=miss(b),[bx,bz,by]=SIZE[b.id];
  const acht=b.adr?`<details class="eltern"><summary>Adrenalin-Bau: Eltern bleiben dabei${ico('next')}</summary><p>Baut zusammen und lasst Kinder hier nie allein. ${b.safe}</p></details>`:'';
  if(mode=='vor')$('m-vor').innerHTML=`<h1>${b.n}</h1><dl><div><dt>Schritte</dt><dd>${b.s.length}</dd></div><div><dt>Platz</dt><dd>${platz(b)}</dd></div><div><dt>Höhe</dt><dd>${by} cm</dd></div></dl>${mi.length?`<div class="eltern"><b>Euch fehlt noch: ${list(mi.map(x=>label(...x)))}</b><p>Ihr könnt die Anleitung trotzdem ansehen.</p><button id="got">Das haben wir</button></div>`:''}${acht}<div class="need">${Object.entries(b.need).map(x=>`<span>${pic(x[0])}${label(...x)}</span>`).join('')}</div>${b.tip?`<p class="m">${b.tip}</p>`:''}`;
- $('now').innerHTML=`<p class="m n"><b>${b.n}</b>, Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${pic(K[k],'k-'+k)}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+`<p class="safe">${b.adr?'Eltern bleiben dabei, solange der Bau steht. ':''}${b.safe}</p>`:''}`;
+ $('now').innerHTML=`<p class="m n"><b>${b.n}</b>, Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${(t=>pic(t,t=='lounger'?t:'k-'+k))(teilVon(k,b))}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+`<p class="safe">${b.adr?'Eltern bleiben dabei, solange der Bau steht. ':''}${b.safe}</p>`:''}`;
  $('need').innerHTML=Object.entries(b.need).map(x=>`<span>${pic(x[0])}${label(...x)}</span>`).join('');
  $('src').textContent=b.off?'Aufbau nach Bildern des Herstellers.':'Eigene Bauidee, am Modell geprüft, noch nicht real gebaut.';$('safe').textContent=(b.adr?'Adrenalin-Bau: Eltern müssen die ganze Zeit aufpassen. ':'')+b.safe;facts();
 }
@@ -233,8 +241,8 @@ const bildVon=id=>[...document.querySelectorAll(`.card[data-b="${id}"] .pic`)].f
 const open=(id,el)=>{if(b||view){location.hash=id;return}keep=scrollY;const e=el&&el.querySelector('.pic')||bildVon(id);morph(e,()=>{still=!!document.startViewTransition;location.hash=id;route();still=false},()=>$('stage'))};
 const close=()=>{const id=b&&b.id;morph($('stage'),()=>{location.hash='';route()},()=>bildVon(id))};let still=false;
 $('proof').innerHTML=PROOF.map(p=>`<p><b>${p[0]}</b><br>${p[1]} <span class="m">Offen: ${p[2]}.</span></p>`).join('');
-$('inv').innerHTML=PARTS.map(p=>`<div class="part" id="p-${p.id}">${pic(p.id)}<div><b>${p.n}</b><small></small></div><div class="step"><button data-d="-1" aria-label="${p.n} weniger">&minus;</button><output></output><button data-d="1" aria-label="${p.n} mehr">+</button></div></div>`).join('');
-document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t){const z=e.target.closest('.part.zero');if(!z)return;t=z.querySelector('[data-d="1"]')}const d=t.dataset;
+$('inv').innerHTML=PARTS.map(p=>`<div class="part" id="p-${p.id}"><button class="fb" data-farbe="${p.id}" aria-label="Farbe von ${p.n} ändern">${pic(p.id)}<i class="tu"></i></button><div><b>${p.n}</b><small></small></div><div class="step"><button data-d="-1" aria-label="${p.n} weniger">&minus;</button><output></output><button data-d="1" aria-label="${p.n} mehr">+</button></div></div>`).join('');
+document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t){const z=e.target.closest('.part.zero');if(!z)return;t=z.querySelector('[data-d="1"]')}if(t.dataset.farbe&&t.closest('.zero'))t=t.closest('.zero').querySelector('[data-d="1"]');const d=t.dataset;if(d.farbe)return farbBlatt(d.farbe);
  if('go'in d){if(!view)keep=scrollY;location.hash=d.go}else if(d.b)open(d.b,t);else if(d.f){toggle('fav',d.f);const x=$('cats').scrollLeft;ideas();$('cats').scrollLeft=x}
  else if(d.d){const k=t.closest('.part').id.slice(2);st.inv[k]=Math.max(0,Math.min(PN[k].max,st.inv[k]+ +d.d));save();parts()}});
 const wahl=c=>{const y=$('ideas').offsetTop;cat=c;ideas();$('cats').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});scrollTo(0,y+56)};
@@ -242,7 +250,14 @@ $('yes').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(
 $('cats').onclick=e=>{const t=e.target.closest('button');if(t){const x=$('cats').scrollLeft,y=$('ideas').offsetTop;cat=t.textContent;ideas();$('cats').scrollLeft=x;if(scrollY>y)scrollTo(0,y+56)}};
 $('shotb').onclick=$('herogo').onclick=()=>star?open(star.id):location.hash='teile';$('dice').onclick=()=>{const L=can().filter(q=>q!=star),N=L.filter(q=>!st.done.includes(q.id)),M=N.length?N:L;star=M[Math.floor(Math.random()*M.length)];hero()};
 $('show').onclick=()=>{const erst=!st.set;st.set=1;save();cat='Entdecken';toList=!erst;if(erst)keep=0;location.hash='';route()};$('more').onclick=()=>{more=!more;ideas()};
-$('cols').onclick=e=>{const t=e.target.closest('button');if(t){st.col=+t.dataset.i;for(const k in img)if(k.startsWith('hero-'))delete img[k];save();cloth();R3&&R3.thumbs()}};
+// Farbwahl als Blatt von unten, erreichbar mit dem Daumen
+let ftid=null;const fblatt=$('farb');
+const farbBlatt=id=>{ftid=id;farbZeig();if(!fblatt.open)fblatt.showModal()};
+const farbZeig=()=>{const L=PARTS.filter(p=>st.inv[p.id]),i=ftid=='alle'?(L.every(p=>farbe(p.id)==farbe(L[0].id))?farbe(L[0].id):-1):farbe(ftid);$('farbt').textContent=ftid=='alle'?'Farbe für alle Teile':`Farbe: ${PN[ftid].n}`;$('farbbild').innerHTML=ftid=='alle'?L.slice(0,4).map(p=>pic(p.id)).join(''):pic(ftid);
+ $('farbw').innerHTML=COL.map((c,k)=>`<button data-i="${k}" aria-pressed="${k==i}"><i ${tupfer(k)}></i>${c[0]}</button>`).join('');$('farba').hidden=ftid=='alle'||L.length<2};
+const farbSetz=(id,i)=>{if(id=='alle'){st.col=i;st.cols={}}else st.cols[id]=i;for(const k in img)if(k.startsWith('hero-'))delete img[k];save();R3&&R3.thumbs(id=='alle'?null:id);if(view=='teile')parts();else if(view)cloth();farbZeig()};
+$('farbw').onclick=e=>{const t=e.target.closest('button');if(t)farbSetz(ftid,+t.dataset.i)};
+$('farba').onclick=()=>{farbSetz('alle',farbe(ftid));fblatt.close()};$('farbx').onclick=()=>fblatt.close();fblatt.onclick=e=>{if(e.target==fblatt)fblatt.close()};
 $('cal').oninput=e=>{st.cal=+e.target.value;save();cloth()};$('kg').oninput=e=>{st.kg=+e.target.value;save();facts();R3&&R3.show(false)};
 $('fav').onclick=()=>{toggle('fav',b.id);favs()};$('back').onclick=close;$('info').onclick=()=>info(true);$('close').onclick=()=>info(false);
 $('m-vor').onclick=e=>{if(e.target.closest('#got')){for(const[k,n]of miss(b))st.inv[k]=Math.min(PN[k].max,(st.inv[k]||0)+n);save();detail()}};
@@ -285,7 +300,7 @@ try{
  const cordC=c=>{const R=rgb(c[1]),G=rgb(c[2]);const t=cv((x,y)=>{const u=uOf(x,y)*12-.5,i=Math.floor(u),f=u-i,v=PROF[(i+12)%12]*(1-f)+PROF[(i+1)%12]*f,k=(v-.7)/.3,n=1+(fib(x,y)-.5)*.16;return R.map((a,j)=>Math.min(255,(G[j]+(a-G[j])*(k*1.04))*n))});t.encoding=T.sRGBEncoding;return t};
  // Falten im Shader: Nahtkräusel, lockerer Bezug, Zugfalten um das Kind, Stauchfalten an gebogenen Matten
  const U={uLoad:{value:new T.Vector4(0,0,0,0)},uInf:{value:0},uSink:{value:0}};
- const fabric=new T.MeshPhysicalMaterial({normalMap:cordN,normalScale:new T.Vector2(1,1),roughness:.97,sheen:.25,sheenRoughness:.45,vertexColors:true,envMapIntensity:.68});
+ const stoffe=[],stoff=i=>stoffe[i]||(stoffe[i]=neuerStoff(i)),neuerStoff=i=>{const fabric=new T.MeshPhysicalMaterial({normalMap:cordN,normalScale:new T.Vector2(1,1),roughness:.97,sheen:.25,sheenRoughness:.45,vertexColors:true,envMapIntensity:.68});
  fabric.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
   s.vertexShader='attribute vec3 aF;varying vec3 vF;varying vec3 vP;varying float vUp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvF=aF;vP=position;vUp=normal.y;');
   s.fragmentShader=`varying vec3 vF;varying vec3 vP;varying float vUp;uniform vec4 uLoad;uniform float uInf,uSink;float gH;
@@ -299,9 +314,9 @@ try{
   `+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ngH=fold();diffuseColor.rgb*=clamp(1.+gH*.2,.8,1.1);')
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,geometryNormal),r2=cross(geometryNormal,sx);float dt=dot(sx,r1)*faceDirection;vec3 gr=sign(dt)*(dFdx(gH)*r1+dFdy(gH)*r2);normal=normalize(abs(dt)*normal-gr*.95);}`)};
- let dye=-1;const paint=()=>{if(dye==st.col)return;dye=st.col;fabric.map?.dispose();fabric.map=cordC(COL[st.col]);fabric.sheenColor=lin(COL[st.col][1]);fabric.needsUpdate=true};
+ fabric.map=cordC(COL[i]);fabric.sheenColor=lin(COL[i][1]);Object.assign(fabric,{stencilWrite:true,stencilZPass:T.ReplaceStencilOp}); // Umriss läuft um die ganze Matratze statt um jede Hälfte
+ return fabric};let nurTeil=null;
  const glow=new T.MeshBasicMaterial({color:lin('#0a7cff'),side:T.BackSide,toneMapped:false,stencilWrite:true,stencilFunc:T.NotEqualStencilFunc});
- Object.assign(fabric,{stencilWrite:true,stencilZPass:T.ReplaceStencilOp}); // Umriss läuft um die ganze Matratze statt um jede Hälfte
  glow.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>','if(dot(normal,normal)>.1)transformed+=normalize(normal)*1.05;\n#include <project_vertex>')};
  // Studio: Farbe kommt aus dem Design, der Boden zeigt nur weiche Schatten
  const studio=()=>{const c=getComputedStyle(box).backgroundColor.match(/[\d.]+/g).map(Number),dark=c[0]<128;fl.material.opacity=dark?.5:.17;return new T.Color(c[0]/255,c[1]/255,c[2]/255)};
@@ -385,7 +400,7 @@ try{
    p.setXYZ(i,V.x,V.y,V.z)}
   normals(e,g.userData.dup);return e};
  const mesh=(q,ph,b,sit,k,geo)=>{const e=bake(q,ph,b,false,geo);if(sit){const f=bake(q,ph,b,true,geo);e.morphAttributes.position=[f.attributes.position];e.morphAttributes.normal=[f.attributes.normal]}
-  const o=new T.Mesh(e,fabric);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;if(k&&!k.k&&!k.l.A&&!geo)o.add(mesh(q,ph,b,sit,k,spine(q,k.l)));return o};
+  const o=new T.Mesh(e,stoff(farbe(nurTeil||teilVon(q[0],b))));o.castShadow=o.receiveShadow=true;o.frustumCulled=false;if(k&&!k.k&&!k.l.A&&!geo)o.add(mesh(q,ph,b,sit,k,spine(q,k.l)));return o};
  // ---- Kinderfigur: weiche Gliedmaßen mit Gelenken, Mimik, Posen ----
  // Blick nach +x, Ursprung = Sitz- bzw. Standfläche, Maße in cm bei 15 kg
  const kid=new T.Group(),fig=new T.Group();kid.add(fig);
@@ -526,10 +541,10 @@ try{
   if(vFrom&&!calm){const k=io(Math.min(1,(now-vT)/750));C.lerpVectors(vFrom.C,C,k);u=vFrom.u+(u-vFrom.u)*k}
   vNow={C:C.clone(),u};cam.position.copy(C).add(B);cam.left=-w*u/2;cam.right=w*u/2;cam.top=h*u/2;cam.bottom=-h*u/2;cam.updateMatrixWorld();cam.updateProjectionMatrix()};
  addEventListener('scroll',()=>{if(b&&kid.parent&&!raf)ask()},{passive:true});document.addEventListener('visibilitychange',()=>b&&ask());
- const show=drop=>{studio();r.setClearColor(0,0);clearTimeout(wait);wait=0;clearTimeout(idle);clear();paint();const last=s==b.s.length-1,ph=physics(b,st.kg,kk()),sit=last&&st.kg>0;if(shown!=b){[...Object.keys(b.need),...new Set(b.s.flatMap(x=>x[2].map(e=>'k-'+e[0])))].forEach(k=>{if(!img[k]&&(PN[k]||KP[k[2]]))teilBild(k)});studio();r.setClearColor(0,0);clear();paint();shown=b;intro=still?-1e7:performance.now();vel=0;vNow=null}vFrom=vNow;vT=performance.now();
+ const show=drop=>{studio();r.setClearColor(0,0);clearTimeout(wait);wait=0;clearTimeout(idle);clear();const last=s==b.s.length-1,ph=physics(b,st.kg,kk()),sit=last&&st.kg>0;if(shown!=b){[...Object.keys(b.need),...new Set(b.s.flatMap(x=>x[2].map(e=>'k-'+e[0])))].forEach(k=>{if(!img[k]&&(PN[k]||KP[k[2]]))teilBild(k)});studio();r.setClearColor(0,0);clear();shown=b;intro=still?-1e7:performance.now();vel=0;vNow=null}vFrom=vNow;vT=performance.now();
   const all=b.s.flatMap(x=>x[2]).map(q=>bake(q,null,b));const full=frame(all),bz=new T.Box3();all.forEach(e=>{const p=e.attributes.position;for(let i=0;i<p.count-8;i++)bz.expandByPoint(V.fromBufferAttribute(p,i))});const z=bz.getSize(new T.Vector3());{let n=0;pts=[];b.s.forEach((x,i)=>x[2].forEach(()=>{const k=all[n++].boundingBox;if(i<=s)for(let j=0;j<8;j++)pts.push(new T.Vector3(j&1?k.max.x:k.min.x,j&2?k.max.y:k.min.y,j&4?k.max.z:k.min.z))}))}all.forEach(e=>e.dispose());
   $('facts').innerHTML=`<span><b>${Math.round(z.x)} x ${Math.round(z.z)} cm</b> Stellfläche</span><span><b>${Math.round(z.y)} cm</b> höchster Punkt</span>`;
-  let at=.05,end=0;const KK=b.s.map(x=>links(x[2],b,cen));KK[s].forEach(k=>{if(drop&&k&&k.k&&k.l.f<.1&&k.l.from>3){const W=k.l.w*2;for(const v of k.l.c[0])pts.push(v.clone().addScaledVector(k.l.u,-W))}});b.s.forEach((x,i)=>{if(i>s)return;const K=KK[i];x[2].forEach((q,n)=>{const lk=K[n],o=mesh(q,ph,b,sit,lk);o.userData.sid=i==s?1+(lk?n-lk.k:n):0;const sid=()=>{fabric.stencilRef=o.userData.sid};o.onBeforeRender=sid;o.children.forEach(c=>c.onBeforeRender=sid);o.userData.hand=q[7]=='hand';o.userData.rock=b.id.startsWith('wippe')&&'RU'.includes(q[0]);grp.add(o);
+  let at=.05,end=0;const KK=b.s.map(x=>links(x[2],b,cen));KK[s].forEach(k=>{if(drop&&k&&k.k&&k.l.f<.1&&k.l.from>3){const W=k.l.w*2;for(const v of k.l.c[0])pts.push(v.clone().addScaledVector(k.l.u,-W))}});b.s.forEach((x,i)=>{if(i>s)return;const K=KK[i];x[2].forEach((q,n)=>{const lk=K[n],o=mesh(q,ph,b,sit,lk);o.userData.sid=i==s?1+(lk?n-lk.k:n):0;const sid=()=>{o.material.stencilRef=o.userData.sid};o.onBeforeRender=sid;o.children.forEach(c=>c.onBeforeRender=sid);o.userData.hand=q[7]=='hand';o.userData.rock=b.id.startsWith('wippe')&&'RU'.includes(q[0]);grp.add(o);
    if(i==s){const k=new T.Mesh(o.geometry,glow);k.frustumCulled=false;k.renderOrder=1;k.onBeforeRender=()=>{glow.stencilRef=o.userData.sid};if(drop||!sit&&mode!='vor')o.add(k);o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox;Object.assign(o.userData,{at,c:new T.Vector3((bb.min.x+bb.max.x)/2,bb.min.y,(bb.min.z+bb.max.z)/2)});
     if(lk){o.userData.lk=lk;end=Math.max(end,at+FALL+OPEN+.4);if(lk.k)at+=OPEN+.35}else{end=Math.max(end,at+FALL+.55);at+=.11}}})});
   kidAt=end+.1;if(sit){kidY=ph.top+(b.id=='garage'?0:b.id=='haengematte'?0:0);U.uSink.value=ph.sink;U.uLoad.value.set(b.load[0],ph.top,b.load[1],0);sinkBy=ph.sink+(b.id=='garage'||b.id=='brueckenpark'?ph.bend:0);if(b.id=='haengematte'){const d=(ph.bend-ph.own)/Math.cos(28.07*rad);kidY+=d;sinkBy+=d}
@@ -539,11 +554,13 @@ try{
   endT=end;t0=drop?performance.now():-1e7;ask()};
  // Bilder: Teile freigestellt, Ideen und Startbild im Studio
  let job=0,want=null;
- const shot=(list,q,yw,w,h,pad)=>{U.uInf.value=0;clear();paint();const ph=q?physics(q,0,kk()):null,LK=q?q.s.flatMap(x=>links(x[2],q)):links(list,null),ms=list.map((x,i)=>mesh(x,ph,q||{},false,LK[i]));ms.forEach(o=>grp.add(o));frame(ms.map(o=>o.geometry));
+ const shot=(list,q,yw,w,h,pad)=>{U.uInf.value=0;clear();const ph=q?physics(q,0,kk()):null,LK=q?q.s.flatMap(x=>links(x[2],q)):links(list,null),ms=list.map((x,i)=>mesh(x,ph,q||{},false,LK[i]));ms.forEach(o=>grp.add(o));frame(ms.map(o=>o.geometry));
   {const c=studio();r.setClearColor(c,q?1:0)}r.setPixelRatio(1);r.setSize(w,h,false);look(yw*rad,w,h,pad);r.render(sc,cam);return r.domElement.toDataURL(q?'image/jpeg':'image/png',.86)};
  const bshot=(q,w,h,pad)=>shot(q.s.flatMap(x=>x[2]),q,q.yaw,w,h,pad);
  const KP={G:[['G',-42,0,0],['G',42,0,0]],D:[['D',-42,0,0],['D',42,0,0]],W:[['W',0,0,0]],A:[['A',0,0,0]],C:[['C',0,7,27,-90]],O:[['O',0,0,0]],K:[['K',0,0,0]],U:[['U',0,0,0]],N:[['N',0,0,0]],g:[['g',-32.5,0,0],['g',32.5,0,0]],w:[['w',0,0,0]],a:[['a',0,0,0]],c:[['c',0,7,21,-90]]};
- const teilBild=id=>{if(id.startsWith('k-'))return setPic(id,shot(KP[id[2]],null,30,240,180,12));const p=PN[id],g=id=='sofa';setPic(id,shot(p.p,null,({sofa:25,arches:-35,miniarches:-35,lounger:-22,lkissen:-22,mini:-22})[id]??30,g?720:360,g?540:270,g?30:18))};
+ const teilBild=id=>{if(id.startsWith('k-')){nurTeil=TEIL[id[2]];setPic(id,shot(KP[id[2]],null,30,240,180,12));nurTeil=null;return}const p=PN[id],g=id=='sofa';nurTeil=id;setPic(id,shot(p.p,null,({sofa:25,arches:-35,miniarches:-35,lounger:-22,lkissen:-22,mini:-22})[id]??30,g?720:360,g?540:270,g?30:18));nurTeil=null};
+ // Vorschau auf der Farbseite: der Bau mit den meisten verschiedenen Teilen
+ const farbbau=()=>{const L=can().filter(q=>!q.adr).sort((x,y)=>Object.keys(y.need).length-Object.keys(x.need).length||teile(y)-teile(x));if(L[0])setPic('farbbau',bshot(L[0],720,480,34));else $('prev3').src='data:,'};
  let busy=false;const queue=[];
  const pump=()=>{if(busy)return;busy=true;const nx=()=>{if(b)return setTimeout(nx,400);if(want){const q=want;want=null;const H=$('shotb'),W=H.clientWidth||350,Y=H.clientHeight||262,k=Math.min(2,1500/W),u=bshot(q,Math.round(W*k),Math.round(Y*k),[W*k*.07,Y*k*.08,Y*k*.1]);img['hero-'+q.id]=u;if(star==q){$('heroimg').src=u;$('heroimg').hidden=false}return setTimeout(nx)}
    let t=queue.shift();if(!t){busy=false;return}
@@ -551,14 +568,14 @@ try{
    if(typeof t=='string'){const Y=innerHeight*1.3,e=[...document.querySelectorAll('#neup img,.card img')].find(e=>{if(!queue.includes(e.dataset.i))return false;const r=e.getBoundingClientRect();return r.width&&r.bottom>-80&&r.top<Y&&r.left<innerWidth*1.4&&r.right>0});
     if(e&&e.dataset.i!=t){const i=queue.indexOf(e.dataset.i);queue[i]=t;t=e.dataset.i}const Q=BUILDS.find(x=>x.id==t);setPic(t,bshot(Q,420,420,30))}else t();setTimeout(nx)};nx()};
  const heroShot=q=>{if(!img['hero-'+q.id]){want=q;pump()}};
- const thumbs=()=>{queue.length=0;const P1=PARTS.map(p=>()=>teilBild(p.id));
+ const thumbs=nur=>{if(nur){teilBild(nur);Object.keys(KP).filter(k=>TEIL[k]==nur).forEach(k=>teilBild('k-'+k));for(const q of BUILDS)if(q.need[nur]&&!queue.includes(q.id))queue.unshift(q.id);if(star)want=star;return pump()}queue.length=0;const P1=PARTS.map(p=>()=>teilBild(p.id));
   const P2=Object.keys(KP).map(k=>()=>teilBild('k-'+k));
   const L=[...BUILDS].sort((x,y)=>!!miss(x).length-!!miss(y).length);queue.push(...P1,...P2,...L.map(q=>q.id));if(star)want=star;pump()};
  box.onpointerdown=e=>{if(e.target.closest('button'))return;$('hint').classList.add('off');px=e.clientX;vel=0;try{box.setPointerCapture(e.pointerId)}catch{}};
  box.onpointermove=e=>{if(px!==null){vel=-(e.clientX-px)*.01;yaw+=vel;px=e.clientX;ask()}};box.onpointerup=box.onpointercancel=()=>{px=null;ask()};
  $('play').hidden=false;$('play').onclick=()=>{if(auto)return stop();auto=true;playUI(true);mode='bau';shown=null;go(0)};
  for(const i of['prev','next','back','steps','info'])$(i)?.addEventListener('click',stop,true);
- const ro=new ResizeObserver(ask);ro.observe(box);R3={show,thumbs,hero:heroShot,wake:ask,now:()=>draw(performance.now())};
+ const ro=new ResizeObserver(ask);ro.observe(box);R3={show,thumbs,farbbau,hero:heroShot,wake:ask,now:()=>draw(performance.now())};
 
 }catch(e){console.error(e);$('hint').textContent='3D lässt sich hier nicht laden';$('hint').className=''}
 route();if(R3){R3.thumbs();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{for(const k in img)if(k.startsWith('hero-'))delete img[k];R3.thumbs()})}
