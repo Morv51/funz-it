@@ -37,6 +37,7 @@ button:active{transform:scale(.97);opacity:.75}:focus-visible{outline:3px solid 
 #none{padding-block:24px}#own{margin-top:32px;font-size:13px}#own a{color:inherit;display:inline-block;padding:10px 16px 10px 0}
 .eltern{padding:15px 18px 16px;border-radius:20px;background:light-dark(#fff3dc,#3b2c10);font-size:16px;line-height:1.42}.eltern b{display:block;font-weight:600;font-size:17px;margin-bottom:2px}#adrt{margin-bottom:20px}#now .eltern{margin-bottom:16px}
 #got{margin-top:12px;min-height:44px;border-radius:99px;padding-inline:20px;font-weight:600;background:var(--ink);color:var(--bg)}
+h3{margin:0;font-size:21px;font-weight:700;letter-spacing:-.022em;line-height:1.15}.row+.row{margin-top:30px}.row .hd{margin-top:6px}.strip{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:20px;margin:4px -20px 0;padding-inline:20px}.strip .cell{flex:none;width:min(43vw,220px);scroll-snap-align:start}
 /* Leiste */
 #dock{position:fixed;z-index:5;inset:auto 0 0;background:var(--glass);backdrop-filter:saturate(1.8) blur(24px);-webkit-backdrop-filter:saturate(1.8) blur(24px);border-top:1px solid var(--line);padding:0 16px env(safe-area-inset-bottom,0px)}#dock>*{max-width:520px;margin-inline:auto}#show{display:block;width:100%;margin-top:12px}
 #tabs{display:flex}#tabs button{position:relative;flex:1;color:var(--mute);min-height:58px;font-size:12px;font-weight:500;letter-spacing:0;display:grid;justify-items:center;align-content:center;gap:4px}#tabs svg{width:25px;height:25px}#tabs [aria-current=page]{color:var(--link)}
@@ -54,6 +55,8 @@ input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:line
 input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:#fff;box-shadow:0 .5px 4px #0003,0 5px 12px #0002}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px #0003}
 /* Bauansicht */
+#m-vor{padding:10px 0 14px}#m-vor h1{font-size:32px}#m-vor dl{display:flex;margin:14px 0 16px}#m-vor dl div{flex:1 1 auto;padding-right:14px}#m-vor dl div+div{padding-left:14px;border-left:1px solid var(--line)}#m-vor dt{font-size:14px;color:var(--mute)}#m-vor dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}#m-vor>.eltern{margin-bottom:12px}#m-vor .m{margin-top:14px}
+details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weight:600;font-size:16px}details.eltern>p{margin:0;padding-bottom:14px}.eltern>summary>svg{color:inherit}
 #detail{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
 #stage{position:relative;flex:1 1 0;min-height:36%;touch-action:none;cursor:grab;background:var(--studio);overflow:hidden;margin-bottom:-28px}#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
 #stage button{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top,0px));background:light-dark(#ffffffd9,#48484ad9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:99px;font-size:16px;font-weight:500}#back{left:14px;display:flex;align-items:center;gap:4px;padding:0 17px 0 10px}#fav{right:14px}#stage #info{top:auto;bottom:42px;right:14px;padding:0 17px}
@@ -71,7 +74,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 #done button{display:flex;width:100%;gap:14px;align-items:center;text-align:left;margin-top:20px;padding:10px 14px 10px 10px;border-radius:24px;background:var(--mist)}#done img{width:72px;height:72px;border-radius:16px;object-fit:cover}#done b{display:block;font-weight:600}#done button span{flex:1}
 .cf{position:fixed;z-index:9;top:-20px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cf 2.4s linear forwards}@keyframes cf{to{translate:var(--x) 110vh;rotate:900deg}}
 @media(max-width:380px){.part{grid-template-columns:60px 1fr auto;gap:11px}.part img{width:60px;height:60px}.step button{width:46px}}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:36px 20px}#v-ideen>*{padding-inline:32px}.feat{grid-template-columns:1.5fr 1fr;align-items:center}#shotb{aspect-ratio:16/10;-webkit-mask:linear-gradient(90deg,#000 82%,#0000);mask:linear-gradient(90deg,#000 82%,#0000)}#feat{padding:32px 40px}#feat h2{font-size:42px}#have,#cats{margin-inline:-32px;padding-inline:32px}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:36px 20px}#v-ideen>*{padding-inline:32px}.strip{margin-inline:-32px;padding-inline:32px;scroll-padding-left:32px;gap:20px}.feat{grid-template-columns:1.5fr 1fr;align-items:center}#shotb{aspect-ratio:16/10;-webkit-mask:linear-gradient(90deg,#000 82%,#0000);mask:linear-gradient(90deg,#000 82%,#0000)}#feat{padding:32px 40px}#feat h2{font-size:42px}#have,#cats{margin-inline:-32px;padding-inline:32px}}
 @media(min-width:900px){#detail{flex-direction:row}#stage{margin:0}#sheet{width:430px;max-height:none;border-radius:0;padding:30px}#body{flex:1}#hint{bottom:30px}#stage #info{bottom:20px}}
 @media(max-height:480px) and (orientation:landscape){#detail{flex-direction:row}#stage{margin:0}#sheet{width:50%;max-height:none;border-radius:0}#body{flex:1}#now{min-height:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -110,7 +113,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 <div id="detail" hidden>
 <div id="stage" role="group" aria-label="3D-Modell des Bauschritts"><button id="back" aria-label="Zurück zu allen Ideen"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg>Alle Ideen</button><button class="ic" id="fav" aria-label="Idee merken"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button><button id="info">Hält das?</button><p id="hint" class="off">Wischen zum Drehen</p></div>
 <main id="sheet"><div id="body">
-<section id="m-bau"><div id="line"><div id="steps"></div><button class="ic" id="play" hidden aria-label="Aufbau abspielen"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button></div><div id="now" aria-live="polite"></div></section>
+<section id="m-vor"></section><section id="m-bau"><div id="line"><div id="steps"></div><button class="ic" id="play" hidden aria-label="Aufbau abspielen"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button></div><div id="now" aria-live="polite"></div></section>
 <section id="m-info" hidden><div class="bar"><h2 style="font-size:26px;margin:0">Hält das?</h2><button class="ic" id="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
 <div id="kgl"><label for="kg">Gewicht des Kindes</label><span id="kgv"></span></div><input type="range" id="kg" min="0" max="40" step="1"><div id="phys"></div>
 <h2>Sicher bauen</h2><p id="safe"></p><p class="m" style="margin-top:8px">Ab 12 Monaten und nur unter Aufsicht. Rutschfester Untergrund, 2 m Abstand zu harten Gegenständen, nicht am Fenster aufbauen. Kinder sollten höchstens auf 60 cm hohen Flächen stehen, Adrenalin-Bauten gehen teils darüber hinaus. Spielsofa laut Hersteller bis 120 kg belastbar.</p>
@@ -118,13 +121,13 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 <section id="done" hidden></section></div>
 <div id="bar"><button id="prev">Zurück</button><button class="main" id="next"></button></div></main></div>
 <script src="assets/three.min.js"></script>
-<script src="builds.js?v=5d04234b"></script>
+<script src="builds.js?v=9cc7bd05"></script>
 <script>
 {
 const $=i=>document.getElementById(i),rad=Math.PI/180,de=n=>String(n).replace('.',','),ico=(n,c='')=>`<svg viewBox="0 0 24 24" class="${c}"><use href="#i-${n}"/></svg>`;
 // Stofffarben an den Mustern des Herstellers gemessen: Name, Rippe, Rille
 const COL=[['Creme Beige','#d6c9bd','#b7a899'],['Koala Grau','#c1b6b5','#908583'],['Salbei Grün','#a9aca6','#7b7e78'],['Kirschblüte Rosa','#c2aca4','#997d77'],['Lagune Blau','#7496a0','#3d626c'],['Karamell Beige','#c2a795','#8e715f'],['Rost Orange','#974621','#601f0e'],['Senf Gelb','#c18c46','#855218']];
-let st={inv:{sofa:1,rocker:0,button:0,arches:0,slide:0,roll:0,cube:0,pouf:0,donut:0,huepf:0,lkissen:0,lounger:0,mini:0,miniarches:0},col:0,cal:2.5,kg:15,fav:[],done:[],hint:0,set:0},cat='Alle',b=null,s=0,s0=0,mode='bau',yaw=0,view='',star=null,keep=0,toList=0,more=false;
+let st={inv:{sofa:1,rocker:0,button:0,arches:0,slide:0,roll:0,cube:0,pouf:0,donut:0,huepf:0,lkissen:0,lounger:0,mini:0,miniarches:0},col:0,cal:2.5,kg:15,fav:[],done:[],hint:0,set:0},cat='Entdecken',b=null,s=0,s0=0,mode='bau',yaw=0,view='',star=null,keep=0,toList=0,more=false;
 try{let o=JSON.parse(localStorage.getItem('polsterbau2')||'null');if(!o){o=JSON.parse(localStorage.getItem('polsterbau')||'null');if(o)delete o.cal}if(o)st={...st,...o,inv:{...st.inv,...o.inv}}}catch{}
 const save=()=>{try{localStorage.setItem('polsterbau2',JSON.stringify(st))}catch{}};
 const PN=Object.fromEntries(PARTS.map(p=>[p.id,p]));
@@ -136,13 +139,15 @@ const setPic=(id,u)=>{img[id]=u;document.querySelectorAll(`[data-i="${id}"]`).fo
 const list=(a)=>a.length>1?a.slice(0,-1).join(', ')+' und '+a.at(-1):a[0]||'';
 const toggle=(l,id)=>{const i=st[l].indexOf(id);i<0?st[l].push(id):st[l].splice(i,1);save()};
 
-const card=q=>{const m=miss(q),f=st.fav.includes(q.id);return`<div class="cell"><button class="card" data-b="${q.id}"><span class="pic">${pic(q.id)}</span>${q.adr?'<span class="adr">Adrenalin</span>':''}<b>${q.n}${st.done.includes(q.id)?ico('check')+'<span style="position:absolute;clip-path:inset(50%)">gebaut</span>':''}</b><small>${m.length?`Es fehlt: ${list(m.map(x=>label(...x)))}`:q.s.length+' Schritte'}</small></button><button class="ic ${f?'on':''}" data-f="${q.id}" aria-pressed="${f}" aria-label="${q.n} merken">${ico('heart')}</button></div>`};
+const meter=n=>de((n/100).toFixed(1)),platz=q=>{const[x,z]=SIZE[q.id];return`${meter(Math.max(x,z))} x ${meter(Math.min(x,z))} m`};
+const card=q=>{const m=miss(q),f=st.fav.includes(q.id);return`<div class="cell"><button class="card" data-b="${q.id}"><span class="pic">${pic(q.id)}</span>${q.adr?'<span class="adr">Adrenalin</span>':''}<b>${q.n}${st.done.includes(q.id)?ico('check')+'<span style="position:absolute;clip-path:inset(50%)">gebaut</span>':''}</b><small>${m.length?`Es fehlt: ${list(m.map(x=>label(...x)))}`:`${q.s.length} Schritte, ${platz(q)}`}</small></button><button class="ic ${f?'on':''}" data-f="${q.id}" aria-pressed="${f}" aria-label="${q.n} merken">${ico('heart')}</button></div>`};
 function hero(){
  const L=can();if(!star||miss(star).length)star=L.find(q=>!st.done.includes(q.id)&&q.id=='haengematte')||L.find(q=>!st.done.includes(q.id))||L[0]||null;
  $('adrh').hidden=!(star&&star.adr);$('shotb').hidden=!star;$('heron').textContent=star?star.n:'Was habt ihr?';$('herop').textContent=star?`${star.s.length} Schritte mit ${list(Object.entries(star.need).map(x=>label(...x)))}`:'Gebt eure Teile an, dann seht ihr, was ihr bauen könnt.';
  $('herogo').textContent=star?'Jetzt bauen':'Teile angeben';$('dice').hidden=L.length<2;const e=$('heroimg');e.hidden=!star;
  if(star){const u=img['hero-'+star.id]||img[star.id];if(u)e.src=u;else e.hidden=true;R3&&R3.hero(star)}
 }
+const teile=q=>q.s.reduce((a,x)=>a+x[2].length,0),REIHEN=[['Eure Favoriten','Gemerkt',q=>st.fav.includes(q.id)],['Schnell gebaut','Alle',q=>q.s.length<=3&&!q.adr],['Höhlen und Verstecke','Verstecken',q=>q.c=='Verstecken'],['Fahrzeuge und Tiere','Fahren',q=>q.c=='Fahren'],['Klettern und Hüpfen','Bewegen',q=>q.c=='Bewegen'],['Rutschen','Rutschen',q=>q.c=='Rutschen'],['Zum Ausruhen','Ausruhen',q=>q.c=='Ausruhen'],['Für Mutige, mit Eltern','Adrenalin',q=>q.adr]];
 function mine(){
  const L=PARTS.filter(p=>st.inv[p.id]);$('cnt').textContent=L.reduce((a,p)=>a+st.inv[p.id],0)||'';
  const neu=!st.set;$('v-ideen').classList.toggle('new',neu);$('mineh').textContent=neu?'Welche Teile habt ihr?':'Eure Teile';$('minep').hidden=$('mineb').hidden=!neu;$('minel').hidden=neu;$('minep').textContent='Das Spielsofa ist schon ausgewählt. Ergänzt, was ihr sonst noch habt, dann seht ihr alle passenden Ideen.';
@@ -150,12 +155,12 @@ function mine(){
 }
 function ideas(){
  hero();mine();
- const L=BUILDS.filter(q=>cat=='Alle'||(cat=='Gemerkt'?st.fav.includes(q.id):cat=='Adrenalin'?q.adr:q.c==cat)),sum=q=>miss(q).reduce((a,m)=>a+m[1],0),yes=L.filter(q=>!sum(q)),no=L.filter(sum).sort((x,y)=>sum(x)-sum(y)),n=can().length;
+ const L=BUILDS.filter(q=>cat=='Alle'||cat=='Entdecken'||(cat=='Gemerkt'?st.fav.includes(q.id):cat=='Adrenalin'?q.adr:q.c==cat)),sum=q=>miss(q).reduce((a,m)=>a+m[1],0),yes=L.filter(q=>!sum(q)),no=L.filter(sum).sort((x,y)=>sum(x)-sum(y)),n=can().length;
  $('found').textContent=n?`${n} ${n==1?'Idee':'Ideen'} für eure Teile`:'Alle Ideen';
  $('adrt').hidden=cat!='Adrenalin';$('none').hidden=!!yes.length;$('none').textContent=cat=='Gemerkt'&&!no.length?'Noch nichts gemerkt. Tippt bei einer Idee auf das Herz.':'Dafür fehlen euch noch Teile.';
- $('yes').innerHTML=yes.map(q=>card(q)).join('');$('no').innerHTML=no.map(q=>card(q)).join('');
+ const reihen=cat=='Entdecken'&&yes.length>8;$('yes').classList.toggle('grid',!reihen);$('yes').innerHTML=reihen?REIHEN.map(([t,k,f])=>{let R=yes.filter(f);if(k=='Alle')R.sort((x,y)=>teile(x)-teile(y));return R.length<(k=='Gemerkt'?1:3)?'':`<section class="row"><div class="hd"><h3>${t}</h3><button class="link" data-cat="${k}">${k=='Alle'?'Alle Ideen':R.length<3?'Ansehen':'Alle '+R.length}</button></div><div class="strip">${R.slice(0,10).map(card).join('')}</div></section>`}).join(''):yes.map(card).join('');$('no').innerHTML=no.map(card).join('');
  const op=more||!yes.length;$('more').hidden=!no.length||!yes.length;$('more').firstChild.textContent=`${no.length} weitere mit mehr Teilen`;$('more').setAttribute('aria-expanded',op);$('no').hidden=!op||!no.length;
- $('cats').innerHTML=['Alle','Adrenalin',...new Set(BUILDS.map(q=>q.c)),'Gemerkt'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
+ $('cats').innerHTML=['Entdecken','Alle','Adrenalin',...new Set(BUILDS.map(q=>q.c)),'Gemerkt'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
 }
 function parts(){
  const base=can().length;
@@ -170,12 +175,15 @@ function cloth(){
 }
 function detail(){
  const x=b.s[s],last=s==b.s.length-1,bau=mode=='bau';
- $('m-bau').hidden=!bau;$('m-info').hidden=mode!='info';$('done').hidden=mode!='fertig';$('bar').hidden=mode=='info';
- document.title=b.n+' | funz-it';favs();$('prev').hidden=!bau||!s;$('info').hidden=!bau;$('next').textContent=!bau?'Alle Ideen':last?'Fertig':'Weiter';
+ $('m-vor').hidden=mode!='vor';$('m-bau').hidden=!bau;$('m-info').hidden=mode!='info';$('done').hidden=mode!='fertig';$('bar').hidden=mode=='info';
+ document.title=b.n+' | funz-it';favs();$('prev').hidden=!bau;$('info').hidden=!bau&&mode!='vor';$('next').textContent=mode=='vor'?'Los geht’s':!bau?'Alle Ideen':last?'Fertig':'Weiter';
  $('steps').innerHTML=b.s.map((y,i)=>`<button class="${i<=s?'past':''}" data-i="${i}" aria-label="Schritt ${i+1} von ${b.s.length}: ${y[0]}" ${i==s?'aria-current="step"':''}></button>`).join('');
  const c={};x[2].forEach(q=>c[q[0]]=(c[q[0]]||0)+('GDg'.includes(q[0])?.5:1));
  const K={R:'rocker',B:'button',S:'slide',L:'roll',Q:'cube',P:'pouf',A:'arches',C:'arches',G:'sofa',D:'sofa',W:'sofa',O:'donut',K:'donut',U:'donut',H:'huepf',N:'lkissen',g:'mini',w:'mini',a:'miniarches',c:'miniarches'};if(b.need.lounger)K.G=K.N='lounger';
- const mi=miss(b);$('now').innerHTML=`${mi.length&&!s?`<div class="eltern"><b>Euch fehlt noch: ${list(mi.map(x=>label(...x)))}</b><p>Ihr könnt die Anleitung trotzdem ansehen.</p><button id="got">Das haben wir</button></div>`:''}${b.adr&&(!s||last)?`<div class="eltern"><b>Adrenalin-Bau: Eltern müssen aufpassen</b><p>${last?'Bleibt in Reichweite, solange der Bau steht. ':'Baut zusammen und lasst Kinder hier nie allein. '}${b.safe}</p></div>`:''}<p class="m n"><b>${b.n}</b>, Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${pic(K[k])}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+(b.adr?'':`<p class="safe">${b.safe}</p>`):''}`;
+ const mi=miss(b),[bx,bz,by]=SIZE[b.id];
+ const acht=b.adr?`<details class="eltern"><summary>Adrenalin-Bau: Eltern bleiben dabei${ico('next')}</summary><p>Baut zusammen und lasst Kinder hier nie allein. ${b.safe}</p></details>`:'';
+ if(mode=='vor')$('m-vor').innerHTML=`<h1>${b.n}</h1><dl><div><dt>Schritte</dt><dd>${b.s.length}</dd></div><div><dt>Platz</dt><dd>${platz(b)}</dd></div><div><dt>Höhe</dt><dd>${by} cm</dd></div></dl>${mi.length?`<div class="eltern"><b>Euch fehlt noch: ${list(mi.map(x=>label(...x)))}</b><p>Ihr könnt die Anleitung trotzdem ansehen.</p><button id="got">Das haben wir</button></div>`:''}${acht}<div class="need">${Object.entries(b.need).map(x=>`<span>${pic(x[0])}${label(...x)}</span>`).join('')}</div>${b.tip?`<p class="m">${b.tip}</p>`:''}`;
+ $('now').innerHTML=`<p class="m n"><b>${b.n}</b>, Schritt ${s+1} von ${b.s.length}</p><h2>${x[0]}</h2><p>${x[1]}</p><div class="need">${Object.entries(c).map(([k,n])=>`<span>${pic(K[k],'k-'+k)}${n} ${KIND[k][n>1?1:0]}</span>`).join('')}</div>${last?(b.tip?`<p class="m">${b.tip}</p>`:'')+`<p class="safe">${b.adr?'Eltern bleiben dabei, solange der Bau steht. ':''}${b.safe}</p>`:''}`;
  $('need').innerHTML=Object.entries(b.need).map(x=>`<span>${pic(x[0])}${label(...x)}</span>`).join('');
  $('src').textContent=b.off?'Aufbau nach Bildern des Herstellers.':'Eigene Bauidee, am Modell geprüft, noch nicht real gebaut.';$('safe').textContent=(b.adr?'Adrenalin-Bau: Eltern müssen die ganze Zeit aufpassen. ':'')+b.safe;facts();
 }
@@ -186,7 +194,8 @@ function facts(){
  $('est').textContent=st.cal==2.5?'Modellrechnung. Genauer wird es, wenn ihr unter „Farbe“ die Biegung einmesst.':`Modellrechnung mit ${de(st.cal)} cm gemessenem Durchhang.`;
 }
 const go=(n,drop=true)=>{s=n;detail();$('body').scrollTop=0;R3&&R3.show(drop)};
-const info=on=>{if(on){s0=s;mode='info';go(b.s.length-1,false)}else{mode='bau';go(s0,s0==b.s.length-1)}};
+let m0='bau';
+const info=on=>{if(on){s0=s;m0=mode;mode='info';go(b.s.length-1,false)}else{mode=m0;go(s0,m0=='bau'&&s0==b.s.length-1)}};
 function finish(){
  if(!st.done.includes(b.id))st.done.push(b.id);save();mode='fertig';const L=can().filter(q=>q!=b),n=L.find(q=>!st.done.includes(q.id))||L[0];
  $('done').innerHTML=`<div class="ok">${ico('check')}</div><h1>Geschafft!</h1><p class="m">${st.done.length} von ${BUILDS.length} Ideen gebaut</p>${n?`<button data-b="${n.id}">${pic(n.id)}<span><small>Als Nächstes</small><b>${n.n}</b></span>${ico('next')}</button>`:''}`;
@@ -196,7 +205,7 @@ function finish(){
 function route(){
  const h=location.hash.slice(1),q=BUILDS.find(x=>x.id==h);
  $('app').hidden=!!q;$('app').classList.toggle('pick',h=='teile');$('show').hidden=h!='teile';$('detail').hidden=!q;
- if(q){if(b!=q){b=q;s=0;mode='bau';yaw=q.yaw*rad;detail();if(!st.hint){st.hint=1;save();$('hint').classList.remove('off');setTimeout(()=>$('hint').classList.add('off'),4000)}R3&&R3.show(true)}return}
+ if(q){if(b!=q){b=q;s=q.s.length-1;mode='vor';yaw=q.yaw*rad;detail();$('body').scrollTop=0;if(!st.hint){st.hint=1;save();$('hint').classList.remove('off');setTimeout(()=>$('hint').classList.add('off'),4000)}R3&&R3.show(false)}return}
  b=null;document.title='funz-it';view=['teile','stoff'].includes(h)?h:'';for(const[i,v]of[['v-ideen',''],['v-teile','teile'],['v-stoff','stoff']])$(i).hidden=v!=view;
  document.querySelectorAll('#tabs button').forEach(e=>e.dataset.go==view?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
  if(view=='teile'&&!st.set){st.set=1;save()}view=='teile'?parts():view?(cloth(),mine()):ideas();if(!view&&toList){toList=0;keep=$('ideas').offsetTop}scrollTo(0,view?0:keep);
@@ -205,17 +214,19 @@ const open=id=>{if(!b&&!view)keep=scrollY;location.hash=id};
 $('proof').innerHTML=PROOF.map(p=>`<p><b>${p[0]}</b><br>${p[1]} <span class="m">Offen: ${p[2]}.</span></p>`).join('');
 $('inv').innerHTML=PARTS.map(p=>`<div class="part" id="p-${p.id}">${pic(p.id)}<div><b>${p.n}</b><small></small></div><div class="step"><button data-d="-1" aria-label="${p.n} weniger">&minus;</button><output></output><button data-d="1" aria-label="${p.n} mehr">+</button></div></div>`).join('');
 document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t){const z=e.target.closest('.part.zero');if(!z)return;t=z.querySelector('[data-d="1"]')}const d=t.dataset;
- if('go'in d){if(!view)keep=scrollY;location.hash=d.go}else if(d.b)open(d.b);else if(d.f){toggle('fav',d.f);const x=$('cats').scrollLeft;ideas();$('cats').scrollLeft=x}
+ if('go'in d){if(!view)keep=scrollY;location.hash=d.go}else if(d.b)open(d.b);else if(d.f){toggle('fav',d.f);const x=$('cats').scrollLeft,R=[...document.querySelectorAll('.strip')].map(e=>e.scrollLeft),n=R.length;ideas();$('cats').scrollLeft=x;const N=[...document.querySelectorAll('.strip')];N.forEach((e,i)=>e.scrollLeft=R[i-(N.length-n)]||0)}
  else if(d.d){const k=t.closest('.part').id.slice(2);st.inv[k]=Math.max(0,Math.min(PN[k].max,st.inv[k]+ +d.d));save();parts()}});
+const wahl=c=>{const y=$('ideas').offsetTop;cat=c;ideas();$('cats').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});scrollTo(0,y+56)};
+$('yes').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t)wahl(t.dataset.cat)});
 $('cats').onclick=e=>{const t=e.target.closest('button');if(t){const x=$('cats').scrollLeft,y=$('ideas').offsetTop;cat=t.textContent;ideas();$('cats').scrollLeft=x;if(scrollY>y)scrollTo(0,y+56)}};
 $('shotb').onclick=$('herogo').onclick=()=>star?open(star.id):location.hash='teile';$('dice').onclick=()=>{const L=can().filter(q=>q!=star),N=L.filter(q=>!st.done.includes(q.id)),M=N.length?N:L;star=M[Math.floor(Math.random()*M.length)];hero()};
-$('show').onclick=()=>{cat='Alle';toList=1;location.hash=''};$('more').onclick=()=>{more=!more;ideas()};
+$('show').onclick=()=>{cat='Entdecken';toList=1;location.hash=''};$('more').onclick=()=>{more=!more;ideas()};
 $('cols').onclick=e=>{const t=e.target.closest('button');if(t){st.col=+t.dataset.i;for(const k in img)if(k.startsWith('hero-'))delete img[k];save();cloth();R3&&R3.thumbs()}};
 $('cal').oninput=e=>{st.cal=+e.target.value;save();cloth()};$('kg').oninput=e=>{st.kg=+e.target.value;save();facts();R3&&R3.show(false)};
 $('fav').onclick=()=>{toggle('fav',b.id);favs()};$('back').onclick=()=>{location.hash=''};$('info').onclick=()=>info(true);$('close').onclick=()=>info(false);
-$('now').onclick=e=>{if(e.target.closest('#got')){for(const[k,n]of miss(b))st.inv[k]=Math.min(PN[k].max,(st.inv[k]||0)+n);st.set=1;save();detail()}};
+$('m-vor').onclick=e=>{if(e.target.closest('#got')){for(const[k,n]of miss(b))st.inv[k]=Math.min(PN[k].max,(st.inv[k]||0)+n);st.set=1;save();detail()}};
 $('steps').onclick=e=>{const t=e.target.closest('button');if(t)go(+t.dataset.i)};
-$('prev').onclick=()=>go(s-1);$('next').onclick=()=>{if(mode=='fertig')return location.hash='';s<b.s.length-1?go(s+1):finish()};
+$('prev').onclick=()=>{if(s)go(s-1);else{mode='vor';go(b.s.length-1,false)}};$('next').onclick=()=>{if(mode=='vor'){mode='bau';return go(0)}if(mode=='fertig')return location.hash='';s<b.s.length-1?go(s+1):finish()};
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!b||e.target.type=='range')return;if(e.key=='Escape')return mode=='info'?info(false):location.hash='';if(mode!='bau')return;if(e.key=='ArrowRight'&&s<b.s.length-1)go(s+1);if(e.key=='ArrowLeft'&&s)go(s-1)});
 const playUI=on=>{$('play').innerHTML=ico(on?'stop':'play');$('play').classList.toggle('go',on);$('play').setAttribute('aria-label',on?'Anhalten':'Aufbau abspielen')};
@@ -473,16 +484,21 @@ try{
    const w=fig.userData.wheel,f=kid.userData.rock;if(o.userData.hand&&w){o.rotation.x=w;o.position.set(0,37-37*Math.cos(w),-37*Math.sin(w))}else if(o.userData.hand)o.rotation.x=0;if(o.userData.rock&&f){o.rotation.z=f;o.position.set(Math.sin(f)*42-42*f,42-Math.cos(f)*42,0)}else if(o.userData.rock&&o.userData.at===undefined){o.rotation.z=0;o.position.set(0,0,0)}});
   let y=yaw;const i=calm?1:Math.min(1,(now-intro)/1300);if(i<1)y-=.75*(1-i)**3;
   if(px===null&&Math.abs(vel)>.0004){yaw+=vel;vel*=.93}else if(px===null)vel=0;
-  r.setPixelRatio(pr);r.setSize(w,h,false);look(y,w,h,innerWidth<900?[22,68,50]:[60,90,60]);r.render(sc,cam);
-  const live=kid.parent&&!calm;if(t<endT||i<1||vel||px!==null){fast=true;ask()}else{fast=false;if(live&&!document.hidden&&1)idle=setTimeout(ask,28)}if(t>=endT&&!wait&&auto){if(s<b.s.length-1)wait=setTimeout(()=>{wait=0;if(auto&&b)go(s+1)},450);else stop()}};
+  r.setPixelRatio(pr);r.setSize(w,h,false);aim(y,w,h,innerWidth<900?[24,64,52]:[60,90,60],now);r.render(sc,cam);
+  const live=kid.parent&&!calm;if(t<endT||i<1||now-vT<800||vel||px!==null){fast=true;ask()}else{fast=false;if(live&&!document.hidden&&1)idle=setTimeout(ask,28)}if(t>=endT&&!wait&&auto){if(s<b.s.length-1)wait=setTimeout(()=>{wait=0;if(auto&&b)go(s+1)},450);else stop()}};
  const ask=()=>{clearTimeout(idle);raf=raf||requestAnimationFrame(draw)},stop=()=>{auto=false;clearTimeout(wait);wait=0;playUI(false)};
- let shown=null;
+ let shown=null,vNow=null,vFrom=null,vT=0;
+ // Ausschnitt passt sich an die Teile an, die schon liegen, und gleitet zwischen den Schritten
+ const aim=(y,w,h,pad,now)=>{look(y,w,h,pad);const R=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0),O=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,1),B=cam.position.clone().sub(cen);
+  const C=cen.clone().addScaledVector(R,(cam.left+cam.right)/2).addScaledVector(O,(cam.top+cam.bottom)/2);let u=Math.max((cam.right-cam.left)/w,165/(w-pad[0]*2));
+  if(vFrom&&!calm){const k=io(Math.min(1,(now-vT)/750));C.lerpVectors(vFrom.C,C,k);u=vFrom.u+(u-vFrom.u)*k}
+  vNow={C:C.clone(),u};cam.position.copy(C).add(B);cam.left=-w*u/2;cam.right=w*u/2;cam.top=h*u/2;cam.bottom=-h*u/2;cam.updateMatrixWorld();cam.updateProjectionMatrix()};
  addEventListener('scroll',()=>{if(b&&kid.parent&&!raf)ask()},{passive:true});document.addEventListener('visibilitychange',()=>b&&ask());
- const show=drop=>{studio();r.setClearColor(0,0);clearTimeout(wait);wait=0;clearTimeout(idle);clear();paint();const last=s==b.s.length-1,ph=physics(b,st.kg,kk()),sit=last&&st.kg>0;if(shown!=b){shown=b;intro=performance.now();vel=0}
-  const all=b.s.flatMap(x=>x[2]).map(q=>bake(q,null,b));const full=frame(all),bz=new T.Box3();all.forEach(e=>{const p=e.attributes.position;for(let i=0;i<p.count-8;i++)bz.expandByPoint(V.fromBufferAttribute(p,i))});const z=bz.getSize(new T.Vector3());all.forEach(e=>e.dispose());
+ const show=drop=>{studio();r.setClearColor(0,0);clearTimeout(wait);wait=0;clearTimeout(idle);clear();paint();const last=s==b.s.length-1,ph=physics(b,st.kg,kk()),sit=last&&st.kg>0;if(shown!=b){shown=b;intro=performance.now();vel=0;vNow=null}vFrom=vNow;vT=performance.now();
+  const all=b.s.flatMap(x=>x[2]).map(q=>bake(q,null,b));const full=frame(all),bz=new T.Box3();all.forEach(e=>{const p=e.attributes.position;for(let i=0;i<p.count-8;i++)bz.expandByPoint(V.fromBufferAttribute(p,i))});const z=bz.getSize(new T.Vector3());{let n=0;pts=[];b.s.forEach((x,i)=>x[2].forEach(()=>{const k=all[n++].boundingBox;if(i<=s)for(let j=0;j<8;j++)pts.push(new T.Vector3(j&1?k.max.x:k.min.x,j&2?k.max.y:k.min.y,j&4?k.max.z:k.min.z))}))}all.forEach(e=>e.dispose());
   $('facts').innerHTML=`<span><b>${Math.round(z.x)} x ${Math.round(z.z)} cm</b> Stellfläche</span><span><b>${Math.round(z.y)} cm</b> höchster Punkt</span>`;
-  let at=.05,end=0;const KK=b.s.map(x=>links(x[2],b,cen));KK.flat().forEach(k=>{if(k&&k.k&&k.l.f<.1&&k.l.from>3){const W=k.l.w*2;for(const v of k.l.c[0])pts.push(v.clone().addScaledVector(k.l.u,-W))}});b.s.forEach((x,i)=>{if(i>s)return;const K=KK[i];x[2].forEach((q,n)=>{const lk=K[n],o=mesh(q,ph,b,sit,lk);o.userData.sid=i==s?1+(lk?n-lk.k:n):0;const sid=()=>{fabric.stencilRef=o.userData.sid};o.onBeforeRender=sid;o.children.forEach(c=>c.onBeforeRender=sid);o.userData.hand=q[7]=='hand';o.userData.rock=b.id.startsWith('wippe')&&'RU'.includes(q[0]);grp.add(o);
-   if(i==s){const k=new T.Mesh(o.geometry,glow);k.frustumCulled=false;k.renderOrder=1;k.onBeforeRender=()=>{glow.stencilRef=o.userData.sid};if(!(sit&&!drop))o.add(k);o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox;Object.assign(o.userData,{at,c:new T.Vector3((bb.min.x+bb.max.x)/2,bb.min.y,(bb.min.z+bb.max.z)/2)});
+  let at=.05,end=0;const KK=b.s.map(x=>links(x[2],b,cen));KK[s].forEach(k=>{if(drop&&k&&k.k&&k.l.f<.1&&k.l.from>3){const W=k.l.w*2;for(const v of k.l.c[0])pts.push(v.clone().addScaledVector(k.l.u,-W))}});b.s.forEach((x,i)=>{if(i>s)return;const K=KK[i];x[2].forEach((q,n)=>{const lk=K[n],o=mesh(q,ph,b,sit,lk);o.userData.sid=i==s?1+(lk?n-lk.k:n):0;const sid=()=>{fabric.stencilRef=o.userData.sid};o.onBeforeRender=sid;o.children.forEach(c=>c.onBeforeRender=sid);o.userData.hand=q[7]=='hand';o.userData.rock=b.id.startsWith('wippe')&&'RU'.includes(q[0]);grp.add(o);
+   if(i==s){const k=new T.Mesh(o.geometry,glow);k.frustumCulled=false;k.renderOrder=1;k.onBeforeRender=()=>{glow.stencilRef=o.userData.sid};if(drop||!sit&&mode!='vor')o.add(k);o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox;Object.assign(o.userData,{at,c:new T.Vector3((bb.min.x+bb.max.x)/2,bb.min.y,(bb.min.z+bb.max.z)/2)});
     if(lk){o.userData.lk=lk;end=Math.max(end,at+FALL+OPEN+.4);if(lk.k)at+=OPEN+.35}else{end=Math.max(end,at+FALL+.55);at+=.11}}})});
   kidAt=end+.1;if(sit){kidY=ph.top+(b.id=='garage'?0:b.id=='haengematte'?0:0);U.uSink.value=ph.sink;U.uLoad.value.set(b.load[0],ph.top,b.load[1],0);sinkBy=ph.sink+(b.id=='garage'||b.id=='brueckenpark'?ph.bend:0);if(b.id=='haengematte'){const d=(ph.bend-ph.own)/Math.cos(28.07*rad);kidY+=d;sinkBy+=d}
    kidS=Math.min(1.35,Math.max(.72,Math.cbrt(st.kg/15)));face0=b.dir!==undefined?b.dir*rad:b.c=='Fahren'||b.id=='liegewiese'||b.id=='haengematte'||b.id=='raute'||b.id.startsWith('wippe')?0:(b.yaw-90)*rad;roam=mode=='bau'&&drop?WAY[b.id]||null:null;grp.add(kid);
@@ -496,10 +512,15 @@ try{
  const bshot=(q,w,h,pad)=>shot(q.s.flatMap(x=>x[2]),q,q.yaw,w,h,pad);
  let busy=false;const queue=[];
  const pump=()=>{if(busy)return;busy=true;const nx=()=>{if(b)return setTimeout(nx,400);if(want){const q=want;want=null;const H=$('shotb'),W=H.clientWidth||350,Y=H.clientHeight||262,k=Math.min(2,1500/W),u=bshot(q,Math.round(W*k),Math.round(Y*k),[W*k*.07,Y*k*.08,Y*k*.1]);img['hero-'+q.id]=u;if(star==q){$('heroimg').src=u;$('heroimg').hidden=false}return setTimeout(nx)}
-   const t=queue.shift();if(!t){busy=false;return}t();setTimeout(nx)};nx()};
+   let t=queue.shift();if(!t){busy=false;return}
+   // Ideenbilder: zuerst, was gerade zu sehen ist
+   if(typeof t=='string'){const Y=innerHeight*1.3,e=[...document.querySelectorAll('.card img')].find(e=>{if(!queue.includes(e.dataset.i))return false;const r=e.getBoundingClientRect();return r.width&&r.bottom>-80&&r.top<Y&&r.left<innerWidth*1.4&&r.right>0});
+    if(e&&e.dataset.i!=t){const i=queue.indexOf(e.dataset.i);queue[i]=t;t=e.dataset.i}const Q=BUILDS.find(x=>x.id==t);setPic(t,bshot(Q,420,420,30))}else t();setTimeout(nx)};nx()};
  const heroShot=q=>{if(!img['hero-'+q.id]){want=q;pump()}};
  const thumbs=()=>{queue.length=0;const P1=PARTS.map(p=>()=>setPic(p.id,shot(p.p,null,({sofa:25,arches:-35,miniarches:-35,lounger:-22,lkissen:-22,mini:-22})[p.id]??30,p.id=='sofa'?720:360,p.id=='sofa'?540:270,p.id=='sofa'?30:18)));
-  const L=[...BUILDS].sort((x,y)=>!!miss(x).length-!!miss(y).length);queue.push(...P1,...L.map(q=>()=>setPic(q.id,bshot(q,420,420,30))));if(star)want=star;pump()};
+  const KP={G:[['G',-42,0,0],['G',42,0,0]],D:[['D',-42,0,0],['D',42,0,0]],W:[['W',0,0,0]],A:[['A',0,0,0]],C:[['C',0,7,27,-90]],O:[['O',0,0,0]],K:[['K',0,0,0]],U:[['U',0,0,0]],N:[['N',0,0,0]],g:[['g',-32.5,0,0],['g',32.5,0,0]],w:[['w',0,0,0]],a:[['a',0,0,0]],c:[['c',0,7,21,-90]]};
+  const P2=Object.entries(KP).map(([k,l])=>()=>setPic('k-'+k,shot(l,null,30,240,180,12)));
+  const L=[...BUILDS].sort((x,y)=>!!miss(x).length-!!miss(y).length);queue.push(...P1,...P2,...L.map(q=>q.id));if(star)want=star;pump()};
  box.onpointerdown=e=>{if(e.target.closest('button'))return;$('hint').classList.add('off');px=e.clientX;vel=0;try{box.setPointerCapture(e.pointerId)}catch{}};
  box.onpointermove=e=>{if(px!==null){vel=-(e.clientX-px)*.01;yaw+=vel;px=e.clientX;ask()}};box.onpointerup=box.onpointercancel=()=>{px=null;ask()};
  $('play').hidden=false;$('play').onclick=()=>{if(auto)return stop();auto=true;playUI(true);mode='bau';shown=null;go(0)};
