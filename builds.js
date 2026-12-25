@@ -13,6 +13,8 @@ const at=(t,lx,ly,x,y,w,z=0)=>{const c=Math.cos(w*Math.PI/180),i=Math.sin(w*Math
 // Umgedrehtes V: Knick oben, Füße auf Höhe y0, a = Neigung; spitzTop = Höhe der beiden Oberkanten am First
 const spitz=(t,a,y0,x=0,z=0)=>{const y=y0+84*Math.sin(a*Math.PI/180);return[at(t,-42,0,x,y,-a,z),at(t,42,0,x,y,a,z)]};
 const spitzTop=(t,a)=>84*Math.sin(a*Math.PI/180)+(t=='G'?14:7)*Math.cos(a*Math.PI/180);
+// Zwei liegende Rocker ergeben eine Scheibe mit 84 cm Durchmesser, 21 cm hoch, wie der Donut
+const scheibe=(x,y,z)=>[['R',x,y+10.5,z,-H],['R',x,y+10.5,z,-H,180]];
 const lehne=[['D',42,14,0],at('D',42,7,0,21,-27.6)];
 const seite=[['W',0,33,61.8,0,H,180],['W',0,0,81.4,0,H]];
 const basis=['Podest falten','Die feste Matratze zusammenklappen. Sie ist dann 28 cm hoch.',[['G',0,0,0],['G',0,14,0]]];
@@ -295,6 +297,65 @@ globalThis.BUILDS=[
  ...podest,['Donut anstellen','Den geschlossenen Donut mit Deckel an das Podest schieben, 35 cm hoch.',[['O',84,0,0],['K',84,0,0],['K',84,14,0],['U',84,28,0]]],
  ['Erste Stufe stapeln','Zwei Buttons vor dem Donut stapeln, 14 cm hoch.',[['B',142.5,0,0],['B',142.5,7,0]]],
  ['Zweiten Aufstieg bauen','Auf der Gegenseite ein Dreieckskissen aufstellen und das zweite umgedreht dazwischenklemmen.',stufe(-1)]]},
+{id:'ufo',load:[0,0],n:'Ufo',c:'Fahren',yaw:28,need:{donut:1,rocker:2},tip:'Zwei Rocker ergeben zusammen eine Scheibe mit 84 cm Durchmesser, genau so groß wie der Donut.',safe:'Die beiden Rocker sind nicht verbunden. Fest zusammenschieben und beim Einsteigen festhalten.',s:[
+ ['Untertasse legen','Beide Rocker flach auf den Boden legen und an der geraden Seite zusammenschieben. Es entsteht eine runde Scheibe.',scheibe(0,0,0)],
+ ['Boden auflegen','Den Donut-Deckel bündig darauflegen.',[['U',0,21,0]]],
+ ['Cockpit aufsetzen','Den Donut-Ring obendrauf setzen. Der Sitz liegt 28 cm hoch, der Rand 56 cm.',[['O',0,28,0]]],
+ ['Landefüße anlegen','Je ein Innenkissen als Einstieg anschieben.',[['K',70,0,0],['K',0,0,70]]]]},
+{id:'wippe-donut',load:[0,0],n:'Donut-Wippe',c:'Bewegen',yaw:22,need:{donut:1,rocker:2},safe:'Der Deckel liegt lose auf den Rockern. Nur im Sitzen und mit einem Erwachsenen, der den Deckel festhält.',s:[
+ ['Rocker umdrehen','Beide Rocker mit der runden Seite nach unten nebeneinanderstellen, 21 cm Abstand dazwischen.',[['R',0,42,-21,0,0,180],['R',0,42,21,0,0,180]]],
+ ['Sitzfläche auflegen','Den Donut-Deckel mittig auf beide flachen Seiten legen.',[['U',0,42,0]]],
+ ['Bremsen legen','Je ein Innenkissen an die Enden legen. Sie begrenzen das Kippen.',[['K',62,0,0],['K',-62,0,0]]]]},
+{id:'donutsessel',load:[4,6],n:'Donut-Sessel',c:'Ausruhen',yaw:28,need:{donut:1,rocker:2},safe:'Die Rocker stehen nur daneben. In eine Zimmerecke schieben, dann halten sie als Lehne.',s:[
+ ['Sitz füllen','Beide Innenkissen in den Ring legen. Der Sitz ist 28 cm hoch.',[['O',0,0,0],['K',0,0,0],['K',0,14,0]]],
+ ['Lehnen anstellen','Einen Rocker hinten und einen seitlich mit der flachen Seite nach unten anschieben.',[['R',0,0,-52.5],['R',-52.5,0,0,0,H]]],
+ ['Fußmatte legen','Den Deckel vor den Sitz legen.',[['U',0,0,84]]]]},
+{id:'torte',load:[42,48],n:'Geburtstagstorte',c:'Ausruhen',yaw:20,need:{donut:1,rocker:2,pouf:1},tip:'Oben drauf passt der echte Kuchen auf einem Tablett oder eine Papierkerze.',safe:'Keine echten Kerzen. Die oberen Lagen liegen lose auf, nicht daraufklettern.',s:[
+ ['Tortenboden füllen','Den Ring hinlegen und beide Innenkissen hineinlegen.',[['O',0,0,0],['K',0,0,0],['K',0,14,0]]],
+ ['Zweite Schicht legen','Beide Rocker flach zu einer runden Scheibe zusammenlegen, sie ist genau so groß wie der Donut.',scheibe(0,28,0)],
+ ['Glasur und Kerze','Den Deckel auflegen und den Pouf in die Mitte stellen.',[['U',0,49,0],['P',0,56,0]]]]},
+{id:'halbmond',load:[87.8,12.8],n:'Halbmond-Runde',c:'Bewegen',yaw:28,need:{donut:1,rocker:2},tip:'Bei jeder Runde die Richtung wechseln.',safe:'Der Donut-Ring ist nur 14 cm breit. Anfangs an die Hand nehmen. Braucht rund 2,3 x 2 m.',s:[
+ ['Donut verteilen','Ring, Deckel und beide Innenkissen auf einem Kreis auslegen.',[['O',70.4,0,42],['K',-66.2,0,48.5],['U',-70.4,0,-42],['K',66.2,0,-48.5]]],
+ ['Halbmonde legen','Je einen Rocker flach in die beiden Lücken legen, mit gut 20 cm Abstand.',[['R',17.1,10.5,82.9,-H,87.3],['R',-17.1,10.5,-82.9,-H,-92.7]]]]},
+{id:'huepfinsel',load:[0,0],n:'Hüpfinsel',c:'Bewegen',yaw:25,need:{donut:1,huepf:1},safe:'Laut Hersteller trägt das Hüpfpolster bis 40 kg. Immer nur ein Kind, erst weiterhüpfen, wenn die nächste Insel frei ist.',s:[
+ ['Hüpfpolster hinlegen','Das Polster auf rutschfesten Boden legen.',[['H',0,0,0]]],
+ ['Startinsel bauen','Den Ring mit beiden Innenkissen füllen und links anschieben, 28 cm hoch.',[['O',-84,0,0],['K',-84,0,0],['K',-84,14,0]]],
+ ['Landeinsel legen','Den Deckel rechts anschieben.',[['U',84,0,0]]]]},
+{id:'wendeltreppe',load:[0,0],n:'Runde Treppe',c:'Bewegen',yaw:35,need:{sofa:1,donut:1,rocker:2},tip:'Die Stufen sind 7, 21, 28 und 42 cm hoch.',safe:'Alle Scheiben fest zusammenschieben. Oben immer nur ein Kind.',s:[
+ ...podest,['Donut anstellen','Den Ring mit beiden Innenkissen füllen und an das Podest schieben, 28 cm hoch.',[['O',84,0,0],['K',84,0,0],['K',84,14,0]]],
+ ['Rocker-Scheibe legen','Beide Rocker flach zu einer runden Scheibe zusammenlegen, 21 cm hoch.',scheibe(143.4,0,59.4)],
+ ['Erste Stufe legen','Den Donut-Deckel davorlegen.',[['U',143.4,0,143.4]]],
+ ['Zweiten Aufstieg bauen','Auf der Gegenseite ein Dreieckskissen aufstellen und das zweite umgedreht dazwischenklemmen.',stufe(-1)]]},
+{id:'traktor',load:[12,0],n:'Traktor',c:'Fahren',yaw:32,need:{sofa:1,donut:1},tip:'Der Ring ist das Hinterrad mit Felge. Auf den Anhänger dahinter passt alles, was geerntet wurde.',safe:'Die Räder lehnen nur an. Nicht darauf klettern, sondern von vorn einsteigen.',s:[
+ ['Fahrgestell auslegen','Beide Matratzen ausgeklappt übereinanderlegen, die feste unten.',[...G,...D]],
+ ['Hinterräder anlehnen','Den Ring auf der einen und den Deckel auf der anderen Seite hochkant hinten anlehnen.',[['O',-38,42,42,H],['U',-38,42,-42,-H]]],
+ ['Vorderräder anlehnen','Die Innenkissen sind kleiner und kommen hochkant nach vorn.',[['K',54,28,42,H],['K',54,28,-42,-H]]],
+ ['Sitz und Motorhaube','Ein Dreieckskissen hinten als Lehne, eines vorn als Motorhaube auflegen.',[['W',-26,21,0],['W',65,21,0]]]]},
+{id:'rundtor',load:[0,44],ymax:40,n:'Höhle mit Rundtor',c:'Verstecken',yaw:24,need:{sofa:1,donut:1},tip:'Durch das Loch passt ein Kind hindurch. Eine Decke über den Zelten macht es innen dunkel.',safe:'Der Ring rollt ohne die Keile. Erst die Dreieckskissen anschieben, dann loslassen. Die Zelte tragen niemanden.',s:[
+ ['Erstes Zelt aufstellen','Die feste Matratze mit dem Knick nach oben aufstellen.',spitz('G',61,0,0,-12)],
+ ['Rundtor aufstellen','Den Donut-Ring hochkant vor das Zelt stellen und mit beiden Dreieckskissen verkeilen.',[['O',0,42,30,H],['W',43.2,0,57],['W',-43.2,0,57]]],
+ ['Zweites Zelt anschließen','Die dünne Matratze mit dem Knick nach oben dahinterstellen.',spitz('D',61,0,0,-96)],
+ ['Boden und Rückwand','Ein Innenkissen kommt ins Zelt, eines vor das Tor. Den Deckel hinten vor die Öffnung lehnen.',[['K',0,0,-12],['K',0,0,113],['U',0,42,-138,-H]]]]},
+{id:'schnecke',load:[63,0],n:'Riesenschnecke',c:'Fahren',yaw:30,need:{sofa:1,donut:1},tip:'Zwei Fühler aus Papier an ein Stirnband kleben, dann ist das Kind der Schneckenkopf.',safe:'Das Schneckenhaus wiegt fast 6 kg und rollt ohne die Keile. Nicht daran hochklettern.',s:[
+ ['Körper auslegen','Beide Matratzen ausgeklappt übereinanderlegen, die feste unten.',[...G,...D]],
+ ['Schneckenhaus aufstellen','Beide Innenkissen in den Ring drücken und ihn hochkant auf den Körper stellen. Gut festhalten.',[['O',-20,63,-14,H],['K',-20,63,-14,H],['K',-20,63,0,H]]],
+ ['Haus verkeilen','Je ein Dreieckskissen vorn und hinten fest an das Haus schieben.',[['W',23.2,21,0],['W',-63.2,21,0]]],
+ ['Spur legen','Den Deckel hinten als Schneckenspur auslegen.',[['U',-127,0,0]]]]},
+{id:'lagerfeuer',load:[-30,-70],n:'Lagerfeuer',c:'Ausruhen',yaw:28,need:{sofa:1,donut:1},tip:'Eine Lichterkette mit Batterie im Ring leuchtet wie Glut. Der Deckel bleibt frei als Tablett.',safe:'Kein echtes Feuer und keine Kerzen. Der Schaumstoff ist brennbar.',s:[
+ ['Bänke auslegen','Beide Matratzen ausgeklappt mit gut 90 cm Abstand gegenüberlegen.',[['G',-42,0,-90],['G',42,0,-90],['D',-42,0,90],['D',42,0,90]]],
+ ['Feuerstelle legen','Den Donut-Ring in die Mitte legen und ein Dreieckskissen hochkant als Flamme hineinstellen.',[['O',0,0,0],['W',0,27,11,-H]]],
+ ['Plätze ergänzen','Die Innenkissen an die offenen Seiten legen, das zweite Dreieckskissen als Lehne auf die Bank.',[['K',80,0,0],['K',-80,0,0],['W',-30,14,-110,0,H]]]]},
+{id:'burgbrunnen',load:[-1,15],ymax:60,n:'Burg mit Brunnen',c:'Verstecken',yaw:-35,need:{arches:1,donut:1},tip:'Mit blauen Bällen oder Tüchern wird der Brunnen voll. Deckel und Innenkissen sind Trittsteine vor der Burg.',safe:'Nicht an den 84 cm hohen Bögen hochklettern und nichts darauflegen.',s:[
+ ['Tore im Winkel aufstellen','Die Arches am Reißverschluss verbunden lassen und wie ein Buch auf 90 Grad öffnen.',[['A',0,0,-35],['A',49,0,0,0,H]]],
+ ['Brunnen einsetzen','Den Donut-Ring in den Burghof legen.',[['O',-1,0,15]]],
+ ['Fußmatten auslegen','Je einen Bogen-Einsatz vor die Tore legen.',[['C',0,7,-44,-H],['C',58,7,0,-H,-H]]],
+ ['Wege legen','Den Deckel und die Innenkissen rund um die offene Seite legen.',[['U',-90,0,15],['K',-30,0,92],['K',36,0,92]]]]},
+{id:'raketexxl',adr:1,load:[52,64],n:'Rakete XXL',c:'Verstecken',yaw:22,need:{sofa:1,donut:1,rocker:2},tip:'Countdown von zehn herunterzählen und dann umwerfen.',safe:'Mit 1,87 m höher als viele Erwachsene. Ein Erwachsener stapelt, niemand klettert daran hoch oder kriecht in das obere Zelt.',s:[
+ ['Triebwerk legen','Beide Rocker flach zu einer runden Scheibe zusammenlegen.',scheibe(0,0,0)],
+ ['Tank aufsetzen','Den Ring daraufsetzen, beide Innenkissen einlegen und mit dem Deckel schließen. Alles hat denselben Durchmesser.',[['O',0,21,0],['K',0,21,0],['K',0,35,0],['U',0,49,0]]],
+ ['Zwischenboden auflegen','Die dünne Matratze falten und mittig auflegen.',[['D',0,56,0],['D',0,63,0]]],
+ ['Kapsel aufstellen','Die feste Matratze mit dem Knick nach oben steil daraufstellen.',spitz('G',70,70)],
+ ['Spitze und Rampe','Ein Dreieckskissen auf den First legen, das andere als Einstieg davorstellen.',[['W',0,70+spitzTop('G',70),0],['W',0,0,61,0,H]]]]},
 {id:'huepfen',load:[0,0],n:'Hüpfstation',c:'Bewegen',yaw:28,need:{huepf:1,button:2},safe:'Laut Hersteller bis 40 kg. Immer nur ein Kind, rundherum frei halten.',s:[
  ['Hüpfpolster hinlegen','Das Polster auf rutschfesten Boden legen. Innen sitzt ein Taschenfederkern.',[['H',0,0,0]]],
  ['Auf- und Abstieg legen','Je einen Button vor die kurzen Seiten.',[['B',66,0,0],['B',-66,0,0]]]]},
@@ -628,6 +689,14 @@ globalThis.physics=(b,kg,k=1)=>{
  if(b.id=='hochhaus'){const d=flex(.71,0,3.2);tall(171,'Die beiden Dächer halten die Wände zusammen, das Obergeschoss steht lose darauf.');out.rows.push([d<4?'ok':'warn','Durchhang links',f(d)+' cm','Eine Lage dünne Matratze überbrückt 71 cm und trägt das Dachzelt.']);no()}
  if(b.id=='doppelburg'){const d=flex(.7,0,1.4);out.rows.push(['ok','Halt der Wände','durch die Ecken','Beide Matratzen stehen im rechten Winkel.'],[d<4?'ok':'warn','Durchhang des Dachs',f(d)+' cm','Zwischen Vorder- und Rückwand.']);no()}
  if(b.id=='pfauenrad')out.rows.push(['warn','Halt des Fächers','klemmt','Die Teile drücken gegeneinander. Beide Seiten müssen gleich weit von der Mitte liegen.']);
+ if(b.id=='ufo')out.rows.push(['ok','Aufeinander','84 cm rund','Rocker-Scheibe, Deckel und Ring haben denselben Durchmesser und liegen bündig.'],['warn','Fuge der Rocker','nicht verbunden','Der Deckel überdeckt die Fuge. Auf glattem Boden rutschen die Hälften trotzdem auseinander.']);
+ if(b.id=='raketexxl'){tall(187,'Bis 56 cm ist der Turm rund und stabil. Kapsel und Spitze stehen nur lose darauf.');no()}
+ if(b.id=='torte')out.rows.push(['warn','Auf die Torte klettern','nicht gedacht','Die Rocker-Hälften sind nicht verbunden und liegen in 28 cm Höhe.']);
+ if(b.id=='donutsessel')out.rows.push(['warn','Lehnen','nur angestellt','Ohne Wand dahinter rutschen die Rocker weg.']);
+ if(b.id=='rundtor'){out.rows.push(['ok','Halt des Rings','2 Keile','Die Schräge der Kissen berührt den Ring auf rund 21 cm Höhe.'],['ok','Halt der Zelte','Reibwert 0,28','Auf Teppich bauen.']);no()}
+ if(b.id=='schnecke')out.rows.push(['warn','Schneckenhaus','2 Keile nötig','Der Ring steht nur auf einer Linie. Seitlich ist er 28 cm breit und 84 cm hoch.']);
+ if(b.id=='traktor')out.rows.push(['warn','Räder','lehnen nur an','Ein Stoß von innen drückt sie weg.']);
+ if(b.id=='burgbrunnen')out.rows.push(['ok','Bögen im Winkel','stützen sich','Der Ring im Hof hält sie zusätzlich an ihrem Platz.']);
  if(b.id=='segelflieger'){const d=100*RHO*.07*g*.42**4/(8*E.D*.07**3/12);out.rows.push(['ok','Flügel hängen',f(d)+' cm','Ohne Last ragt jede Seite 42 cm frei heraus.'],['bad','Auf die Flügel setzen','nicht möglich','Die dünne Matratze klappt am Rand nach unten.'])}
  if(b.id=='hausboot'){out.rows.push(['ok','Halt der Kajüte','Reibwert 0,22','Das Dach steht steil, Cord auf Cord rutscht laut Hersteller kaum.']);no()}
  if(b.id=='waschstrasse')out.rows.push(['ok','Dach über der Durchfahrt','20 cm frei','Zwei Lagen dünne Matratze hängen auf dieser Strecke praktisch nicht durch.'],['bad','Auf das Dach klettern','verboten','Fläche in 82 cm Höhe.']);
@@ -647,7 +716,7 @@ globalThis.physics=(b,kg,k=1)=>{
   const m=6/2*(1-(.46*.31+Math.PI*.23**2/2)/.84**2), // Set wiegt ca. 6 kg, Einsatz abgezogen
    one=m*g*.07/.84/g,two=2*m*g*.345/.84/g;
   out.rows.push(['ok','Bögen im Winkel',f(two)+' kg Druck',`So viel Druck an der Oberkante kippt die Bögen. Ein einzelner Bogen fällt schon ab ${f(one)} kg.`])}
- if(b.id.startsWith('wippe')){const w=b.id=='wippe'?21:10.5,a=Math.atan(w/(42+25))*180/Math.PI;
+ if(b.id.startsWith('wippe')){const w={'wippe':21,'wippe-donut':31.5}[b.id]||10.5,a=Math.atan(w/(42+25))*180/Math.PI;
   out.rows.push([w>11?'warn':'bad','Seitlich kippen','ab '+Math.round(a)+' Grad',`Weiter darf der Schwerpunkt nicht zur Seite wandern. Die Standfläche ist ${w*2} cm breit.`])}
  if(b.id!='haengematte'&&ps.some(q=>q[0]=='R'&&!q[4]&&!q[6])){const m=2; // kg laut Hersteller
   out.rows.push(['warn','Stehende Rocker',f(m*.105/.42)+' kg Druck','So viel seitlicher Druck an der Oberkante reicht zum Umkippen, wenn nichts dagegensteht.'])}
