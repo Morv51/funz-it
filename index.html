@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>funz-it</title>
 <meta name="description" content="Bauideen für Spielsofas: Teile eingeben, passende Ideen sehen und Schritt für Schritt in 3D nachbauen. Unabhängiges Projekt, keine Verbindung zu Funzy.">
-<meta name="theme-color" content="#2b7596"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="funz-it"><meta property="og:title" content="funz-it"><meta property="og:description" content="80 Bauideen fürs Spielsofa, Schritt für Schritt in 3D."><meta property="og:image" content="assets/vorschau.jpg">
+<meta name="theme-color" content="#2b7596"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="funz-it"><meta property="og:title" content="funz-it"><meta property="og:description" content="99 Bauideen fürs Spielsofa, Schritt für Schritt in 3D."><meta property="og:image" content="assets/vorschau.jpg">
 <style>@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(assets/fredoka-500.woff2) format('woff2')}@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(assets/fredoka-600.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(assets/nunito-400.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(assets/nunito-700.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d212c);--ink:light-dark(#12303e,#f2ede3);--mute:light-dark(#54707b,#a3b8c2);--soft:light-dark(#edf3f5,#1a3744);--sea:light-dark(#22698a,#8cc6e0);--hot:#f0793a;--hotink:#2a1003}
@@ -341,10 +341,10 @@ try{
  const link=(a,c,b,mid)=>{if(!c||a[0]!=c[0]||!'GDgAa'.includes(a[0]))return null;const A='Aa'.includes(a[0]);let best=null;
   for(const[p,x,u,n]of edges(a))for(const[p2,x2,u2,n2]of edges(c)){if(p.distanceTo(p2)>3||Math.abs(x.dot(x2))<.99)continue;let N=n,sn=u2.dot(n);const cs=u2.dot(u);
    if(A&&sn<-.1){N=n.clone().negate();sn=-sn}if(!A&&(sn<-.1||n2.dot(u.clone().multiplyScalar(sn).addScaledVector(n,-cs))<.9))continue;
-   const f=Math.atan2(Math.max(0,sn),cs),yw=(b&&b.yaw||30)*rad,sc=f>3?N.y:f<.1?-(u.x*Math.sin(yw)+u.z*Math.cos(yw))-(mid?((mid.x-a[1])*u.x+(mid.z-a[3])*u.z)/40:0):0;
+   const f=Math.atan2(Math.max(0,sn),cs),yw=(b&&b.yaw||30)*rad,sc=f>3?N.y:f<.1?-(u.x*Math.sin(yw)+u.z*Math.cos(yw))-(mid?((mid.x-a[1])*u.x+(mid.z-a[3])*u.z)/(b&&b.aus?-12:40):0):0;
    if(!best||sc>best.sc)best={sc,p,x,u,u2,n:N,f,w:'ag'.includes(a[0])?32.5:42,A}}
   if(!best)return null;const l=best,low=l.p.y<TH[a[0]]+1;l.ax=l.u.clone().cross(l.n).normalize();l.two=!A&&Math.abs(l.u.y)>.1&&Math.abs(l.u2.y)>.1&&Math.abs(l.x.y)<.1;
-  l.from=(l.f>3?0:l.f<.1?low?180:105:A||Math.abs(l.x.y)>.9?150:l.n.y>0?50:l.f>1.8?180:8)*rad;l.c=[corners(a),corners(c)];l.min=Math.min(...l.c.flat().map(v=>v.y));return l};
+  l.from=(l.f>3?0:l.f<.1?low?180:105:A||Math.abs(l.x.y)>.9?150:l.n.y>0?50:l.f>1.8?180:b&&b.weit?165:8)*rad;l.c=[corners(a),corners(c)];l.min=Math.min(...l.c.flat().map(v=>v.y));return l};
  const links=(L,b,mid)=>{const o=[];for(let i=0;i<L.length-1;i++)if(!o[i]){const l=link(L[i],L[i+1],b,mid);if(l){o[i]={l,k:0};o[i+1]={l,k:1}}}return o};
  // Stoffbahn in der Knickkante, verbindet beide Hälften
  const spine=(q,l)=>{const g=new T.CylinderGeometry(1.900,1.900,l.w*2-7,14,24),d=l.u.clone().add(l.u2).addScaledVector(l.n,-1).normalize(),m=new T.Matrix4().compose(l.p.clone().addScaledVector(d,1.250),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),l.x),new T.Vector3(1,1,1));
@@ -423,6 +423,7 @@ try{
   donutrutsche:[[0,42,0],[21,42,37],[21,0,128,'s'],[67.2,7,148.5],[108.8,7,148.5],[150.4,7,148.5],[172,0,96],[178,0,40],[142,14,0],[84,35,0]],minirutschrunde:[[0,31.5,0],[30,31.5,0],[116,0,0,'s'],[122,7,49.3],[119.9,7,92.5],[74.6,7,92.5],[29.3,7,92.5],[0,21,54]],
   donutrunde:[[-111.6,25,-23.5],[-84.9,14,-76.2],[-35.5,7,-108.4],[9.3,25,-113.7],[52.5,7,-101.3],[88,28,-81],[136,28,-36],[111.6,7,23.5],[92.7,25,66.6],[47,14,104],[-9.3,25,113.7],[-52.5,7,101.3],[-103.1,7,48.8]],
   poufkreis:[[-11.8,25,66.8],[33.9,7,58.8],[63.8,7,23.2],[63.8,25,-23.2],[33.9,7,-58.8],[-11.8,7,-66.8],[-52,25,-43.6],[-67.9,7,0],[-52,7,43.6]],baumstamm:[[28.3,7,57.3],[59.6,7,23.2],[35.5,7,-53.2],[-9.7,7,-63.2],[-63.8,7,-4.1],[-49.8,7,40]],
+  zweiberge:[[-57,28,0],[-26,28,0],[32,14,0],[76,14,0],[126,0,24],[84,0,74],[0,0,78],[-90,0,78],[-164,0,34],[-118.8,33,0]],treppenberg:[[42,28,0],[-18,14,0],[-62,14,0],[-112,0,20],[-70,0,74],[20,0,78],[108,0,72],[156,0,26],[103.8,33,0]],rutschberg:[[-12,53.5,0],[124,7,0,'s'],[104,7,54],[62,0,88],[4,0,84],[-60,0,78],[-112,0,30],[-54,27.3,0]],
   mattenrutsche:[[0,35,0],[38,35,0],[142,0,0,'s'],[122,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]],steilrutsche:[[0,56,0],[39,56,0],[134,0,0,'s'],[118,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]],
   breitrutsche:[[0,49,0],[41,49,0],[142,0,0,'s'],[122,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]],rutschburg:[[0,35,0],[38,35,0],[142,0,0,'s'],[122,0,78],[36,0,78],[-50,0,72],[-69,33,0]],
   krabbelberg:[[-12,37,0],[106,0,0,'s'],[80,0,80],[-10,0,80],[-106,0,34],[-54,22,0]],zweiseiten:[[0,42,0],[37,42,0],[134,0,0,'s'],[106,0,66],[56,0,106],[0,33,69],[0,42,0],[-37,42,0],[-134,0,0,'s'],[-106,0,66],[-56,0,106],[0,33,69]],
@@ -430,7 +431,7 @@ try{
   huepfrutsche:[[0,42,0],[37,42,21],[134,0,21,'s'],[104,0,78],[56,0,106],[0,33,69],[0,42,0],[-74.8,21,0],[-76,0,72],[-56,0,106],[0,33,69]],loungerrutsche:[[0,42,0],[41,42,0],[142,0,0,'s'],[122,0,-78],[36,0,-78],[-30,0,-78],[-84,0,-40],[-53,20,-8]],
   minirutsche:[[0,31.5,0],[30,31.5,0],[116,0,0,'s'],[96,0,62],[30,0,62],[-40,0,62],[-96,0,20],[-55,25,0]],
   rutsche:[[0,42,0],[37,42,21],[126,0,21,'s'],[118,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]]};
- const SL={mattenrutsche:[.354,81],rutschburg:[.354,81],steilrutsche:[.718,72],breitrutsche:[.458,82],krabbelberg:[.328,88],loungerrutsche:[.354,84],minirutsche:[.341,65],minirutschrunde:[.341,65],rutschrunde:[.354,81],rutschschloss:[.458,82],rutschrundegross:[.458,82]},LIE=['haengematte','rakete','gaestebett','liegewiese'],REST=.3;for(const w of Object.values(WAY)){for(let i=0;i<w.length;i++){const p=w[i],n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[2]-p[2]),k=Math.ceil(d/62);if(!p[1]&&!n[1]&&k>1){w.splice(i+1,0,...Array.from({length:k-1},(_,j)=>[p[0]+(n[0]-p[0])*(j+1)/k,0,p[2]+(n[2]-p[2])*(j+1)/k]));i+=k-1}}let t=0;w.forEach((p,i)=>{const n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[1]-p[1],n[2]-p[2]);p.r=n[3]=='s'?.8:p[3]=='s'?1.3:i?REST:.7;p.m=n[3]=='s'?1.15:.4+d/230;p.dir=Math.atan2(-(n[2]-p[2]),n[0]-p[0]);p.t=t;t+=p.r+p.m});w.T=t}
+ const SL={mattenrutsche:[.354,81],rutschburg:[.354,81],steilrutsche:[.718,72],breitrutsche:[.458,82],krabbelberg:[.328,88],rutschberg:[.625,80],loungerrutsche:[.354,84],minirutsche:[.341,65],minirutschrunde:[.341,65],rutschrunde:[.354,81],rutschschloss:[.458,82],rutschrundegross:[.458,82]},LIE=['haengematte','rakete','gaestebett','liegewiese','raute','schlafwiese'],REST=.3;for(const w of Object.values(WAY)){for(let i=0;i<w.length;i++){const p=w[i],n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[2]-p[2]),k=Math.ceil(d/62);if(!p[1]&&!n[1]&&k>1){w.splice(i+1,0,...Array.from({length:k-1},(_,j)=>[p[0]+(n[0]-p[0])*(j+1)/k,0,p[2]+(n[2]-p[2])*(j+1)/k]));i+=k-1}}let t=0;w.forEach((p,i)=>{const n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[1]-p[1],n[2]-p[2]);p.r=n[3]=='s'?.8:p[3]=='s'?1.3:i?REST:.7;p.m=n[3]=='s'?1.15:.4+d/230;p.dir=Math.atan2(-(n[2]-p[2]),n[0]-p[0]);p.t=t;t+=p.r+p.m});w.T=t}
  const turn=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
  let face0=0,kidS=1,roam=null;
   // Oberfläche unter einem Punkt, eingesunken und durchgebogen: Füße und Hände liegen darauf statt darin
@@ -443,7 +444,7 @@ try{
   let P,x=b.load[0],y=kidY-sinkBy,z=b.load[1],face=face0,rz=0,press=1;kid.position.set(0,0,0);kid.rotation.set(0,0,0);
   const drive=b.s.at(-1)[2].some(e=>e[7]=='hand'),rock=id.startsWith('wippe'),up=b.c=='Bewegen'&&!rock,sit=up?POSE.stand:POSE.sit;
   const spring=q=>q<0?0:1-Math.exp(-5.5*q)*Math.cos(13*q);
-  if(tk<0){const p=1+tk/FALL;y=kidY+60*(1-p*p);P=mix(up?POSE.air:POSE.airsit,P||sit,sm((p-.8)*5)*.35);press=0}
+  if(tk<0){const p=1+tk/FALL;y=kidY+(b.ymax?6:60)*(1-p*p);P=mix(up?POSE.air:POSE.airsit,P||sit,sm((p-.8)*5)*.35);press=0}
   else{press=spring(tk);y=kidY-sinkBy*press;P={...sit};
    // Landen abfedern
    const hit=Math.exp(-6*tk)*Math.cos(9*tk);
@@ -461,7 +462,7 @@ try{
    if(roam&&mode=='bau'&&tk>.6){const w=roam,tt=tk-.6,u=tt%w.T;let i=w.length-1;while(w[i].t>u)i--;const p=w[i],n=w[(i+1)%w.length],pr=w[(i+w.length-1)%w.length],e=u-p.t,slide=n[3]=='s',seated=slide||p[3]=='s',Y=i?p[1]:kidY-sinkBy;
      if(e<p.r){const k=e/p.r,hh=Math.exp(-7*e)*Math.cos(10*e)*(tt>w.T||i?1:0);x=p[0];z=p[2];y=Y;face=turn(tt<w.T&&!i?face0:pr.dir,p.dir,sm(k*1.3));P={...(seated?(p[3]=='s'?POSE.sitcheer:POSE.sit):POSE.stand)};P.ph-=(seated?.8:4)*Math.max(0,hh)+(seated?0:3.500*sm((k-.65)*2.900));P.sq=1-.12*hh;P.le+=.2*Math.max(0,hh)+(seated?0:.16*sm((k-.65)*2.900));
        if(i==0){press=tt>w.T?spring(e):1;y=kidY-sinkBy*press}else press=0}
-     else{const k=(e-p.r)/p.m;face=p.dir;press=i==0?Math.max(0,1-k*4):0;if(slide){const a=k*k*(1.6-.6*k),[gr,ln]=SL[id]||[.49,84],D=Math.hypot(n[0]-p[0],n[2]-p[2])*a,on=Math.max(0,D-5);x=p[0]+(n[0]-p[0])*a;z=p[2]+(n[2]-p[2])*a;y=on<ln?Math.max(0,Y-on*gr):Math.max(0,Y-ln*gr)*(1-sm((on-ln)/9));rz=-.94*Math.atan(gr)*sm((D-1)/10)*sm((ln+7-D)/12);P=mix(POSE.sit,POSE.sitcheer,sm(k*4))}
+     else{const k=(e-p.r)/p.m;face=p.dir;press=i==0?Math.max(0,1-k*4):0;if(slide){const a=k*k*(1.6-.6*k),[gr,ln]=SL[id]||[.49,84],D=Math.hypot(n[0]-p[0],n[2]-p[2])*a,on=Math.max(0,D-5);x=p[0]+(n[0]-p[0])*a;z=p[2]+(n[2]-p[2])*a;y=on<ln?Math.max(0,Y-on*gr):n[1]+(Math.max(n[1],Y-ln*gr)-n[1])*(1-sm((on-ln)/9));rz=-.94*Math.atan(gr)*sm((D-1)/10)*sm((ln+7-D)/12);P=mix(POSE.sit,POSE.sitcheer,sm(k*4))}
        else{const top=Math.max(9,(n[1]-Y)*.35+13+p.m*9);x=p[0]+(n[0]-p[0])*k;z=p[2]+(n[2]-p[2])*k;y=Y+(n[1]-Y)*sm(k)*1+4*k*(1-k)*top;const g=Math.sin(Math.PI*k);P=mix(p[3]=='s'&&k<.3?POSE.sit:POSE.stand,POSE.air,sm(g*1.250));P.fxa+=5*g;P.fxb-=3*g}}}}
   P.ph+=br*.12;P.hp+=br*.015-(LIE.includes(id)?0:drive||rock?.1:.24);P.bl=Math.min(P.bl,bl);if(tk>.15&&!rock&&!drive&&!(roam&&mode=='bau')&&!id.startsWith('huepf'))ground(P,x,y,z,face);fig.position.set(x,y,z);fig.rotation.set(0,face,rz,'YXZ');fig.scale.setScalar(kidS);KID.set(P);return press};
  const clear=()=>{HC.clear();grp.children.forEach(o=>o!=kid&&o.geometry.dispose());grp.clear()};
@@ -499,7 +500,7 @@ try{
    if(i==s){const k=new T.Mesh(o.geometry,glow);k.frustumCulled=false;k.renderOrder=1;k.onBeforeRender=()=>{glow.stencilRef=o.userData.sid};if(!(sit&&!drop))o.add(k);o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox;Object.assign(o.userData,{at,c:new T.Vector3((bb.min.x+bb.max.x)/2,bb.min.y,(bb.min.z+bb.max.z)/2)});
     if(lk){o.userData.lk=lk;end=Math.max(end,at+FALL+OPEN+.4);if(lk.k)at+=OPEN+.35}else{end=Math.max(end,at+FALL+.55);at+=.11}}})});
   kidAt=end+.1;if(sit){kidY=ph.top+(b.id=='garage'?0:b.id=='haengematte'?0:0);U.uSink.value=ph.sink;U.uLoad.value.set(b.load[0],ph.top,b.load[1],0);sinkBy=ph.sink+(b.id=='garage'||b.id=='brueckenpark'?ph.bend:0);if(b.id=='haengematte'){const d=(ph.bend-ph.own)/Math.cos(28.07*rad);kidY+=d;sinkBy+=d}
-   kidS=Math.min(1.35,Math.max(.72,Math.cbrt(st.kg/15)));face0=b.dir!==undefined?b.dir*rad:b.c=='Fahren'||b.id=='liegewiese'||b.id=='haengematte'||b.id.startsWith('wippe')?0:(b.yaw-90)*rad;roam=mode=='bau'&&drop?WAY[b.id]||null:null;grp.add(kid);
+   kidS=Math.min(1.35,Math.max(.72,Math.cbrt(st.kg/15)));face0=b.dir!==undefined?b.dir*rad:b.c=='Fahren'||b.id=='liegewiese'||b.id=='haengematte'||b.id=='raute'||b.id.startsWith('wippe')?0:(b.yaw-90)*rad;roam=mode=='bau'&&drop?WAY[b.id]||null:null;grp.add(kid);
    if(roam)for(const w of roam){pts.push(new T.Vector3(w[0],w[1],w[2]+8),new T.Vector3(w[0],w[1]+46,w[2]))}end=kidAt+FALL+1.1}
   endT=end;t0=drop?performance.now():-1e7;ask()};
  // Bilder: Teile freigestellt, Ideen und Startbild im Kinderzimmer

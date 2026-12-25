@@ -8,6 +8,12 @@ const mG=[['g',-32.5,0,0],['g',32.5,0,0]],mT=[['g',-32.5,10.5,0],['g',32.5,10.5,
 const stufe=d=>[['W',d*61.8,33,0,0,0,180],['W',d*81.4,0,0]];
 // Rampe: eine Hälfte liegt flach auf Höhe h, die andere kippt an der Kante x=e nach unten (d = Seite)
 const rampe=(t,e,h,d=1)=>{const w=t=='g'?65:84,a=Math.asin(h/w);return[[t,0,h,0],[t,d*(e+w/2*Math.cos(a)),h/2,0,0,0,-d*a*180/Math.PI]]};
+// Teil t mit dem Punkt (lx,ly) seines Querschnitts an der Stelle (x,y), um w Grad geneigt
+const at=(t,lx,ly,x,y,w,z=0)=>{const c=Math.cos(w*Math.PI/180),i=Math.sin(w*Math.PI/180);return[t,x-lx*c+ly*i,y-lx*i-ly*c,z,0,0,w]};
+// Umgedrehtes V: Knick oben, Füße auf Höhe y0, a = Neigung; spitzTop = Höhe der beiden Oberkanten am First
+const spitz=(t,a,y0,x=0,z=0)=>{const y=y0+84*Math.sin(a*Math.PI/180);return[at(t,-42,0,x,y,-a,z),at(t,42,0,x,y,a,z)]};
+const spitzTop=(t,a)=>84*Math.sin(a*Math.PI/180)+(t=='G'?14:7)*Math.cos(a*Math.PI/180);
+const lehne=[['D',42,14,0],at('D',42,7,0,21,-27.6)];
 const seite=[['W',0,33,61.8,0,H,180],['W',0,0,81.4,0,H]];
 const basis=['Podest falten','Die feste Matratze zusammenklappen. Sie ist dann 28 cm hoch.',[['G',0,0,0],['G',0,14,0]]];
 const stuetzen=['Stützen stellen','Zwei Stapel aus je zwei Buttons dicht ans Podest stellen, einen einzelnen Button mittig davor legen. Sie tragen gleich die Rutschfläche.',[...[-26,26].flatMap(z=>[['B',65.4,0,z],['B',65.4,7,z]]),['B',85.4,0,0]]];
@@ -69,6 +75,84 @@ globalThis.BUILDS=[
  ['Boden auslegen','Die feste Matratze ganz ausklappen.',G],
  ['Stützen setzen','Je ein Dreieckskissen an die kurzen Seiten der Basis stellen.',[['W',65.5,14,0],['W',-65.5,14,0]]],
  ['Auflage einhängen','Die dünne Matratze mit dem Knick nach unten in die Mitte legen. Die Enden liegen auf den Spitzen der Kissen.',[['D',40.36,33.8,0,0,0,28.07],['D',-40.36,33.8,0,0,0,-28.07]]]]},
+// ---- Nur mit dem Spielsofa ----
+{id:'sofa',load:[0,12],n:'Klassisches Sofa',off:1,c:'Ausruhen',yaw:-25,need:{sofa:1},tip:'So lässt es sich zum Schluss auch am schnellsten aufräumen.',safe:'Die Kissen liegen lose auf. Mit dem Rücken an die Wand stellen, dann rutscht nichts.',s:[
+ ['Sitzfläche auslegen','Beide Matratzen ausgeklappt übereinanderlegen, die feste unten. Die Sitzhöhe ist 21 cm.',[...G,...D]],
+ ['Rückenlehne setzen','Beide Dreieckskissen nebeneinander an die hintere lange Kante.',[['W',27,21,-23.5,0,H],['W',-27,21,-23.5,0,H]]]]},
+{id:'sessel',load:[14,0],dir:0,n:'Sessel mit Tischchen',off:1,c:'Ausruhen',yaw:42,need:{sofa:1},safe:'Die Sitzfläche ist 42 cm hoch. Kleine Kinder brauchen beim Hinsetzen Hilfe.',s:[
+ ['Dünne Matratze falten','Die dünne Matratze zusammenklappen und auf den Boden legen.',[['D',0,0,0],['D',0,7,0]]],
+ ['Feste Matratze falten','Die feste Matratze ebenfalls falten und bündig darauflegen. Der Sitz ist jetzt 42 cm hoch.',[['G',0,14,0],['G',0,28,0]]],
+ ['Lehne und Tischchen','Ein Dreieckskissen hinten als Lehne auflegen, das andere hochkant als Tischchen danebenstellen.',[['W',-23.5,42,0],['W',10,27,-46,-H]]]]},
+{id:'liegesofa',load:[22,0],dir:0,n:'Liegesofa',off:1,c:'Ausruhen',yaw:28,need:{sofa:1},safe:'Die Lehne trägt nur beim Anlehnen. Nicht auf das hohe Ende setzen.',s:[
+ ['Boden auslegen','Die feste Matratze ganz ausklappen.',G],
+ ['Stütze setzen','Ein Dreieckskissen an die kurze Seite stellen.',[['W',-65.5,14,0]]],
+ ['Auflage anlehnen','Die dünne Matratze auflegen: eine Hälfte liegt flach, die andere lehnt auf der Spitze des Kissens.',lehne],
+ ['Fußteil auflegen','Das zweite Dreieckskissen auf das flache Ende legen.',[['W',65.5,21,0]]]]},
+{id:'sonnenliege',load:[22,0],dir:0,n:'Liege mit Tischchen',off:1,c:'Ausruhen',yaw:28,need:{sofa:1},safe:'Nichts Heißes auf das Tischchen stellen. Die Fläche ist weich und schmal.',s:[
+ ['Boden auslegen','Die feste Matratze ganz ausklappen.',G],
+ ['Stütze setzen','Ein Dreieckskissen an die kurze Seite stellen.',[['W',-65.5,14,0]]],
+ ['Auflage anlehnen','Die dünne Matratze auflegen: eine Hälfte liegt flach, die andere lehnt auf der Spitze des Kissens.',lehne],
+ ['Tischchen danebenstellen','Das zweite Dreieckskissen hochkant neben die Liege stellen, 54 cm hoch.',[['W',30,27,-46,-H]]]]},
+{id:'eckburg',load:[0,8],ymax:60,n:'Kuschelecke',off:1,c:'Ausruhen',yaw:8,need:{sofa:1},safe:'Die Rückwand steht nur, solange sie im Winkel steht. An die Wand schieben und nicht dagegenwerfen.',s:[
+ ['Boden auslegen','Die feste Matratze ganz ausklappen.',G],
+ ['Rückwand aufstellen','Die dünne Matratze hochkant auf die Basis stellen und in der Mitte leicht knicken, der Knick zeigt nach hinten.',[['D',38.06,56,-17.25,H,155],['D',-38.06,56,-17.25,H,-155]]],
+ ['Türme danebenstellen','Je ein Dreieckskissen hochkant vor die Enden stellen, die breite Fläche nach vorn.',[['W',64,41,33,-H],['W',-64,41,33,-H]]]]},
+{id:'raute',load:[18,0],ymax:60,n:'Raute',off:1,c:'Verstecken',yaw:16,need:{sofa:1},safe:'Einzeln und vorsichtig hineinsetzen. Das Dach steht nur auf den Kanten und klappt bei einem Stoß herunter.',s:[
+ ['Stützen setzen','Beide Dreieckskissen mit gut 90 cm Abstand auf den Boden stellen.',[['W',64.2,0,0],['W',-64.2,0,0]]],
+ ['Mulde einhängen','Die feste Matratze mit dem Knick nach unten zwischen die Kissen legen.',[at('G',-42,14,0,12.12,30),at('G',42,14,0,12.12,-30)]],
+ ['Dach aufsetzen','Die dünne Matratze mit dem Knick nach oben auf die beiden hohen Enden stellen.',spitz('D',39.5,12.12+64.8*Math.tan(Math.PI/6))]]},
+{id:'spitzhuette',weit:1,load:[69,0],dir:0,n:'Spitzhütte',off:1,c:'Verstecken',yaw:16,need:{sofa:1},tip:'Zwischen Kissen und Dach bleibt auf jeder Seite ein Gang für Kuscheltiere und Autos.',safe:'Das Dach trägt kein Kind. Nicht daraufklettern.',s:[
+ ['Boden auslegen','Die feste Matratze ganz ausklappen.',G],
+ ['Mittelstütze stapeln','Ein Dreieckskissen in die Mitte stellen, das zweite auf seine Spitze setzen und kurz festhalten.',[['W',0,14,0],['W',0,47,0]]],
+ ['Dach überstellen','Die dünne Matratze mit dem Knick nach oben darüberstellen. Sie hält das obere Kissen fest.',spitz('D',55,14)]]},
+{id:'berghuette',weit:1,aus:1,load:[104,0],dir:0,n:'Hütte mit Matte',off:1,c:'Verstecken',yaw:22,need:{sofa:1},tip:'Die Gänge unter dem Dach sind eine Garage für Autos oder eine Höhle für Kuscheltiere.',safe:'Der First ist rund 77 cm hoch. Nicht hinaufklettern, erlaubt sind 60 cm.',s:[
+ ['Mittelstütze stapeln','Ein Dreieckskissen auf den Boden stellen, das zweite auf seine Spitze setzen und kurz festhalten.',[['W',0,0,0],['W',0,33,0]]],
+ ['Hütte überstellen','Die feste Matratze mit dem Knick nach oben darüberstellen. Sie hält das obere Kissen fest.',spitz('G',55,0)],
+ ['Matte anlegen','Die dünne Matratze falten und vor die Hütte legen.',[['D',102,0,0],['D',102,7,0]]]]},
+{id:'tannenbaum',weit:1,load:[14,76],n:'Tannenbaum',off:1,c:'Verstecken',yaw:16,need:{sofa:1},tip:'Mit Papiersternen und einer Lichterkette daneben wird er zum Weihnachtsbaum.',safe:'Der Baum ist gut 1,50 m hoch und kippt leicht. Ein Erwachsener baut ihn auf, Kinder klettern nicht daran und kriechen nicht hinein.',s:[
+ ['Stamm aufstellen','Die feste Matratze mit dem Knick nach oben steil aufstellen.',spitz('G',77,0)],
+ ['Erstes Kissen auflegen','Ein Dreieckskissen mittig auf den Knick legen.',[['W',0,spitzTop('G',77),0]]],
+ ['Äste überhängen','Die dünne Matratze mit dem Knick nach oben über das Kissen hängen.',spitz('D',60.7,spitzTop('G',77)+33-84*Math.sin(60.7*Math.PI/180))],
+ ['Spitze aufsetzen','Das zweite Dreieckskissen obendrauf setzen.',[['W',0,spitzTop('G',77)+33+7*Math.cos(60.7*Math.PI/180),0]]]]},
+{id:'theke',load:[8,78],n:'Theke',off:1,c:'Verstecken',yaw:20,need:{sofa:1},tip:'Kaufladen, Kasperletheater oder Werkbank: gespielt wird von vorn und von hinten.',safe:'Die Platte ist nur zum Ablegen. Nicht daraufsetzen, nicht aufstützen und nicht darunter kriechen.',s:[
+ ['Sockel auslegen','Die feste Matratze ganz ausklappen.',G],
+ ['Beine aufstellen','Beide Dreieckskissen hochkant auf die Basis stellen, mit gut 70 cm Abstand.',[['W',55,41,16.5,-H],['W',-55,41,16.5,-H]]],
+ ['Platte auflegen','Die dünne Matratze ausgeklappt darüberlegen. Die Platte ist 75 cm hoch.',[['D',-42,68,0],['D',42,68,0]]]]},
+{id:'zinnenzelt',load:[0,60],ymax:20,n:'Zinnenzelt',off:1,c:'Verstecken',yaw:14,need:{sofa:1},safe:'Beide Zelte stehen frei auf dem Boden. Auf Teppich bauen, dort rutschen die Füße nicht weg.',s:[
+ ['Hinteres Zelt aufstellen','Die feste Matratze mit dem Knick nach oben aufstellen.',spitz('G',61,0,0,-42)],
+ ['Vorderes Zelt aufstellen','Die dünne Matratze genauso bündig davorstellen.',spitz('D',61,0,0,42)],
+ ['Zinnen aufsetzen','Auf jeden First ein Dreieckskissen legen.',[['W',0,spitzTop('G',61),-42],['W',0,spitzTop('D',61),42]]]]},
+{id:'ritterburg',load:[-6,4],ymax:60,n:'Ritterburg',off:1,c:'Verstecken',yaw:14,need:{sofa:1},safe:'Dach und rechte Wand halten nur über den Knick. Ein Erwachsener baut es auf, Kinder ziehen nicht daran.',s:[
+ ['Zwei Wände aufstellen','Die feste Matratze hochkant im rechten Winkel aufstellen, als linke Wand und Rückwand.',[['G',-42,42,0,H,-H],['G',0,42,-42,H,180]]],
+ ['Dach und dritte Wand','Die dünne Matratze im rechten Winkel knicken: eine Hälfte steht als rechte Wand, die andere liegt auf der linken Wand auf.',[['D',34,42,0,H,H],['D',-8,84,0]]],
+ ['Türme aufsetzen','Beide Dreieckskissen nebeneinander auf das Dach stellen.',[['W',-28,91,0],['W',10,91,0]]]]},
+{id:'zwillingsturm',load:[27,14],ymax:60,n:'Doppelturm',off:1,c:'Verstecken',yaw:16,need:{sofa:1},safe:'Das Dach liegt nur auf dem linken Zelt auf und hängt rechts am Knick. Nicht dagegenlehnen.',s:[
+ ['Linkes Zelt aufstellen','Die feste Matratze mit dem Knick nach oben aufstellen.',spitz('G',60.3,0,-42)],
+ ['Dach anlehnen','Die dünne Matratze knicken: eine Hälfte liegt auf dem Zelt, die andere steht schräg auf dem Boden.',[['D',-15,79.89,0],at('D',-42,0,27,79.89,-72)]],
+ ['Türme aufsetzen','Je ein Dreieckskissen über das Zelt und an das rechte Ende stellen.',[['W',-38,86.89,0],['W',8.5,86.89,0]]]]},
+{id:'bus',load:[25,0],n:'Bus',c:'Fahren',yaw:35,need:{sofa:1},tip:'Ein Topfdeckel wird zum Lenkrad, Kuscheltiere fahren in der letzten Reihe mit.',safe:'Der Rand ist rundum offen. An Bord sitzen, nicht stehen.',s:[
+ ['Boden auslegen','Beide Matratzen ausgeklappt übereinanderlegen, die feste unten.',[...G,...D]],
+ ['Zwei Sitzreihen setzen','Ein Dreieckskissen ganz nach hinten, das zweite in die Mitte. Vorn sitzt, wer fährt.',seats]]},
+{id:'schlafwiese',load:[-14,-22],dir:0,n:'Schlafwiese',c:'Ausruhen',yaw:-22,need:{sofa:1},tip:'Mit Laken darüber reicht es für zwei Kinder nebeneinander.',safe:'Zwischen den Hälften ist eine Stufe von 7 cm. Die offenen Seiten haben keinen Rausfallschutz.',s:[
+ ['Hintere Hälfte auslegen','Die feste Matratze ganz ausklappen.',[['G',-42,0,-42],['G',42,0,-42]]],
+ ['Vordere Hälfte anlegen','Die dünne Matratze ausgeklappt davorschieben. Zusammen sind es 168 x 168 cm.',[['D',-42,0,42],['D',42,0,42]]],
+ ['Rückenrolle auflegen','Beide Dreieckskissen nebeneinander an die hintere Kante legen.',[['W',27,14,-65.5,0,H],['W',-27,14,-65.5,0,H]]]]},
+{id:'hoehle',load:[-14,4],ymax:60,n:'Geheimzimmer',c:'Verstecken',yaw:-16,need:{sofa:1},tip:'Ein Bettlaken darüber macht daraus eine dunkle Höhle.',safe:'Die Wände sind 84 cm hoch und halten nur über die Ecken. Nicht dagegenlehnen oder darüberklettern.',s:[
+ ['Erste Ecke aufstellen','Die feste Matratze hochkant im rechten Winkel aufstellen.',[['G',-42,42,0,H,-H],['G',0,42,-42,H,180]]],
+ ['Zweite Ecke aufstellen','Die dünne Matratze genauso gegenüber aufstellen. Vorn bleibt ein 37 cm breiter Eingang.',[['D',79,42,0,H,H],['D',37,42,42,H,0]]],
+ ['Lücke schließen','Ein Dreieckskissen hochkant in die hintere Lücke stellen, das andere wird innen zur Lehne.',[['W',60.5,27,-42,-H],['W',24,0,-6]]]]},
+{id:'zweiberge',aus:1,load:[-57,0],n:'Zwei Berge',c:'Bewegen',yaw:25,need:{sofa:1},tip:'Der Boden dazwischen ist Lava. Für Große die Lücke etwas breiter ziehen.',safe:'Die Lücke ist 30 cm breit. Auf glattem Boden rutschen die Berge beim Absprung, also auf Teppich bauen.',s:[
+ ['Großen Berg falten','Die feste Matratze zusammenklappen. Er ist 28 cm hoch.',[['G',-57,0,0],['G',-57,14,0]]],
+ ['Kleinen Berg falten','Die dünne Matratze falten und mit 30 cm Abstand hinlegen. Er ist 14 cm hoch.',[['D',57,0,0],['D',57,7,0]]],
+ ['Aufstieg bauen','Ein Dreieckskissen aufstellen und das zweite umgedreht zwischen Berg und erstes Kissen klemmen.',[['W',-118.8,33,0,0,0,180],['W',-138.4,0,0]]]]},
+{id:'treppenberg',load:[42,0],n:'Treppenberg',c:'Bewegen',yaw:-28,need:{sofa:1},tip:'Gut für den Anfang: Die Stufen sind nur 14 cm hoch.',safe:'Rund um den Berg etwa einen Meter weichen Boden freihalten.',s:[
+ ['Erste Stufe auslegen','Die feste Matratze ganz ausklappen, 14 cm hoch.',G],
+ ['Zweite Stufe auflegen','Die dünne Matratze falten und bündig auf ein Ende legen. Dort sind es 28 cm.',[['D',42,14,0],['D',42,21,0]]],
+ ['Gipfel anbauen','Ein Dreieckskissen aufstellen und das zweite umgedreht dazwischenklemmen. Der Gipfel ist 33 cm hoch.',[['W',103.8,33,0,0,0,180],['W',123.4,0,0]]]]},
+{id:'rutschberg',load:[-12,0],n:'Rutschberg',c:'Rutschen',yaw:28,need:{sofa:1},ramp:{t:'G',h:44.5,span:62},tip:'Oben auf den Knick gehört eine Decke, dort öffnet sich ein Spalt von 15 cm.',safe:'Der First ist 56 cm hoch. Es sitzt immer nur ein Kind oben, gerutscht wird im Sitzen auf die Matte.',s:[
+ ['Kern stellen','Beide Dreieckskissen Seite an Seite in die Mitte stellen.',[['W',-18.5,0,0],['W',18.5,0,0]]],
+ ['Berg überlegen','Die feste Matratze mit dem Knick nach oben mittig darüberlegen. Sie ruht auf den Spitzen der Kissen.',spitz('G',32.01,0)],
+ ['Landematte anlegen','Die dünne Matratze ausgeklappt quer vor eine Seite legen.',[['D',121,0,-42],['D',121,0,42]]]]},
 {id:'podest',load:[0,0],n:'Kletterpodest',c:'Bewegen',yaw:30,need:{sofa:1},safe:'Runterspringen nur auf weichen, freien Boden. Immer nur ein Kind oben.',s:[
  ...podest,['Stufe bauen','Ein Dreieckskissen aufstellen, das zweite umgedreht zwischen Podest und erstes Kissen klemmen. So entsteht eine 33 cm hohe Stufe ohne Spalt.',stufe(1)]]},
 {id:'runde',load:[0,0],n:'Abenteuerrunde',c:'Bewegen',yaw:25,need:{sofa:1,rocker:2,button:6},safe:'Alle laufen in dieselbe Richtung. Auf dem Podest immer nur ein Kind.',s:[
@@ -436,6 +520,18 @@ globalThis.physics=(b,kg,k=1)=>{
  if(b.id=='haus'||b.id=='schloss'){const EI=2*E.D*k*.07**3/12*.84,L=.7,d=100*(5*2*RHO*.07*.84*g*L**4/(384*EI)+4*g*L**3/(48*EI));out.rows.push([d<4?'ok':'warn','Durchhang des Dachs',f(d)+' cm','Zwei Lagen dünne Matratze überbrücken 70 cm und tragen die beiden Kissen.'],['warn','Halt der Wände','durch die Ecken','Die Wände stützen sich gegenseitig. Fehlt eine, kippen die übrigen leicht.'],['bad','Auf das Dach klettern','verboten','Fläche in 98 cm Höhe, erlaubt sind 60 cm.'])}
  if(b.id=='langeszelt')out.rows.push(['ok','Halt der Dachenden','Reibwert 0,28','Beide Dächer stehen wie beim einzelnen Zelt, die Kissen sichern zusätzlich.'],['bad','Auf das Dach klettern','nicht möglich','Der Knick trägt nichts.']);
  if(b.id=='brueckenpark'){const L=.44,EI=2*E.D*k*.84*.07**3/12,GA=2*.833*SHEAR*.84*.07,F=kg*g,d=100*(F*L**3/(48*EI)+F*L/(4*GA));out.bend=d;out.rows.push([d<3?'ok':d<7?'warn':'bad','Durchhang der Brücke',f(d)+' cm','Zwei Lagen dünne Matratze überbrücken 44 cm. Der Knick liegt auf dem Turm und nicht über der Lücke.'])}
+ // Aufbauten nur mit dem Spielsofa
+ {const no=t=>out.rows.push(['bad','Auf das Dach klettern','nicht möglich',t||'Der Knick trägt nichts.']),flex=(L,w,extra)=>100*(5*RHO*.07*.84*g*Math.cos(w)*L**4/(384*EI0)+extra*g*L**3/(48*EI0));
+ if(b.id=='liegesofa'||b.id=='sonnenliege'){const d=flex(.62,.48,0),m=d+100*kg*.35*g*.62**3/(48*EI0);out.rows.push([m<4?'ok':m<9?'warn':'bad','Lehne beim Anlehnen',f(m)+' cm','Gerechnet mit einem Drittel des Gewichts. Mehr gibt die dünne Matratze zwischen Knick und Kissenspitze nicht her.'])}
+ if(b.id=='eckburg')out.rows.push(['warn','Halt der Rückwand','nur im Winkel','Die Matratze ist 84 cm hoch und 7 cm dick. Gerade ausgeklappt fällt sie sofort um.']);
+ if(b.id=='raute'){const d=flex(.84,.69,0);out.rows.push([d<4?'ok':'warn','Durchhang je Dachseite',f(d)+' cm','Auf dem Foto des Herstellers biegen sich die Dachseiten ebenfalls leicht nach innen.'],['warn','Halt des Dachs','nur auf den Kanten','Das Dach steht auf den hohen Enden der Mulde. Schaukeln bringt es zum Einsturz.']);no()}
+ if(b.id=='spitzhuette'||b.id=='berghuette'){out.rows.push(['warn','Oberes Kissen','steht auf der Spitze','Allein fällt es um. Erst das Dach hält es mit wenigen Zentimetern Spiel fest.']);no('Es ist nicht belegt, dass die Kissen im Inneren ein Kind tragen.')}
+ if(b.id=='tannenbaum'){const h=1.545,w=.33;out.rows.push(['bad','Umkippen','sehr leicht',`${Math.round(h*100)} cm hoch, aber nur rund ${Math.round(2*w*100)} cm breit. Das ist eine Figur zum Anschauen.`])}
+ if(b.id=='theke'){const d=flex(.73,0,0);out.rows.push(['warn','Durchhang der Platte','am Knick',`Als Fläche wären es ${f(d)} cm auf 73 cm. In der Mitte liegt aber der Knick, dort sackt sie wie auf dem Foto sichtbar ab.`],['bad','Auf die Platte klettern','verboten','Fläche in 75 cm Höhe, erlaubt sind 60 cm.'])}
+ if(b.id=='zinnenzelt'){out.rows.push(['ok','Halt der Füße','Reibwert 0,28','So viel Haftung brauchen die Füße auf dem Boden. Teppich schafft das, glattes Laminat nicht sicher.']);no()}
+ if(b.id=='ritterburg'||b.id=='zwillingsturm'){const L=b.id=='ritterburg'?.76:.57,d=flex(L,0,b.id=='ritterburg'?2.8:1.4);out.rows.push([d<4?'ok':d<8?'warn':'bad','Durchhang des Dachs',f(d)+' cm',`Eine Lage dünne Matratze überbrückt ${Math.round(L*100)} cm und trägt die Kissen. Auf dem Foto des Herstellers hängt sie ebenfalls durch.`],['warn','Rechte Seite','hält über den Knick','Das Dach liegt nur links richtig auf.']);no()}
+ if(b.id=='hoehle')out.rows.push(['warn','Halt der Wände','durch die Ecken','Jede Matratze steht nur, weil sie im rechten Winkel geknickt ist.']);
+ if(b.id=='zweiberge')out.rows.push(['ok','Lücke zwischen den Bergen','30 cm','Ein großer Schritt. Der kleine Berg liegt 14 cm tiefer.'])}
  if(b.id=='burghof')out.rows.push(['warn','Halt der Bögen','nur im Winkel','Jedes Paar steht frei. Gerade ausgeklappt kippt es leicht um.']);
  if(b.id=='cubeburg')out.rows.push(['warn','Türme aus Cubes','stehen lose','Zwei Cubes übereinander sind 50 cm hoch und nur 25 cm breit.']);
  if(b.id=='baumhaus')out.rows.push(['warn','Halt der Dachenden','Reibwert 0,24','Cord rutscht laut Hersteller kaum, von außen stützt hier aber nichts. Nicht von innen gegen das Dach drücken.'],['bad','Auf das Dach klettern','nicht möglich','Der Knick trägt nichts.']);
