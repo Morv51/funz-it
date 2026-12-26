@@ -137,7 +137,7 @@ details.eltern{border:0;padding:0 16px}.eltern>summary{min-height:48px;font-weig
 <section id="done" hidden></section></div>
 <div id="bar"><button id="prev">Zurück</button><button class="main" id="next"></button></div></main></div>
 <script src="assets/three.min.js"></script>
-<script src="builds.js?v=9cc7bd05"></script>
+<script src="builds.js?v=5536222d"></script>
 <script>
 {
 const $=i=>document.getElementById(i),rad=Math.PI/180,de=n=>String(n).replace('.',','),ico=(n,c='')=>`<svg viewBox="0 0 24 24" class="${c}"><use href="#i-${n}"/></svg>`;
@@ -169,7 +169,7 @@ function hero(){
  $('herogo').textContent=star?'Jetzt bauen':'Teile angeben';$('dice').hidden=L.length<2;const e=$('heroimg');e.hidden=!star;passt();
  if(star){const u=img['hero-'+star.id]||img[star.id];if(u)e.src=u;else e.hidden=true;R3&&R3.hero(star)}
 }
-const teile=q=>q.s.reduce((a,x)=>a+x[2].length,0),REIHEN=[['Eure Favoriten','Gemerkt',q=>st.fav.includes(q.id)],['Schnell gebaut','Alle',q=>q.s.length<=3&&!q.adr],['Höhlen und Verstecke','Verstecken',q=>q.c=='Verstecken'],['Fahrzeuge und Tiere','Fahren',q=>q.c=='Fahren'],['Klettern und Hüpfen','Bewegen',q=>q.c=='Bewegen'],['Rutschen','Rutschen',q=>q.c=='Rutschen'],['Zum Ausruhen','Ausruhen',q=>q.c=='Ausruhen'],['Für Mutige, mit Eltern','Adrenalin',q=>q.adr]];
+const teile=q=>q.s.reduce((a,x)=>a+x[2].length,0),REIHEN=[['Eure Favoriten','Gemerkt',q=>st.fav.includes(q.id)],['Mit dem Hüpfpolster','Hüpfpolster',q=>q.need.huepf],['Schnell gebaut','Alle',q=>q.s.length<=3&&!q.adr],['Höhlen und Verstecke','Verstecken',q=>q.c=='Verstecken'],['Fahrzeuge und Tiere','Fahren',q=>q.c=='Fahren'],['Klettern und Hüpfen','Bewegen',q=>q.c=='Bewegen'],['Rutschen','Rutschen',q=>q.c=='Rutschen'],['Zum Ausruhen','Ausruhen',q=>q.c=='Ausruhen'],['Für Mutige, mit Eltern','Adrenalin',q=>q.adr]];
 const pos={};document.addEventListener('scroll',e=>{const r=e.target.dataset&&e.target.dataset.r;if(r&&e.target.offsetParent)pos[r]=e.target.scrollLeft},true);
 function mine(){
  const L=PARTS.filter(p=>st.inv[p.id]);$('cnt').textContent=L.reduce((a,p)=>a+st.inv[p.id],0)||'';
@@ -178,12 +178,13 @@ function mine(){
 }
 function ideas(){
  mine();hero();
- const L=BUILDS.filter(q=>cat=='Alle'||cat=='Entdecken'||(cat=='Gemerkt'?st.fav.includes(q.id):cat=='Adrenalin'?q.adr:q.c==cat)),sum=q=>miss(q).reduce((a,m)=>a+m[1],0),yes=L.filter(q=>!sum(q)),no=L.filter(sum).sort((x,y)=>sum(x)-sum(y)),n=can().length;
+ if(cat=='Hüpfpolster'&&!st.inv.huepf)cat='Entdecken';
+ const L=BUILDS.filter(q=>cat=='Alle'||cat=='Entdecken'||(cat=='Gemerkt'?st.fav.includes(q.id):cat=='Adrenalin'?q.adr:cat=='Hüpfpolster'?q.need.huepf:q.c==cat)),sum=q=>miss(q).reduce((a,m)=>a+m[1],0),yes=L.filter(q=>!sum(q)),no=L.filter(sum).sort((x,y)=>sum(x)-sum(y)),n=can().length;
  $('found').textContent=n?`${n} ${n==1?'Idee':'Ideen'} für eure Teile`:'Alle Ideen';
  $('adrt').hidden=cat!='Adrenalin';$('none').hidden=!!yes.length;$('none').textContent=cat=='Gemerkt'&&!no.length?'Noch nichts gemerkt. Tippt bei einer Idee auf das Herz.':'Dafür fehlen euch noch Teile.';
  const reihen=cat=='Entdecken'&&yes.length>8;$('yes').classList.toggle('grid',!reihen);$('yes').innerHTML=reihen?REIHEN.map(([t,k,f])=>{let R=yes.filter(f);if(k=='Alle')R.sort((x,y)=>teile(x)-teile(y));return R.length<(k=='Gemerkt'?1:3)?'':`<section class="row"><div class="hd"><h3>${t}</h3><button class="link" data-cat="${k}">${k=='Alle'?'Alle Ideen':R.length<3?'Ansehen':'Alle '+R.length}</button></div><div class="strip" data-r="${k}">${R.slice(0,10).map(card).join('')}</div></section>`}).join(''):yes.map(card).join('');document.querySelectorAll('.strip').forEach(e=>e.scrollLeft=pos[e.dataset.r]||0);$('no').innerHTML=no.map(card).join('');
  const op=more||!yes.length;$('more').hidden=!no.length||!yes.length;$('more').firstChild.textContent=`${no.length} weitere mit mehr Teilen`;$('more').setAttribute('aria-expanded',op);$('no').hidden=!op||!no.length;
- $('cats').innerHTML=['Entdecken','Alle','Adrenalin',...new Set(BUILDS.map(q=>q.c)),'Gemerkt'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
+ $('cats').innerHTML=['Entdecken','Alle','Adrenalin',...(st.inv.huepf?['Hüpfpolster']:[]),...new Set(BUILDS.map(q=>q.c)),'Gemerkt'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
 }
 let vorher=null;
 function parts(){
@@ -460,6 +461,10 @@ try{
   schlangenweg:[[-25,21,-14],[25,21,14],[65,21,12],[108,7,0],[52,7,-29],[-10,21,-6],[-52,7,29],[-108,7,0],[-65,21,-12]],wuerfelweg:[[-52,25,8],[-10,7,-6],[32,25,8],[74,7,-6],[116,25,8],[74,7,-6],[32,25,8],[-10,7,-6],[-52,25,8],[-94,7,-6]],
   park:[[0,42,0],[-34,42,8],[-90,42,20],[-100,7,88],[-114,14,160],[-55,14,133],[-13,14,133],[29,14,133],[71,14,133],[130,14,160],[130,7,88],[128,42,20],[69,33,0]],
   donutinsel:[[-35,28,0],[14,14,-10],[97.5,7,4],[68,7,24],[18,14,68],[-4,14,62],[-70,28,35],[-105,28,0],[-70,28,-35]],donutpodest:[[0,42,0],[-69,33,0],[-116,0,30],[-50,0,80],[40,0,84],[120,0,64],[142.5,14,0],[84,35,0]],
+  froschteich:[[0,21,0],[72,7,0],[36,7,60],[-36,7,60],[-72,7,0],[-36,7,-60],[36,7,-60]],huepftal:[[0,21,0],[52.5,42,0],[79.5,14,0],[92,0,58],[30,0,74],[-40,0,74],[-79.5,14,0],[-52.5,42,0]],
+  weitsprung:[[-84,28,0],[0,21,0],[80,7,0],[150,7,0],[168,0,72],[100,0,76],[30,0,76],[-40,0,76],[-110,0,72],[-150,0,20]],planetenbahn:[[40,21,32],[-40,7,42],[-42,28,-40],[40,21,-42]],
+  kaenguru:[[0,42,0],[-74.5,21,0],[-74.5,21,83.5],[9.5,28,84],[93.5,7,84],[128,7,28],[69,33,0]],klippensprung:[[0,63,0],[-74.5,21,0],[-136,0,20],[-70,0,84],[0,0,84],[70,0,84],[140,0,62],[142.5,14,0],[84,35,0]],
+  trampolinrutsche:[[0,35,0],[38,35,0],[142,0,0,'s'],[122,0,78],[36,0,78],[-44,0,78],[-112,0,62],[-123.5,7,0],[-74.5,21,0]],
   sprungturm:[[0,42,0],[-74.8,21,0],[-136,0,20],[-70,0,84],[36,0,78],[116,0,30],[69,33,0]],minipodest:[[0,42,0],[-62,0,0],[-30,0,62],[40,0,62],[96,0,20],[55,25,0]],
   bastion:[[0,42,0],[-66,28,0],[-128,0,20],[-92,0,84],[-30,0,108],[0,21,62]],rutschrunde:[[0,35,0],[38,35,0],[142,0,0,'s'],[142,0,62],[107,14,106],[41,14,106],[0,21,62]],kletterrunde:[[0,42,0],[0,21,62],[-30.4,7,102],[-76.8,7,102],[-118,7,96.8],[-118,7,50.4],[-68,33,0]],
   ovaleinsel:[[0,28,0],[60,21,12],[78,7,84],[26,7,96],[-26,7,96],[-78,7,84],[-60,21,12]],stufenberg:[[0,42,0],[0,21,62],[0,0,104],[74,0,60],[74,0,-60],[0,0,-104],[0,21,-62]],
@@ -479,7 +484,7 @@ try{
   huepfrutsche:[[0,42,0],[37,42,21],[134,0,21,'s'],[104,0,78],[56,0,106],[0,33,69],[0,42,0],[-74.8,21,0],[-76,0,72],[-56,0,106],[0,33,69]],loungerrutsche:[[0,42,0],[41,42,0],[142,0,0,'s'],[122,0,-78],[36,0,-78],[-30,0,-78],[-84,0,-40],[-53,20,-8]],
   minirutsche:[[0,31.5,0],[30,31.5,0],[116,0,0,'s'],[96,0,62],[30,0,62],[-40,0,62],[-96,0,20],[-55,25,0]],
   rutsche:[[0,42,0],[37,42,21],[126,0,21,'s'],[118,0,78],[36,0,78],[-44,0,78],[-116,0,30],[-69,33,0]]};
- const SL={mattenrutsche:[.354,81],rutschburg:[.354,81],steilrutsche:[.718,72],breitrutsche:[.458,82],krabbelberg:[.328,88],rutschberg:[.625,80],riesenrutsche:[.675,74],doppelrampe:[.84,71],loungerrutsche:[.354,84],minirutsche:[.341,65],minirutschrunde:[.341,65],rutschrunde:[.354,81],rutschschloss:[.458,82],rutschrundegross:[.458,82]},LIE=['haengematte','rakete','gaestebett','liegewiese','raute','schlafwiese','fensterbett'],REST=.3;for(const w of Object.values(WAY)){for(let i=0;i<w.length;i++){const p=w[i],n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[2]-p[2]),k=Math.ceil(d/62);if(!p[1]&&!n[1]&&k>1){w.splice(i+1,0,...Array.from({length:k-1},(_,j)=>[p[0]+(n[0]-p[0])*(j+1)/k,0,p[2]+(n[2]-p[2])*(j+1)/k]));i+=k-1}}let t=0;w.forEach((p,i)=>{const n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[1]-p[1],n[2]-p[2]);p.r=n[3]=='s'?.8:p[3]=='s'?1.3:i?REST:.7;p.m=n[3]=='s'?1.15:.4+d/230;p.dir=Math.atan2(-(n[2]-p[2]),n[0]-p[0]);p.t=t;t+=p.r+p.m});w.T=t}
+ const SL={mattenrutsche:[.354,81],trampolinrutsche:[.354,81],rutschburg:[.354,81],steilrutsche:[.718,72],breitrutsche:[.458,82],krabbelberg:[.328,88],rutschberg:[.625,80],riesenrutsche:[.675,74],doppelrampe:[.84,71],loungerrutsche:[.354,84],minirutsche:[.341,65],minirutschrunde:[.341,65],rutschrunde:[.354,81],rutschschloss:[.458,82],rutschrundegross:[.458,82]},LIE=['haengematte','rakete','gaestebett','liegewiese','raute','schlafwiese','fensterbett'],REST=.3;for(const w of Object.values(WAY)){for(let i=0;i<w.length;i++){const p=w[i],n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[2]-p[2]),k=Math.ceil(d/62);if(!p[1]&&!n[1]&&k>1){w.splice(i+1,0,...Array.from({length:k-1},(_,j)=>[p[0]+(n[0]-p[0])*(j+1)/k,0,p[2]+(n[2]-p[2])*(j+1)/k]));i+=k-1}}let t=0;w.forEach((p,i)=>{const n=w[(i+1)%w.length],d=Math.hypot(n[0]-p[0],n[1]-p[1],n[2]-p[2]);p.r=n[3]=='s'?.8:p[3]=='s'?1.3:i?REST:.7;p.m=n[3]=='s'?1.15:.4+d/230;p.dir=Math.atan2(-(n[2]-p[2]),n[0]-p[0]);p.t=t;t+=p.r+p.m});w.T=t}
  const turn=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
  let face0=0,kidS=1,roam=null;
   // Oberfläche unter einem Punkt, eingesunken und durchgebogen: Füße und Hände liegen darauf statt darin
@@ -500,7 +505,7 @@ try{
    else if(drive){const a=Math.sin(T0*1.500)*.42*sm(tk-.4);fig.userData.wheel=a;const wx=(b.s.at(-1)[2].find(q=>q[7]=='hand')[1]-7-x)/kidS-1.3,wy=(37-y)/kidS;P.le=.2;P.fxa=P.fxb=9.5/Math.max(1,kidS);P.fza=6.4;P.fzb=-6.4;P.ti=a*.28;P.hr=-a*.2;P.hy=-a*.55;P.ex=-.2;P.ey=-1;P.ez=.7;
      for(const[n,s]of[['a',1],['b',-1]]){P['hx'+n]=wx;P['hY'+n]=wy+Math.sin(a*s)*9/kidS+1;P['hz'+n]=s*Math.cos(a)*9.500/kidS}P.sm=a>.36?.6:0}
    else if(LIE.includes(id)){P=mix(P,POSE.lie,sm((tk-.7)/1.100));P.fya+=Math.max(0,Math.sin(T0*3))*1.500*sm(tk-2);P.hr=W*.12}
-   else if((id=='huepfen'||id=='huepfarena')&&tk>.5){const per=.95,u=((tk-.5)%per)/per,j=u<.62?u/.62:0;if(u<.62){y=kidY-sinkBy*.4+4*j*(1-j)*30;P=mix(POSE.stand,mix(POSE.air,POSE.cheer,.55),sm(Math.sin(Math.PI*j)*1.300));press=.4*Math.max(0,1-j*6)}else{const k=(u-.62)/.38,d=Math.sin(Math.PI*k);press=.4+1.900*d;y=kidY-sinkBy*press;P={...POSE.stand};P.ph-=5.500*d;P.le+=.2*d;P.sm=.8}}
+   else if((b.hup||id=='huepfen'||id=='huepfarena')&&tk>.5){const per=.95,u=((tk-.5)%per)/per,j=u<.62?u/.62:0;if(u<.62){y=kidY-sinkBy*.4+4*j*(1-j)*30;P=mix(POSE.stand,mix(POSE.air,POSE.cheer,.55),sm(Math.sin(Math.PI*j)*1.300));press=.4*Math.max(0,1-j*6)}else{const k=(u-.62)/.38,d=Math.sin(Math.PI*k);press=.4+1.900*d;y=kidY-sinkBy*press;P={...POSE.stand};P.ph-=5.500*d;P.le+=.2*d;P.sm=.8}}
    else if(!up){// umschauen, ab und zu winken
      const c=T0%7.5,w=sm((c-4.2)*3)*sm((7-c)*3)*sm(tk-1);P.hxa+=(5-P.hxa)*w;P.hYa+=(31+Math.abs(Math.sin(T0*8))*1.200-P.hYa)*w;P.hza+=(11+Math.sin(T0*9)*3.600-P.hza)*w;P.hy=W*.5*(1-w);P.ti=-.09*w;P.hr=.12*w;P.sm=w>.6?.6:0;P.fxa+=Math.sin(T0*2.600)*.5;P.fxb-=Math.sin(T0*2.600)*.5}
    else{P.ti=Math.sin(T0*2.300)*.05;P.hYa+=Math.sin(T0*2.300)*2.500;P.hYb-=Math.sin(T0*2.300)*2.500;P.hy=W*.3}
@@ -512,7 +517,7 @@ try{
        if(i==0){press=tt>w.T?spring(e):1;y=kidY-sinkBy*press}else press=0}
      else{const k=(e-p.r)/p.m;face=p.dir;press=i==0?Math.max(0,1-k*4):0;if(slide){const a=k*k*(1.6-.6*k),[gr,ln]=SL[id]||[.49,84],D=Math.hypot(n[0]-p[0],n[2]-p[2])*a,on=Math.max(0,D-5);x=p[0]+(n[0]-p[0])*a;z=p[2]+(n[2]-p[2])*a;y=on<ln?Math.max(0,Y-on*gr):n[1]+(Math.max(n[1],Y-ln*gr)-n[1])*(1-sm((on-ln)/9));rz=-.94*Math.atan(gr)*sm((D-1)/10)*sm((ln+7-D)/12);P=mix(POSE.sit,POSE.sitcheer,sm(k*4))}
        else{const top=Math.max(9,(n[1]-Y)*.35+13+p.m*9);x=p[0]+(n[0]-p[0])*k;z=p[2]+(n[2]-p[2])*k;y=Y+(n[1]-Y)*sm(k)*1+4*k*(1-k)*top;const g=Math.sin(Math.PI*k);P=mix(p[3]=='s'&&k<.3?POSE.sit:POSE.stand,POSE.air,sm(g*1.250));P.fxa+=5*g;P.fxb-=3*g}}}}
-  P.ph+=br*.12;P.hp+=br*.015-(LIE.includes(id)?0:drive||rock?.1:.24);P.bl=Math.min(P.bl,bl);if(tk>.15&&!rock&&!drive&&!(roam&&mode=='bau')&&!id.startsWith('huepf'))ground(P,x,y,z,face);fig.position.set(x,y,z);fig.rotation.set(0,face,rz,'YXZ');fig.scale.setScalar(kidS);KID.set(P);return press};
+  P.ph+=br*.12;P.hp+=br*.015-(LIE.includes(id)?0:drive||rock?.1:.24);P.bl=Math.min(P.bl,bl);if(tk>.15&&!rock&&!drive&&!(roam&&mode=='bau')&&!b.hup&&!id.startsWith('huepf'))ground(P,x,y,z,face);fig.position.set(x,y,z);fig.rotation.set(0,face,rz,'YXZ');fig.scale.setScalar(kidS);KID.set(P);return press};
  const clear=()=>{HC.clear();grp.children.forEach(o=>o!=kid&&o.geometry.dispose());grp.clear()};
  let pts=[],cen=new T.Vector3(),span=200;
  const frame=(list)=>{pts=[];const bx=new T.Box3();list.forEach(e=>{e.computeBoundingBox();const k=e.boundingBox;bx.union(k);for(let i=0;i<8;i++)pts.push(new T.Vector3(i&1?k.max.x:k.min.x,i&2?k.max.y:k.min.y,i&4?k.max.z:k.min.z))});bx.getCenter(cen);const z=bx.getSize(new T.Vector3());span=Math.hypot(z.x,z.y,z.z)*.62+15;
